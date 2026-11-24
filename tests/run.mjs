@@ -257,7 +257,7 @@ function berater(search) {
   check(G, 'NovoPilot: Shop des Partners ist der offizielle Shop', !/dev\.novodaily\.com/.test(npHtml));
   check(G, 'NovoPilot: Live-Backend nur lokal oder mit ?live=1', /const bLiveOk=/.test(npHtml) && /if\(!bLiveOk\(\)\)return;/.test(npHtml));
   check(G, 'NovoPilot: Kundendaten nur nach Konto-Freigabe, Berichte nur nach Berichte-Freigabe, keine Medikamente', (npHtml.match(/\/api\/advisor\/customer\//g) || []).length === 1 && /loadCd\(id\)\{/.test(npHtml) && /if\(ok&&rLive\(\)\)bApi\.loadCd\(rSel\)/.test(npHtml) && /if\(ACC\[id\]==='ok'\)this\.loadReps\(id\)/.test(npHtml) && !npHtml.includes('/api/advisor/meds'));
-  check(G, 'Kundenkonto: kein iframe der oeffentlichen GEN(e)IUS-App mehr', !/ACCT_URL/.test(npHtml) && !npHtml.includes('sieht mit: Rezeptur'));
+  check(G, 'Kundenkonto: kein iframe der oeffentlichen NovoGenius-App mehr', !/ACCT_URL/.test(npHtml) && !npHtml.includes('sieht mit: Rezeptur'));
   check(G, 'Live: keine Demo-Berichte als Ersatz', /const rReps=\(\)=>rLive\(\)\?\(bApi\.reps\[rSel\]\|\|\[\]\):REPORTS;/.test(npHtml) && !npHtml.includes('bApi.reps[rSel]||REPORTS'));
   check(G, 'NovoPilot: WhatsApp-Text nennt Partnerrolle und Provision', /const pbMsg=[^\n]*Partnerprogramm[^\n]*Provision/.test(npHtml));
   check(G, 'NovoPilot: Kundenkonto braucht eigene Freigabe (ACCX)', /ACCX\[rSel\]!=='ok'/.test(npHtml) && /if\(scope==='account'\)\{/.test(npHtml));

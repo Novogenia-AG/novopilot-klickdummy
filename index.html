@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="#1D5BB5"/%3E%3Cstop offset="1" stop-color="#00225E"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="14" fill="url%28#g%29"/%3E%3Cpath d="M17 47V17h6l18 20V17h6v30h-6L23 27v20z" fill="#fff"/%3E%3Ccircle cx="50" cy="50" r="7" fill="#C6D63F" stroke="#00225E" stroke-width="2.5"/%3E%3C/svg%3E">
-<title>NovoPilot – Partnerportal (GEN(e)IUS-Design v1)</title>
+<title>NovoPilot – Partnerportal (NovoGenius-Design v1)</title>
 <style>/* Schriften lokal eingebettet (OFL 1.1, Montserrat und Archivo Black), keine Verbindung zu Google Fonts */
 @font-face {
   font-family: 'Archivo Black';
@@ -405,7 +405,7 @@ html.lt{background:#D5DFEC;--wash:#E4EAF3;--line:rgba(0,34,94,.18);--pg:#0B2350;
 .klines{display:flex;flex-direction:column}.kline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.kline:last-child{border-bottom:0}.kline>div{min-width:0}.kline b{font-size:13.5px;overflow-wrap:anywhere}.kline .st{flex:none}
 .ktl .ev{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.ktl .ev:last-child{border-bottom:0}.ktl b{font-size:13.5px}
 .ktl .evi{width:32px;height:32px;border-radius:10px;background:#F3F6FB;color:var(--plum);display:grid;place-items:center;flex:none}
-/* Gendaten je Kunde (wie GEN(e)IUS): Download Rohdaten / Upload Fremddaten */
+/* Gendaten je Kunde (wie NovoGenius): Download Rohdaten / Upload Fremddaten */
 .gbox{background:#F3F6FB;border:1px solid rgba(0,34,94,.14);border-radius:18px;padding:16px;color:var(--ink);display:flex;flex-direction:column;gap:22px;min-width:0}
 .gsec{display:flex;flex-direction:column;gap:12px;min-width:0}
 .gsec h4{margin:0;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;color:var(--plum)}
@@ -1115,7 +1115,7 @@ function custDrawer(email){const c=CUSTOMERS.find(x=>x.email===email);const os=c
   <a class="btn lime sm" href="#neu" onclick="closeDrawer()">${ic('plus')} Neue Bestellung für ${c.name.split(' ')[0]}</a>
   <div style="margin:18px 0 8px;font-weight:800">Bestellungen</div><div class="rows">${os.map(o=>orderCard(o)).join('')}</div>`)}
 
-// Gendaten je Kunde – wie in GEN(e)IUS: „DNA-Daten herunterladen“ (Option 1 gemessen / Option 2 imputiert)
+// Gendaten je Kunde – wie in NovoGenius: „DNA-Daten herunterladen“ (Option 1 gemessen / Option 2 imputiert)
 // und „Gendaten hochladen“ (Rohdaten anderer Anbieter → Upgrade-Analysen ohne neue Probe). Anzeige auf der Kundenseite.
 const NON_DNA=['Monthly Subscription Payment','NovoDailies'];
 const GOPT=[{n:1,cls:'',t:'Analysierte DNA-Variationen',tag:'Für die meisten passend',snp:'ca. 600.000',w:0.87,inh:'Nur die Variationen, die im Labor <b>direkt gemessen</b> wurden',dat:'Kompakte Liste',fur:'Speichern und Weitergeben',ext:'txt'},
@@ -1127,11 +1127,11 @@ function geneOf(c){if(GENE_UP[c.email])return GENE_UP[c.email];
   return o?{src:'Novogenia-Labor',date:o.date,state:'ready',lab:true}:null}
 function geneRefresh(){render(true)}
 const gFirst=c=>c.name.split(' ')[0],dDot=d=>d.split(' ')[0].replace(/\//g,'.');
-/* 19.11.2026 (NOVO LEGAL): Rohdaten-Download und Fremddaten-Upload macht nur der Kunde selbst in seinem GEN(e)IUS-Konto
+/* 19.11.2026 (NOVO LEGAL): Rohdaten-Download und Fremddaten-Upload macht nur der Kunde selbst in seinem NovoGenius-Konto
    (genetische Daten, DSGVO Art. 9, GTG § 71). Der Partner sieht nur, ob Gendaten vorhanden sind, und kann die Anleitung schicken. */
 function geneSelf(c){const g=geneOf(c),fn=esc(gFirst(c)),ready=g&&g.state==='ready';
  return `<div class="card">${kHead('shield','Gendaten von '+fn)}<p style="margin:0 0 10px">${ready?`${ic('check')} Für ${fn} liegen Gendaten vor.`:`Für ${fn} liegen noch keine Gendaten vor.`}</p>
- <div class="privacy" style="margin:0 0 12px">${ic('lock')}<div><b>Nur ${fn} selbst.</b> Rohdaten herunterladen oder Gendaten eines anderen Anbieters hochladen kann ${fn} nur selbst, in der GEN(e)IUS-App unter „Gendaten“. Genetische Daten sind besonders geschützt, du hast als Betreuer keinen Zugriff darauf.</div></div>
+ <div class="privacy" style="margin:0 0 12px">${ic('lock')}<div><b>Nur ${fn} selbst.</b> Rohdaten herunterladen oder Gendaten eines anderen Anbieters hochladen kann ${fn} nur selbst, in der NovoGenius-App unter „Gendaten“. Genetische Daten sind besonders geschützt, du hast als Betreuer keinen Zugriff darauf.</div></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line sm" onclick="geneHow('${esc(c.email)}')">${ic('send')} Anleitung an ${fn} schicken</button><button class="btn line sm" onclick="impVid()">${ic('video')} Was heißt imputiert? (Video, 1 Min.)</button></div></div>`}
 /* Erklärvideo „Was heißt imputiert?“ (Daniels KI-Avatar, freigegeben 19.11.2026). DE-Fassung eintragen, sobald vorhanden. */
 const IMPV={de:'media/imputation_de.mp4',en:'media/imputation_en.mp4',poster:'media/imputation_poster_de.webp'};
@@ -1139,7 +1139,7 @@ function impVid(){const de=!!IMPV.de;drawer(`<div class="eyebrow" style="color:v
  <p style="color:var(--soft);font-size:14px">Wir messen rund 600.000 Stellen der DNA. Die übrigen rund 70 Millionen werden statistisch ergänzt, mit Hilfe tausender echter Genome, ähnlich wie bei einem Kreuzworträtsel. Unsichere Stellen werden aussortiert, in die Ergebnisse kommen nur die sicheren.</p>
  <video controls playsinline preload="none" poster="${IMPV.poster}" src="${de?IMPV.de:IMPV.en}" style="display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:6px auto;border-radius:16px;background:#000"></video>
  <p class="aivid" style="font-size:12px;color:var(--soft);text-align:center;margin:6px 0 0">${ic('bot')} KI-generiertes Video · Digitaler Avatar und Stimmklon von Dr. Daniel Wallerstorfer${de?'':' · Englisch, deutsche Fassung folgt'}</p>`)}
-function geneHow(e){const c=CUSTOMERS.find(x=>x.email===e);if(!c)return;const t=`Hallo ${gFirst(c)}! Deine Gendaten findest du in der GEN(e)IUS-App unter „Gendaten“: Dort kannst du deine Rohdaten herunterladen oder Daten eines anderen Anbieters hochladen. Das kannst nur du selbst.`;
+function geneHow(e){const c=CUSTOMERS.find(x=>x.email===e);if(!c)return;const t=`Hallo ${gFirst(c)}! Deine Gendaten findest du in der NovoGenius-App unter „Gendaten“: Dort kannst du deine Rohdaten herunterladen oder Daten eines anderen Anbieters hochladen. Das kannst nur du selbst.`;
  const ok=()=>toast('Anleitung kopiert – schick sie deinem Kunden per Nachricht'),no=()=>toast('Kopieren nicht möglich – Text: '+t);try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}}
 
 // Kundenseite (#kunde-N): alles, was ein Partner über seinen Kunden wissen sollte –
@@ -1153,7 +1153,7 @@ const CUST_X=[
  {kd:'K-10154',anr:'Frau',geb:'09/05/1983',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Maximilianstraße 15','80539 München','Deutschland'],ship:['Packstation 112','80331 München','Deutschland'],src:'Über deinen Shop-Link',pay:'SEPA-Lastschrift',login:'29/10/2026 20:02',cons:{agb:1,ds:1,gen:1,portal:1,mkt:1,contact:1}},
  {kd:'K-10151',anr:'Frau',geb:'09/05/1983',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Maximilianstraße 15','80539 München','Deutschland'],ship:null,src:'Über deinen Shop-Link',pay:'Kreditkarte (Mastercard ···· 5100)',login:'18/08/2026 16:20',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:1}},
  {kd:'K-10120',anr:'Frau',geb:'09/05/1983',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Leopoldstraße 3','80802 München','Deutschland'],ship:null,src:'Von dir angelegt (Partnerbestellung)',pay:'Rechnung',login:'',cons:{agb:1,ds:1,gen:0,portal:1,mkt:0,contact:1}}];
-const CONS=[['agb','AGB akzeptiert'],['ds','Datenschutzhinweise erhalten'],['gen','Gendaten in der GEN(e)IUS-App freigeschaltet'],['portal','Einblick ins Kundenportal für dich'],['contact','Darf von dir kontaktiert werden'],['mkt','Newsletter & Angebote']];
+const CONS=[['agb','AGB akzeptiert'],['ds','Datenschutzhinweise erhalten'],['gen','Gendaten in der NovoGenius-App freigeschaltet'],['portal','Einblick ins Kundenportal für dich'],['contact','Darf von dir kontaktiert werden'],['mkt','Newsletter & Angebote']];
 const UPGR=['Performance','Shape','Nutrition','Beauty'];
 let kSel=null,KNOTE={};
 const kGo=id=>document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
@@ -1195,7 +1195,7 @@ P.kunde=()=>{const c=CUSTOMERS[kSel];if(!c)return P.customers();const x=CUST_X[k
      <div class="card">${kHead('tube','Proben & Kits')}<div class="klines">${kits.map(o=>`<div class="kline"><div><b class="mono">${o.barcode}</b><small>${o.prod} · ${ago(o.date)}</small></div><span class="st ${probeOf(o)==='done'?'g':'y'}">${PROBE[probeOf(o)][0]}</span></div>`).join('')||'<div class="empty">Noch kein Kit versendet.</div>'}</div></div>
      <div class="card">${kHead('star','Passende Upgrades')}${g?(upg.length?`<p style="color:var(--soft);font-size:13px;margin:0 0 10px">Auf Basis der vorhandenen Gendaten – ohne neue Probe:</p><div class="gchips">${upg.map(u=>`<span class="gchip">${u}</span>`).join('')}</div><a class="btn lime sm" style="margin-top:12px" href="#neu" onclick="wPick=${kSel};wStep=1;wCust='existing'">${ic('plus')} Upgrade bestellen</a>`:'<div class="empty">Alle Upgrades bereits bestellt.</div>'):`<div class="empty">Upgrades sind möglich, sobald Gendaten vorliegen.</div>`}</div></div>`
   // Gendaten
-  +`<div id="k-gen"></div>`+sec('Gendaten',null,`Ob Gendaten vorliegen. Herunterladen und Hochladen macht ${fn} selbst in der GEN(e)IUS-App.`)
+  +`<div id="k-gen"></div>`+sec('Gendaten',null,`Ob Gendaten vorliegen. Herunterladen und Hochladen macht ${fn} selbst in der NovoGenius-App.`)
   +geneSelf(c)
   // Bestellungen
   +`<div id="k-ord"></div>`+sec('Bestellungen',os.length)
@@ -1453,10 +1453,10 @@ P.settings=()=>hero({eye:'Einstellungen',title:'Einstellungen',text:'Sprache, Ze
    <div class="field">Darstellung<div class="seg" style="margin:0">${['Hell','Dunkel'].map(v=>`<button class="${set.dark===v?'on':''}" onclick="set.dark='${v}';render()">${v}</button>`).join('')}</div></div></div>`;
 
 /* ===================== Router ===================== */
-/* ===================== Tutorial (wie GEN(e)IUS) ===================== */
+/* ===================== Tutorial (wie NovoGenius) ===================== */
 // [Route, Ziel-Selektor auf der Seite (leer = Navigationspunkt), Titel, Text]
 /* ===================== Online-Beratung (Beraterseite) =====================
-   Logik wie im TELEMED PORTAL. Kunde bucht in der GEN(e)IUS-App, Berater arbeitet hier.
+   Logik wie im TELEMED PORTAL. Kunde bucht in der NovoGenius-App, Berater arbeitet hier.
    Demo-"Jetzt" = 30.10.2026 12:00 (wie ago()). Mit erreichbarem Backend "geneius-beratung" laufen
    Termine, freie Zeiten, Raum-Zustand und Übergaben über die API (bLive), sonst Demo-Daten.
    Gemeinsamer Zustand (Spec): {sessionId, view, reportId, spread, htmlAnchor, highlight{page,x,y}, by, at}
@@ -1540,7 +1540,7 @@ function cCopy(){const src=wkDays(bWk-1),today=dIso(BNOW);let n=0;SLOTS.filter(s
 function bIcs(id){const b=BOOKINGS.find(x=>x.id===id);if(b.live){window.open(BAPI+'/api/ics/'+b.id,'_blank');return}
  const f=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Novogenia//NovoPilot Online-Beratung//DE','METHOD:REQUEST','BEGIN:VEVENT','UID:'+b.id+'@novopilot.com','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(bS(b)),'DTEND:'+f(bE(b)),
-  'SUMMARY:Online-Beratung mit '+bCust(b).name,'DESCRIPTION:Beitritt über NovoPilot > Online-Beratung. Der Kunde tritt über die GEN(e)IUS-App bei.','LOCATION:Online (Video)','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  'SUMMARY:Online-Beratung mit '+bCust(b).name,'DESCRIPTION:Beitritt über NovoPilot > Online-Beratung. Der Kunde tritt über die NovoGenius-App bei.','LOCATION:Online (Video)','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='online-beratung-'+b.id+'.ics';a.click();toast('Kalendereinladung heruntergeladen')}
 function bDetail(id){const b=BOOKINGS.find(x=>x.id===id),s=bStat(b);
  drawer(`<div class="eyebrow" style="color:var(--berry)">Online-Beratung · ${b.id}</div><h3 style="margin:6px 0">${esc(bCust(b).name)}</h3><p style="margin:0 0 10px">${dLong(b.d)}, ${hm(b.t)}–${hm(b.t+b.dur)} Uhr · ${b.dur} Min.</p><span class="st ${s[0]}">${s[1]}</span>
@@ -1554,7 +1554,7 @@ function bRow(b){const s=bStat(b),dt=new Date(b.d+'T00:00');
  return `<div class="row bkrow" onclick="bDetail('${b.id}')"><div class="bkl"><div class="bkd"><b>${dt.getDate()}</b>${dt.toLocaleDateString('de-AT',{month:'short'})}</div><div style="min-width:0"><div class="t">${esc(bCust(b).name)} ${b.neu?'<span class="st y">Neu</span>':''}</div>
  <div class="s">${bWhen(b)} · ${b.done?`${b.done.min} Min. beraten${b.done.extra?' · Verlängerung mit Zustimmung: '+eur(b.done.extra):''}`:bPrice(b)}</div>${b.done?'':`<div class="inv"><span>${ic('mail')} E-Mail</span><span>${ic('cal')} .ics</span><span>${ic('bell')} Benachrichtigung</span></div>`}</div></div>
  <div class="bkr"><span class="st ${s[0]}">${s[1]}</span>${bWin(b)?`<a class="btn lime sm" href="#raum-${b.id}" onclick="event.stopPropagation()">${ic('video')} Beratungsraum</a>`:''}</div></div>`}
-const advCard=()=>`<div class="eyebrow" style="color:var(--berry)">Vorschau in der GEN(e)IUS-App</div><div class="advc"><span class="avatar big">CN</span><div><b>${esc(PARTNER.company)}</b><small>Dein Berater · ${esc(ADV.langs)}</small></div></div>
+const advCard=()=>`<div class="eyebrow" style="color:var(--berry)">Vorschau in der NovoGenius-App</div><div class="advc"><span class="avatar big">CN</span><div><b>${esc(PARTNER.company)}</b><small>Dein Berater · ${esc(ADV.langs)}</small></div></div>
  <p style="font-size:13.5px;margin:10px 0">${esc(ADV.intro)}</p><div class="advprice"><b>${eur(ADV.rate)} pro Stunde</b><span>Termin ${ADV.dur} Min. = ${eur(ADV.rate*ADV.dur/60)}</span>${ADV.firstFree?'<span class="st g">Erstberatung kostenlos</span>':''}</div>
  <p class="mut" style="margin:10px 0 0">Bezahlt wird bei der Buchung über den Novogenia-Shop. Endpreise inkl. gesetzlicher USt. Fester Preis. Eine Verlängerung gibt es nur, wenn der Kunde zustimmt (2 € pro angefangener Minute).</p><div class="privacy" style="margin-top:10px">${ic('shield')}<div><b>Lifestyle-Beratung, keine ärztliche oder genetische Beratung.</b> Du erklärst Ergebnisse und Produkte. Fragen zu Krankheiten, Medikamenten oder Diagnosen gehören zu Ärztin oder Arzt. Buchungs-, Widerrufs- und Absageregeln legt Novogenia in den Buchungsbedingungen fest.</div></div>`;
 function advPrev(){const e=document.getElementById('advprev');if(e)e.innerHTML=advCard();bApi.advSave()}
@@ -1571,7 +1571,7 @@ P.beratung=()=>{if(!bApi.tried)bLive();
   <div class="calbar"><button class="btn line sm" onclick="bWk--;render(true)" aria-label="Vorige Woche">${ic('back')}</button><span class="wk">${fmtDM(w[0])} – ${fmtDM(w[6])}${w[6].slice(0,4)}</span><button class="btn line sm" onclick="bWk++;render(true)" aria-label="Nächste Woche">${ic('chev')}</button>${bWk?`<button class="btn line sm" onclick="bWk=0;render(true)">Heute</button>`:''}
   <button class="btn lime sm" onclick="cCopy()">${ic('repeat')} Vorwoche übernehmen</button><label class="tsel">Termindauer ${durSel('render(true)')}</label></div>
   <div class="lgd2"><span><i class="lf"></i>Freie Zeit</span><span><i class="lb"></i>Gebucht</span><span><i class="ll"></i>Jetzt im Terminfenster</span><b>${((n)=>n+(n===1?' buchbarer Termin':' buchbare Termine'))(freeUnits(w))} à ${ADV.dur} Min. in dieser Woche</b></div>${calHtml()}`,
- profil:`${sec('Profil & Preis')}<p class="sub">So sehen dich deine Kunden in der GEN(e)IUS-App, bevor sie einen Termin buchen.</p><div class="grid g2">
+ profil:`${sec('Profil & Preis')}<p class="sub">So sehen dich deine Kunden in der NovoGenius-App, bevor sie einen Termin buchen.</p><div class="grid g2">
   <div class="card"><b>Deine Angaben</b><div style="height:12px"></div>
    <label class="field">Stundensatz (€ pro Stunde, Endpreis für den Kunden)<input type="number" min="0" step="5" value="${ADV.rate}" oninput="ADV.rate=Math.max(0,+this.value||0);advPrev()"></label>
    <label class="field">Termindauer${durSel('advPrev()')}</label>
@@ -1582,17 +1582,17 @@ P.beratung=()=>{if(!bApi.tried)bLive();
   <div><div class="card" id="advprev">${advCard()}</div>
    <div class="card" style="margin-top:14px"><b>Deine Kunden für die Online-Beratung</b><p class="mut" style="margin:6px 0 4px">Du siehst nur Kunden, die dir gehören oder die Novogenia dir zugewiesen hat. Ihre Berichte öffnest du nur während eines gebuchten Termins.</p>
    <div class="klines">${ADV.assigned.map(([i,src])=>`<div class="kline"><div><b>${esc(CUSTOMERS[i].name)}</b><small>${src}</small></div><a class="btn line sm" href="#kunde-${i}">Kundenseite</a></div>`).join('')}</div></div></div></div>`};
- return hero({eye:'Online-Beratung',title:'Online-Beratung',text:'Berate deine Kundinnen und Kunden per Video und geht ihre Berichte gemeinsam durch. Sie buchen deine freien Termine direkt in der GEN(e)IUS-App.',
+ return hero({eye:'Online-Beratung',title:'Online-Beratung',text:'Berate deine Kundinnen und Kunden per Video und geht ihre Berichte gemeinsam durch. Sie buchen deine freien Termine direkt in der NovoGenius-App.',
   chips:`${live?'<span class="st g">Termin jetzt im Terminfenster</span>':''}<span class="st">${up.length} gebuchte Termine</span><button class="st ratechip" onclick="advRate()" title="Stundensatz anpassen">${eur(ADV.rate)} pro Stunde · ändern</button>${bApi.on?'<span class="st b">Live-Backend verbunden</span>':''}`,
   side:`<button class="bigcta" onclick="bTest()"><span class="bci">${ic('video')}</span><b>Plattform testen</b><small>Probiere eine Beratung als Demo aus: Video, Berichte teilen, Zeiger und Übergabe, mit einer Beispielkundin.</small><span class="bgo">Demo starten ${ic('chev')}</span></button>`})
- +`<div class="card boffer ${ADV.offer?'on':''}" onclick="bOffer()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bOffer()}" role="switch" aria-checked="${ADV.offer}" tabindex="0"><span class="bofi">${ic('video')}</span><div class="boft"><b>${ADV.offer?'Ich biete Online-Beratung an':'Ich biete keine Online-Beratung an'}</b><small>${ADV.offer?'Deine freien Termine sind in der GEN(e)IUS-App buchbar. Tippe hier, um die Online-Beratung zu beenden.':'Tippe hier, um die Online-Beratung einzuschalten. Dann verwaltest du freie Zeiten, Termine und dein Profil.'}</small></div><span class="st ${ADV.offer?'g':'y'} bofst">${ADV.offer?'Aktiv':'Nicht aktiv'}</span><span class="sw ${ADV.offer?'on':''}" aria-hidden="true"></span></div>`
+ +`<div class="card boffer ${ADV.offer?'on':''}" onclick="bOffer()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bOffer()}" role="switch" aria-checked="${ADV.offer}" tabindex="0"><span class="bofi">${ic('video')}</span><div class="boft"><b>${ADV.offer?'Ich biete Online-Beratung an':'Ich biete keine Online-Beratung an'}</b><small>${ADV.offer?'Deine freien Termine sind in der NovoGenius-App buchbar. Tippe hier, um die Online-Beratung zu beenden.':'Tippe hier, um die Online-Beratung einzuschalten. Dann verwaltest du freie Zeiten, Termine und dein Profil.'}</small></div><span class="st ${ADV.offer?'g':'y'} bofst">${ADV.offer?'Aktiv':'Nicht aktiv'}</span><span class="sw ${ADV.offer?'on':''}" aria-hidden="true"></span></div>`
  +`
  <div class="boff ${ADV.offer?'':'off'}" ${ADV.offer?'':'aria-disabled="true" inert'}>`
  +`<div class="grid g4">${stat('c','cal','Nächster Termin',nx?fmtDM(nx.d):'—',nx?`<div class="sdate">${hm(nx.t)} Uhr · ${esc(bFirst(nx))}</div>`:'')}${stat('','users','Gebuchte Termine',up.length)}${stat('','clock','Freie Termine',freeUnits(wkDays(0).concat(wkDays(1))),'<div class="sdate">diese und nächste Woche</div>')}${`<div class="rateed" onclick="advRate()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();advRate()}" role="button" tabindex="0" title="Stundensatz anpassen">${stat('o','wallet','Stundensatz',eur(ADV.rate),`<div class="sdate">${ADV.dur} Min. = ${eur(ADV.rate*ADV.dur/60)}</div><span class="rateln">${ic('edit')} Anpassen</span>`)}</div>`}</div>
  <div class="swipe" style="margin-top:18px">${Object.entries(T).map(([k,v])=>`<button class="tile ${bTab===k?'on':''}" onclick="bTab='${k}';render(true)"><span class="bubble">${ic(v[0])}</span><b>${v[1]}</b></button>`).join('')}</div>`+B[bTab]+'</div>'};
 
 /* ---------- Beratungsraum ---------- */
-const DREP='https://geneius-app.daniel.internal.novogenia.com/berichte/'; // Demo-Berichte wie in der GEN(e)IUS-App unter „Analysen“
+const DREP='https://novogenius-app.daniel.internal.novogenia.com/berichte/'; // Demo-Berichte wie in der NovoGenius-App unter „Analysen“
 const REPORTS=[{id:'nutrition',t:'Nutrition-Analyse',sub:'Nutrition · Detox · Burnout · Bio Age',src:DREP+'tester/nutrition',cov:DREP+'cover.webp',pages:0,sec:[['start','Nutrition-Analyse',1,'','']]},
  {id:'shape',t:'Shape-Analyse',sub:'Deine Genanalyse zur Gewichtsregulation',src:DREP+'tester/shape',cov:DREP+'shape-cover.webp',pages:0,sec:[['start','Shape-Analyse',1,'','']]}];
 /* Kundenkonto: seit 19.11.2026 Auszug aus /api/advisor/customer statt iframe der öffentlichen App (Freigabe + Protokoll) */
@@ -1668,11 +1668,11 @@ function rHand(list){HAND[rSel+':'+list]={st:'sent'};const d=bApi.cd[rSel],paylo
  if(BC)BC.postMessage({type:'handover',sessionId:rS().sessionId,list,payload});alog(`Übergabe gesendet: ${VLBL[list]}`);rStage();
  if(bApi.on&&rB().live)bApi.handover(list,payload);else setTimeout(()=>rAck(list),1500)} // Demo: Kunde bestätigt nach 1,5 s
 function rAck(list){const k=rSel+':'+list;if(!HAND[k]||HAND[k].st==='ok')return;HAND[k]={st:'ok',t:tNow().slice(0,5)};alog(`${bFirst(rB())} hat ${VLBL[list]} empfangen`);rStage()}
-const handBar=list=>{const H=HAND[rSel+':'+list];return `<div class="hand"><div><b>${VLBL[list]} übergeben</b><small>Danach ist die Liste in der GEN(e)IUS-App von ${esc(bFirst(rB()))} gespeichert.</small></div>
+const handBar=list=>{const H=HAND[rSel+':'+list];return `<div class="hand"><div><b>${VLBL[list]} übergeben</b><small>Danach ist die Liste in der NovoGenius-App von ${esc(bFirst(rB()))} gespeichert.</small></div>
  ${H&&H.st==='ok'?`<span class="okt">übergeben ✓ · ${H.t} Uhr</span>`:H?'<span class="st y">Wird übergeben …</span>':`<button class="btn lime sm" onclick="event.stopPropagation();rHand('${list}')">${ic('send')} An ${esc(bFirst(rB()))} übergeben</button>`}</div>`};
 function pgHtml(r,p,side){const s=rS();if(p<1||p>r.pages)return `<div class="pg ${side} blank"></div>`;
  if(r.img)return `<div class="pg ${side} img" onclick="rPg(event,${p})"><img src="${r.img.replace('{n}',String(p).padStart(r.pad||3,'0'))}" loading="lazy" alt="Seite ${p}">${hlAt(s,p)}</div>`;
- if(p===1)return `<div class="pg ${side} cover" onclick="rPg(event,1)"><div class="pe" style="color:var(--lime)">GEN(e)IUS</div><h3>${r.t}</h3><p>${esc(bCust(rB()).name)}</p><div class="pno">1</div>${hlAt(s,1)}</div>`;
+ if(p===1)return `<div class="pg ${side} cover" onclick="rPg(event,1)"><div class="pe" style="color:var(--lime)">NovoGenius</div><h3>${r.t}</h3><p>${esc(bCust(rB()).name)}</p><div class="pno">1</div>${hlAt(s,1)}</div>`;
  const sc=[...r.sec].reverse().find(x=>x[2]<=p)||r.sec[0],first=sc[2]===p,tx=DTXT[sc[0]]||'';
  return `<div class="pg ${side}" onclick="rPg(event,${p})"><div class="pe">${sc[1]}</div>${first?`<h3>${sc[1]}</h3>${sc[3]?`<div class="res">Dein Ergebnis: ${sc[3]}</div>`:''}${tx?`<p class="ptx">${tx}</p>`:''}${sc[3]?pScale(p):''}`:`<h4 class="psub">${p%2?'Was das für deinen Alltag bedeutet':'So setzt du es um'}</h4>${tx?`<p class="ptx">${tx}</p>`:''}`}
  ${[...Array(first?(tx?3:7):(tx?7:12))].map((_,i)=>`<div class="ln" style="width:${58+((p*7+i*13)%40)}%"></div>`).join('')}${!first&&p%3===0?`<div class="res">Tipp für deinen Alltag</div>`:''}<div class="pno">${p}</div>${hlAt(s,p)}</div>`}
@@ -1779,7 +1779,7 @@ const ACC={},ACCX={},RLAY={main:'auto',me:'br'};
 const accOk=()=>ACC[rSel]==='ok';
 function rAsk(){const b=rB();ACC[rSel]='pending';alog(`Zugriff auf die Berichte bei ${bFirst(b)} angefragt`);
  if(bApi.on&&b.live)bApi.ev('access-request',{scope:'reports'});else if(BC)BC.postMessage({type:'access-request',scope:'reports',sessionId:rS().sessionId});
- rShare(rS());rAccUI();toast(`Anfrage gesendet: ${bFirst(b)} sieht sie jetzt in der GEN(e)IUS-App`)}
+ rShare(rS());rAccUI();toast(`Anfrage gesendet: ${bFirst(b)} sieht sie jetzt in der NovoGenius-App`)}
 function rAccAns(ok,scope){if(scope==='account'){if(ACCX[rSel]!=='pending')return;const f=bFirst(rB());ACCX[rSel]=ok?'ok':'no';alog(ok?`${f} hat den Zugriff auf das Kundenkonto freigegeben`:`${f} hat den Zugriff auf das Kundenkonto abgelehnt`);toast(ok?'Kundenkonto freigegeben':`${f} hat den Zugriff auf das Kundenkonto abgelehnt`);rAccUI();rShare(rS());if(ok&&rLive())bApi.loadCd(rSel);if(ok&&rS().view==='reports')rAcct();return}
  if(ACC[rSel]!=='pending')return;if(ok&&rLive())bApi.loadReps(rSel);const f=bFirst(rB());ACC[rSel]=ok?'ok':'no';alog(ok?`${f} hat den Zugriff auf die Berichte freigegeben`:`${f} hat den Zugriff abgelehnt`);toast(ok?'Zugriff freigegeben: Du kannst jetzt Berichte teilen':`${f} hat den Zugriff abgelehnt`);rAccUI();rShare(rS())}
 /* Kunde beendet den Einblick (Event consent-revoke vom Server): Freigabe weg, geteilte Ansicht schliessen */
@@ -1787,8 +1787,8 @@ function rRevoke(scope){const f=bFirst(rB()),acct=scope==='account';if(acct)ACCX
  alog(acct?`${f} hat den Einblick ins Kundenkonto beendet`:`${f} hat den Zugriff auf die Berichte beendet`);
  const v=rS().view;if(v!=='reports'&&(!acct||v==='account'))rStop();rAccUI();rShare(rS());toast(acct?`${f} hat den Einblick ins Kundenkonto beendet`:`${f} hat den Zugriff auf die Berichte beendet`)}
 function rAccUI(){const e=document.getElementById('racc');if(!e)return;const b=rB(),p=ACC[rSel]==='pending'&&!(bApi.on&&b.live),px=ACCX[rSel]==='pending'&&!(bApi.on&&b.live);
- if(px&&!p){e.innerHTML=`<div class="racc"><div class="eyebrow">Demo · So sieht es ${esc(bFirst(b))} in der GEN(e)IUS-App</div><b>Darf dein Betreuer dein Kundenkonto mit dir gemeinsam öffnen?</b><p>Er sieht dann einen Auszug aus deinem Konto: deinen Bedarf und deine Lebensmittelliste. Nur während dieses Termins, jeder Zugriff wird protokolliert. Rohdaten herunterladen oder hochladen darf nur du selbst.</p><div class="acts"><button class="btn line sm" onclick="rAccAns(false,'account')">Nein</button><button class="btn lime sm" onclick="rAccAns(true,'account')">${ic('check')} Ja, freigeben</button></div><small>Demo: Antworte hier stellvertretend für die Kundin.</small></div>`;return}
- e.innerHTML=p?`<div class="racc"><div class="eyebrow">Demo · So sieht es ${esc(bFirst(b))} in der GEN(e)IUS-App</div><b>Darf dein Betreuer auf deine Berichte zugreifen?</b><p>Nur während dieses Termins. Jeder Zugriff wird protokolliert.</p><div class="acts"><button class="btn line sm" onclick="rAccAns(false)">Nein</button><button class="btn lime sm" onclick="rAccAns(true)">${ic('check')} Ja, freigeben</button></div><small>Demo: Antworte hier stellvertretend für die Kundin.</small></div>`:''}
+ if(px&&!p){e.innerHTML=`<div class="racc"><div class="eyebrow">Demo · So sieht es ${esc(bFirst(b))} in der NovoGenius-App</div><b>Darf dein Betreuer dein Kundenkonto mit dir gemeinsam öffnen?</b><p>Er sieht dann einen Auszug aus deinem Konto: deinen Bedarf und deine Lebensmittelliste. Nur während dieses Termins, jeder Zugriff wird protokolliert. Rohdaten herunterladen oder hochladen darf nur du selbst.</p><div class="acts"><button class="btn line sm" onclick="rAccAns(false,'account')">Nein</button><button class="btn lime sm" onclick="rAccAns(true,'account')">${ic('check')} Ja, freigeben</button></div><small>Demo: Antworte hier stellvertretend für die Kundin.</small></div>`;return}
+ e.innerHTML=p?`<div class="racc"><div class="eyebrow">Demo · So sieht es ${esc(bFirst(b))} in der NovoGenius-App</div><b>Darf dein Betreuer auf deine Berichte zugreifen?</b><p>Nur während dieses Termins. Jeder Zugriff wird protokolliert.</p><div class="acts"><button class="btn line sm" onclick="rAccAns(false)">Nein</button><button class="btn lime sm" onclick="rAccAns(true)">${ic('check')} Ja, freigeben</button></div><small>Demo: Antworte hier stellvertretend für die Kundin.</small></div>`:''}
 const rLayC=()=>{const sh=rS().view!=='reports';let m=RLAY.main==='auto'?(sh?'share':'cust'):RLAY.main;if(m==='share'&&!sh)m='cust';return `rvid m-${m} me-${RLAY.me}${sh?' sh':''}`};
 function rLay(){const v=document.getElementById('rvid');if(v)v.className=rLayC();const ms=RLAY.main==='me'?'full':RLAY.me;
  document.querySelectorAll('[data-lay]').forEach(x=>{const[k,val]=x.dataset.lay.split(':');x.classList.toggle('on',k==='main'?RLAY.main===val:ms===val)})}
@@ -1802,14 +1802,14 @@ document.addEventListener('click',e=>{const m=document.getElementById('rlaym');i
 function rAcct(){if(rIsOn('account')){rStop();return}
  if(ACCX[rSel]!=='ok'){if(ACCX[rSel]==='pending')return toast('Warte auf die Freigabe des Kunden');const b=rB();ACCX[rSel]='pending';alog(`Zugriff auf das Kundenkonto bei ${bFirst(b)} angefragt`);
   if(bApi.on&&b.live)bApi.ev('access-request',{scope:'account'});else if(BC)BC.postMessage({type:'access-request',scope:'account',sessionId:rS().sessionId});
-  rAccUI();rShare(rS());return toast(`Eigene Freigabe für das Kundenkonto angefragt: ${bFirst(b)} bestätigt sie in der GEN(e)IUS-App`)}
- rSend({view:'account',reportId:null,spread:0,htmlAnchor:null},`Kundenkonto übernommen: GEN(e)IUS-App von ${bFirst(rB())}${rB().live?'':' (Demo-Konto)'}`)}
+  rAccUI();rShare(rS());return toast(`Eigene Freigabe für das Kundenkonto angefragt: ${bFirst(b)} bestätigt sie in der NovoGenius-App`)}
+ rSend({view:'account',reportId:null,spread:0,htmlAnchor:null},`Kundenkonto übernommen: NovoGenius-App von ${bFirst(rB())}${rB().live?'':' (Demo-Konto)'}`)}
 function rPdf(id){if(rIsOn('report-pdf',id)){rStop();return}const r=(rReps()).find(x=>x.id===id);rSend({view:'report-pdf',reportId:id,spread:0,htmlAnchor:null},`Bericht geöffnet: ${r.t} (PDF)`)}
 function rShareBtn(){if(rS().view!=='reports'){rView('reports');return}const p=document.getElementById('rpick');if(p){p.scrollIntoView({block:'nearest',behavior:'smooth'});p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}toast('Wähle rechts, was du teilen möchtest')}
 document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('rfsb');if(!b)return;const f=!!document.fullscreenElement;b.innerHTML=ic(f?'fsexit':'fullscr');b.title=f?'Vollbild beenden':'Vollbild';b.setAttribute('aria-label',b.title)});
 function rFull(){const v=document.getElementById('rvid');if(document.fullscreenElement)document.exitFullscreen();else if(v&&v.requestFullscreen)v.requestFullscreen()}
 function rPick(s){const reps=rReps(),fn=esc(bFirst(rB())),L=[['bedarf','pill','Mein Bedarf'],['food','apple','Lebensmittelliste']];
- if(!accOk()){const st=ACC[rSel];return `${kHead('lock','Berichte von '+fn)}<p class="mut">Bevor du Berichte und Listen teilen kannst, muss ${fn} den Zugriff in der GEN(e)IUS-App freigeben. Die Freigabe gilt nur für diesen Termin.</p>
+ if(!accOk()){const st=ACC[rSel];return `${kHead('lock','Berichte von '+fn)}<p class="mut">Bevor du Berichte und Listen teilen kannst, muss ${fn} den Zugriff in der NovoGenius-App freigeben. Die Freigabe gilt nur für diesen Termin.</p>
   ${st==='pending'?`<div class="rwait"><span class="rspin"></span>Warte auf die Freigabe von ${fn} …</div>`:`${st==='no'?`<p class="rno">${fn} hat den Zugriff abgelehnt.</p>`:''}<button class="btn lime rgo" onclick="rAsk()">${ic('lock')} ${st==='no'?'Erneut anfragen':'Zugriff vom Kunden anfordern'}</button>`}`}
  const F=r=>[['report','book','Doppelseite',r.src||r.img||!r.html],['report-pdf','filetx','PDF',r.src||r.pdf],['report-html','code','HTML',r.src||r.html]].filter(x=>x[3]);
  const go={report:'rOpen','report-pdf':'rPdf','report-html':'rHtml'};
@@ -1853,7 +1853,7 @@ function rTog(el,k){const j=RJ[rSel]||RMP;j[k]=!j[k];const on=j[k];el.classList.
  el.title=k==='mic'?(on?'Mikro an (klicken: aus)':'Mikro aus (klicken: an)'):(on?'Kamera an (klicken: aus)':'Kamera aus (klicken: an)');RM.apply();bApi.tog(k,on);
  if(k==='mic'){const t=document.getElementById('rlvt');if(t)t.textContent=on?'Pegel':'Mikro aus';document.querySelectorAll('.rlvl').forEach(x=>x.classList.toggle('off',!on))}
  const me=document.getElementById('rme');if(k==='cam'&&me){me.querySelector('i').textContent=on?'Du':'Kamera aus';me.classList.toggle('off',!on)}}
-function rEnd(){const b=rB(),j=RJ[b.id],id=b.id,m=Math.max(1,Math.ceil((Date.now()-j.t0)/6e4)),over=Math.max(0,m-b.dur),extra=0;/* keine automatische Nachverrechnung (19.11.2026, wie GEN(e)IUS-Kundenseite) */
+function rEnd(){const b=rB(),j=RJ[b.id],id=b.id,m=Math.max(1,Math.ceil((Date.now()-j.t0)/6e4)),over=Math.max(0,m-b.dur),extra=0;/* keine automatische Nachverrechnung (19.11.2026, wie NovoGenius-Kundenseite) */
  b.done={min:m,extra,note:RNOTE[id]||''};delete RJ[id];clearInterval(RTI);if(document.fullscreenElement)document.exitFullscreen();RM.stop();alog(`Beratung beendet nach ${m} Min.`);bApi.end(b);
  const given=['bedarf','food'].filter(l=>(HAND[id+':'+l]||{}).st==='ok').map(l=>VLBL[l]).join(', ')||'nichts';bTab='termine';location.hash='beratung';
  setTimeout(()=>drawer(`<div class="eyebrow" style="color:var(--berry)">Beratung beendet · ${id}</div><h3 style="margin:6px 0">${esc(bCust(b).name)}</h3><dl class="kv"><dt>Dauer</dt><dd>${m} Min.</dd><dt>Gebucht</dt><dd>${b.dur} Min. · ${bPrice(b)}</dd><dt>Überzogen</dt><dd>${over?`${over} Min. · nicht verrechnet (Verlängerung nur mit Zustimmung des Kunden)`:'keine'}</dd><dt>Übergeben</dt><dd>${given}</dd><dt>Notiz</dt><dd>${esc(b.done.note)||'—'}</dd></dl><p class="mut">Abgerechnet wird über den Novogenia-Shop. Der Zugriff auf die Berichte ist jetzt wieder gesperrt.</p>`),80)}
@@ -1866,13 +1866,13 @@ P.raum=()=>{const b=rB();if(!b)return P.beratung();const c=bCust(b),back=`<div c
  if(!RJ[b.id]){const src=b.demo?'Beispielkundin für die Demo':b.live?'Von Novogenia zugewiesen':(ADV.assigned.find(a=>a[0]===b.ci)||[0,'Zugewiesen'])[1];
   setTimeout(()=>{rDevs();rLookApply();if(RM.s){RM.meter();bApi.vAttach()}else RM.get()});
   return top+`<div class="room lobby"><div class="rmain"><div class="rvid m-me me-br" id="rlob"><div class="rt me ${RMP.cam?'':'off'}" id="rme"><video id="rvl" autoplay muted playsinline></video><i>${RMP.cam?'Kamera wird gestartet …':'Kamera aus'}</i><span class="nm">Vorschau: So sieht dich ${fn}</span></div></div>${rBar(false)}</div>
-  <div class="rside"><div class="card">${kHead('shield','Bereit für die Beratung')}<ul class="klist"><li class="ok">${ic('check')}<div><b>Keine Aufzeichnung</b><small>Bild und Ton werden nicht aufgezeichnet oder gespeichert.</small></div></li><li class="ok">${ic('check')}<div><b>Einwilligung zur Videoberatung</b><small>${b.demo?'Demo, keine echte Einwilligung nötig':b.live&&!b.consent?'noch nicht erteilt – der Kunde willigt beim Beitreten ein':'erteilt in der GEN(e)IUS-App · '+(b.consent||fmtDM(b.d)+b.d.slice(0,4)+', '+hm(b.t-8)+' Uhr')}</small></div></li><li class="ok">${ic('check')}<div><b>Zugriff auf die Berichte</b><small>fragst du im Raum bei ${fn} an, gilt nur für diesen Termin</small></div></li><li class="ok">${ic('check')}<div><b>Kunde ist dir zugewiesen</b><small>${src}</small></div></li></ul>
+  <div class="rside"><div class="card">${kHead('shield','Bereit für die Beratung')}<ul class="klist"><li class="ok">${ic('check')}<div><b>Keine Aufzeichnung</b><small>Bild und Ton werden nicht aufgezeichnet oder gespeichert.</small></div></li><li class="ok">${ic('check')}<div><b>Einwilligung zur Videoberatung</b><small>${b.demo?'Demo, keine echte Einwilligung nötig':b.live&&!b.consent?'noch nicht erteilt – der Kunde willigt beim Beitreten ein':'erteilt in der NovoGenius-App · '+(b.consent||fmtDM(b.d)+b.d.slice(0,4)+', '+hm(b.t-8)+' Uhr')}</small></div></li><li class="ok">${ic('check')}<div><b>Zugriff auf die Berichte</b><small>fragst du im Raum bei ${fn} an, gilt nur für diesen Termin</small></div></li><li class="ok">${ic('check')}<div><b>Kunde ist dir zugewiesen</b><small>${src}</small></div></li></ul>
   <button class="btn lime rgo" onclick="rJoin()">${ic('video')} Beratung starten</button><p class="mut" style="margin:10px 0 0">${b.demo?'Demo: Es wird nichts gebucht, abgerechnet oder an Kunden gesendet.':'Jeder Zugriff auf die Berichte wird mit Uhrzeit protokolliert.'}</p></div></div></div>`}
  const ini=c.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),j=RJ[b.id],s=rS();setTimeout(rMount);
  return top+`<div class="room ${rPtr?'ptrmode':''}" id="room"><div class="rmain">
  <div class="${rLayC()}" id="rvid">
   <div class="rsh rst" onclick="rMain('share')"><div class="rsbar"><span class="rsdot"></span><span>Du teilst: <b id="rsl">${esc(shLbl(s))}</b></span><button class="rslas ${rPtr?'on':''}" data-las onclick="event.stopPropagation();rPtrT()" title="Laserpointer: Kunde sieht, wohin du zeigst" aria-label="Laserpointer">${ic('laser')}</button><button class="rsx" onclick="event.stopPropagation();rView('reports')" title="Teilen beenden" aria-label="Teilen beenden">${ic('x')}</button></div><div id="rstage" class="rstage"></div><div class="rlas" onmousemove="rLas(event)" onmouseleave="rLasOut(event)" onclick="rLasClick(event)"><span class="rlasd"></span></div></div>
-  <div class="rt rcust ${b.demo?'rdemo':''}" onclick="rMain('cust')"><video id="rvr" autoplay playsinline></video><span class="av">${ini}</span><span class="nm">${esc(c.name)} · ${b.demo?'Demo-Kundin':'GEN(e)IUS-App'}</span></div>
+  <div class="rt rcust ${b.demo?'rdemo':''}" onclick="rMain('cust')"><video id="rvr" autoplay playsinline></video><span class="av">${ini}</span><span class="nm">${esc(c.name)} · ${b.demo?'Demo-Kundin':'NovoGenius-App'}</span></div>
   <div class="rt me ${j.cam?'':'off'}" id="rme" onclick="rMain('me')"><video id="rvl" autoplay muted playsinline></video><i>${j.cam?'Du':'Kamera aus'}</i><span class="nm">Du</span></div>
   <div id="racc"></div><div id="rqov"></div>
   <button class="rfsb" id="rfsb" onclick="event.stopPropagation();rFull()" title="Vollbild" aria-label="Vollbild">${ic(document.fullscreenElement?'fsexit':'fullscr')}</button>
@@ -2007,7 +2007,7 @@ addEventListener('scroll',()=>{if(tourI>=0)tourPlace()},true);
 
 function render(keepFocus){let id=location.hash.slice(1)||'home';if(id.startsWith('partner-')){pSel=id.slice(8);id='partner'}if(id.startsWith('kunde-')){kSel=+id.slice(6);id='kunde'}if(id.startsWith('raum-')){rSel=id.slice(5);id='raum'}const page=P[id]?id:'home';renderRail(page==='partner'?'network':page==='kunde'?'customers':page==='raum'?'beratung':page);
   const a=document.activeElement,isIn=keepFocus&&a&&a.tagName==='INPUT',pos=isIn?a.selectionStart:0,ph=isIn?a.placeholder:null,aid=isIn?a.id:'';
-  document.getElementById('main').innerHTML=`<div class="top"><div class="who"><span class="avatar">CN</span>${PARTNER.company}</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="pill-btn tourbtn" onclick="tourStart()">${ic('star')} Tutorial</button><a class="pill-btn" href="#academy">${ic('cap')} Academy</a></div></div>`+P[page]()+`<p class="note">Entwurf v1 · Inhalte aus stage.novopilot.com (Stand 30.10.2026)${['network','partner','home'].includes(page)?' · Netzwerk-Details, Provisionssätze und Partner-Bestellungen sind Beispieldaten':''}${['beratung','raum'].includes(page)?(bApi.on?' · Online-Beratung: live mit Backend geneius-beratung (Demo-Berater, Termine und Berichte live)':' · Online-Beratung: Termine, Berichte und Video sind Demo'):''} · Darstellung nach GEN(e)IUS-App-Logik · Demo ohne Backend.</p><p class="note">Prototyp mit Beispieldaten, kein echtes Partnerportal. Novogenia GmbH · <a href="https://www.novogenia.com/de/imprint.html" target="_blank" rel="noopener">Impressum</a> · <a href="https://www.novogenia.com/de/privacy.html" target="_blank" rel="noopener">Datenschutz</a></p>`;
+  document.getElementById('main').innerHTML=`<div class="top"><div class="who"><span class="avatar">CN</span>${PARTNER.company}</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="pill-btn tourbtn" onclick="tourStart()">${ic('star')} Tutorial</button><a class="pill-btn" href="#academy">${ic('cap')} Academy</a></div></div>`+P[page]()+`<p class="note">Entwurf v1 · Inhalte aus stage.novopilot.com (Stand 30.10.2026)${['network','partner','home'].includes(page)?' · Netzwerk-Details, Provisionssätze und Partner-Bestellungen sind Beispieldaten':''}${['beratung','raum'].includes(page)?(bApi.on?' · Online-Beratung: live mit Backend geneius-beratung (Demo-Berater, Termine und Berichte live)':' · Online-Beratung: Termine, Berichte und Video sind Demo'):''} · Darstellung nach NovoGenius-App-Logik · Demo ohne Backend.</p><p class="note">Prototyp mit Beispieldaten, kein echtes Partnerportal. Novogenia GmbH · <a href="https://www.novogenia.com/de/imprint.html" target="_blank" rel="noopener">Impressum</a> · <a href="https://www.novogenia.com/de/privacy.html" target="_blank" rel="noopener">Datenschutz</a></p>`;
   if(isIn){const n=(aid&&document.getElementById(aid))||[...document.querySelectorAll('input')].find(i=>i.placeholder===ph);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
   if(!keepFocus)window.scrollTo(0,0)}
 addEventListener('hashchange',()=>{closeDrawer();render()});render();
