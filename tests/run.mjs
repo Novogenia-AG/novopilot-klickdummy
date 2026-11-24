@@ -300,6 +300,53 @@ function berater(search) {
   check(G, 'berater.html: jedes Produktbild nur einmal eingebettet', (pbHtml.match(/data:image\/webp;base64,/g) || []).length <= 6);
 }
 
+// ---------- 7) Aufräumen, CSP, Zustand senden (NOVO CODE, 24.11.2026) ----------
+{
+  const G = '7 Aufraeumen und Haertung';
+  const gone = ['GOPT', 'GSRC', 'GUPG', 'GENE_UP', 'function rHand', 'handBar', 'rQShow', 'rQDone', 'rPg(', 'HAND[', "view==='bedarf'", 'rqov', "geb:'", "pay:'"];
+  const left = gone.filter(k => inlineScripts(npHtml).some(sc => sc.code.includes(k)) || npHtml.includes('id="rqov"'));
+  check(G, 'toter Code bleibt entfernt (Gendaten-Upload, Listen-Uebergabe, Fragen-Modus, alter Zeiger)', left.length === 0, left.join(', '));
+  {
+    const css = [...npHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n').replace(/url\(data:[^)]*\)/g, '');
+    const rest = npHtml.replace(/<style[^>]*>[\s\S]*?<\/style>/g, '').replace(/data:[a-z/+]+;base64,[A-Za-z0-9+/=]+/g, '');
+    const cls = [...new Set([...css.replace(/\{[^{}]*\}/g, '{}').matchAll(/\.([a-zA-Z][\w-]*)/g)].map(m => m[1]))];
+    const dead = cls.filter(c => !/^(m|me|p|th)-/.test(c) && !new RegExp('(?<![\w-])' + c.replace(/[-]/g, '\-') + '(?![\w-])').test(rest));
+    check(G, 'keine ungenutzten CSS-Klassen', dead.length === 0, dead.join(' '));
+  }
+  const csp = h => ((h.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/) || [])[1] || '');
+  const cN = csp(npHtml), cP = csp(pbHtml);
+  const hosts = ['BAPI', 'MPU', 'DREP'].map(k => ((npHtml.match(new RegExp('const ' + k + "='(https://[^/']+)")) || [])[1]));
+  check(G, 'NovoPilot: CSP gesetzt, alle Backend-Adressen erlaubt', !!cN && hosts.every(h => h && cN.includes(h)) && /object-src 'none'/.test(cN) && /base-uri 'none'/.test(cN) && !/'unsafe-eval'/.test(cN), hosts.join(' '));
+  check(G, 'berater.html: CSP gesetzt, keine Fremdverbindungen', !!cP && /connect-src 'self';/.test(cP) && /object-src 'none'/.test(cP) && !/'unsafe-eval'/.test(cP));
+  {
+    // Laser/Zustand: höchstens eine PATCH-Anfrage gleichzeitig, je Raum der neueste Zustand, nach 8 s weiter
+    const src = (npHtml.match(/ state\(s\)\{[^\n]*\n stFlush\(\)\{[^\n]*\n[^\n]*\},/) || [''])[0];
+    let res = 'Quelle nicht gefunden';
+    if (src) {
+      const timers = [], calls = [], open = [];
+      const T = (f, ms) => { timers.push({ f, ms }); return timers.length; };
+      const env = { rSel: 'B1' };
+      const o = new Function('setTimeout', 'clearTimeout', 'env', 'calls', 'open', 'return {on:true,room:{B1:"R1",B2:"R2"},t:0,get rSel(){return env.rSel},' + src.replace(/rSel/g, 'env.rSel') + 'req(m,p,b){calls.push(p.split("/").pop()+":"+b.state.v);let r;const pr=new Promise(z=>r=z);open.push(r);return pr}}')
+        .call(null, T, () => {}, env, calls, open);
+      const tick = () => new Promise(z => setTimeout(z, 0));
+      const run = (long) => { const k = long ? timers.findLastIndex(t => t.ms >= 1000) : timers.findIndex(t => t.ms < 1000); if (k >= 0) timers.splice(k, 1)[0].f(); return k >= 0; };
+      const errs = [];
+      for (let v = 1; v <= 20; v++) o.state({ v });                 // 20 Bewegungen
+      run();                                                        // R1:20 geht raus
+      for (let v = 21; v <= 40; v++) o.state({ v });                // weitere, Anfrage offen
+      if (timers.some(t => t.ms < 1000)) errs.push('zweiter Timer waehrend offener Anfrage');
+      open.shift()(); await tick(); await tick(); run();            // Antwort, dann R1:40
+      env.rSel = 'B2'; o.state({ v: 50 });                          // Raumwechsel, R1-Anfrage noch offen
+      run(true); await tick(); await tick(); run();                 // R1 haengt: nach 8 s geht R2:50 trotzdem
+      if (calls.join(',') !== 'R1:20,R1:40,R2:50') errs.push('calls=' + calls.join(','));
+      res = errs.join('; ');
+    }
+    check(G, 'Raum-Zustand: eine Anfrage gleichzeitig, immer der neueste Zustand', res === '', res);
+  }
+  check(G, 'HTML-Bericht ohne Blob/<base>-Umweg (CSP-tauglich), frame-src ohne blob:', !/createObjectURL\(new Blob\(\[doc\]/.test(npHtml) && !/frame-src[^;]*blob:/.test(npHtml));
+  check(G, 'Live-Termine ersetzen den laufenden Demo-Termin nicht', /const keepDemo=BOOKINGS\.filter\(b=>b\.demo\)/.test(npHtml) && /BOOKINGS\.push\(\.\.\.keepDemo\)/.test(npHtml));
+}
+
 // ---------- Ausgabe ----------
 fs.rmSync(TMP, { recursive: true, force: true });
 let g0 = '';

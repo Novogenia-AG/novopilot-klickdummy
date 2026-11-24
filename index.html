@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://geneius-live.daniel.internal.novogenia.com; connect-src 'self' https://geneius-beratung.daniel.internal.novogenia.com https://geneius-live.daniel.internal.novogenia.com https://novogenius-app.daniel.internal.novogenia.com https://geneius-app.daniel.internal.novogenia.com https://cdn.jsdelivr.net; frame-src 'self' https://geneius-beratung.daniel.internal.novogenia.com https://novogenius-app.daniel.internal.novogenia.com https://geneius-app.daniel.internal.novogenia.com; img-src 'self' data: blob: https:; media-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="#1D5BB5"/%3E%3Cstop offset="1" stop-color="#00225E"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="14" fill="url%28#g%29"/%3E%3Cpath d="M17 47V17h6l18 20V17h6v30h-6L23 27v20z" fill="#fff"/%3E%3Ccircle cx="50" cy="50" r="7" fill="#C6D63F" stroke="#00225E" stroke-width="2.5"/%3E%3C/svg%3E">
 <title>NovoPilot – Partnerportal (NovoGenius-Design v1)</title>
@@ -41,7 +42,6 @@ button{cursor:pointer;background:none;border:0}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:12px}
 .ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
 /* ---------- shell ---------- */
 .app{display:grid;grid-template-columns:128px 1fr;min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 0;z-index:30;
@@ -60,7 +60,6 @@ a{color:inherit;text-decoration:none}
 .who{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.8)}
 .avatar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:800;font-size:12px}
 .pill-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:700}
-
 /* ---------- hero ---------- */
 .hero{position:relative;border-radius:28px;padding:26px 28px 24px;background:var(--plum);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 48px -32px rgba(0,0,0,.65);margin-bottom:26px}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--lime)}
@@ -77,7 +76,6 @@ a{color:inherit;text-decoration:none}
 .btn.line{border:1px solid var(--line);color:var(--plum);background:#fff}
 .btn.sm{padding:8px 14px;font-size:13px}
 .hero .acts{display:flex;gap:10px;flex-wrap:wrap}
-
 /* ---------- sections & cards ---------- */
 .sec{display:flex;align-items:center;gap:10px;margin:26px 0 4px}
 .sec h2{margin:0;font-size:14px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
@@ -105,7 +103,6 @@ a{color:inherit;text-decoration:none}
 .kpi .val{font-family:var(--num);font-size:30px;color:var(--plum);margin-top:6px}
 .kpi .trend{font-size:12px;color:var(--ok);font-weight:700}
 .kpi.hl{background:var(--lime);color:var(--lime-ink)}.kpi.hl .val{color:var(--lime-ink)}.kpi.hl .lbl{color:rgba(0,14,38,.7)}
-
 /* swipe row (no visible scrollbar) */
 .swipe{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;margin:0 -2px}
 .swipe::-webkit-scrollbar{display:none}
@@ -114,7 +111,6 @@ a{color:inherit;text-decoration:none}
 .tile .bubble{width:42px;height:42px;border-radius:14px;background:var(--wash);display:grid;place-items:center;color:var(--plum)}
 .tile b{font-size:14px}.tile span{font-size:12px;color:var(--soft)}
 .tile.on{outline:3px solid var(--lime)}
-
 /* list rows */
 .rows{display:flex;flex-direction:column;gap:10px}
 .row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 10px 24px -18px rgba(0,3,8,.7);cursor:pointer;transition:transform .15s var(--ease)}
@@ -165,10 +161,8 @@ a{color:inherit;text-decoration:none}
 .advc{display:flex;gap:12px;align-items:center;margin-top:10px}.advc small{display:block;color:var(--soft);font-size:12.5px}.avatar.big{width:52px;height:52px;background:var(--plum);color:#fff;font-size:16px;flex:none}
 .advprice{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#F7F9E6;border-radius:14px;padding:12px 14px}.advprice b{font-size:18px;color:var(--plum)}.advprice span:not(.st){font-size:13px;font-weight:700;color:var(--soft)}
 .lockc{display:flex;gap:14px;align-items:flex-start}.lki{width:44px;height:44px;border-radius:14px;background:var(--wash);color:var(--plum);display:grid;place-items:center;flex:none}
-.rhd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 14px}.rhd h2{margin:4px 0 2px;font-size:28px}.rhd span:not(.st){font-size:13px;color:rgba(255,255,255,.75)}
 .room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}.rmain{min-width:0}
 .rside{display:flex;flex-direction:column;gap:14px}
-.rtabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .rtab{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;background:var(--wash);color:var(--plum)}.rtab .ic{width:17px;height:17px}
 .rtab.on{background:var(--plum);color:#fff}.rtab.ptr{margin-left:auto;border:1.5px dashed var(--plum);background:#fff}.rtab.ptr.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
 .rstage{position:relative;min-height:420px}.rin{position:relative}.ptrmode .rin,.ptrmode .pg{cursor:crosshair}
@@ -189,28 +183,21 @@ a{color:inherit;text-decoration:none}
 .rhtml{position:relative;height:460px;overflow-y:auto;scrollbar-width:none;border:1px solid var(--line);border-radius:16px;padding:4px 20px;margin-top:10px}.rhtml::-webkit-scrollbar{display:none}
 .rhtml section{padding:16px 0;border-bottom:1px solid var(--line)}.rhtml h4{margin:0 0 8px;font-size:18px;color:var(--plum)}.rhtml section.cur h4{color:var(--berry)}.rhtml p{font-size:14px;margin:10px 0 6px}
 .dose{color:var(--plum);text-align:right}
-.clamp2{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mrow{cursor:pointer;border-radius:12px;transition:background .15s}.mrow:hover{background:var(--wash)}.mrow.mon{background:var(--wash);box-shadow:inset 0 0 0 2px var(--lime)}
 .boffer{display:flex;align-items:center;gap:16px;padding:20px 22px;margin:0 0 20px;cursor:pointer;border:2px solid var(--lime)}.boffer:not(.on){animation:bpulse 2.2s ease-in-out infinite}@keyframes bpulse{50%{box-shadow:0 0 0 7px rgba(198,214,63,.35)}}.boffer.on{background:#F3F8E1}.boffer:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .bofi{width:54px;height:54px;border-radius:16px;background:var(--plum);color:var(--lime);display:grid;place-items:center;flex:none}.bofi .ic{width:28px;height:28px}.boft{flex:1;min-width:0}.boft b{display:block;font-size:21px;line-height:1.2;color:var(--plum)}.boft small{display:block;font-size:13.5px;color:var(--soft);margin-top:4px}.bofst{font-size:13px;padding:5px 12px}.boffer .sw{transform:scale(1.45);margin:0 12px 0 8px}
 @media (max-width:560px){.boffer{flex-wrap:wrap}.boft{flex-basis:calc(100% - 70px)}.bofst{margin-left:70px}.boffer .sw{margin-left:auto}}@media (prefers-reduced-motion:reduce){.boffer{animation:none!important}}.boff.off{opacity:.4;filter:grayscale(1);pointer-events:none;user-select:none}
 .fgrid3{max-height:520px;overflow-y:auto;scrollbar-width:none}.fgrid3::-webkit-scrollbar{display:none}.fgrp li .st{font-size:10.5px;padding:1px 7px;margin-left:4px}.fgrp{background:var(--wash);border-radius:14px;padding:12px 14px}.fgrp ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
-.medpg{background:var(--wash);border-radius:16px;padding:14px 16px;margin-top:10px}.medpg h4{margin:0 0 4px;font-size:17px;color:var(--plum)}
-.hand{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#F7F9E6;border-radius:14px;padding:12px 14px;margin-top:14px}.hand small{display:block;color:var(--soft);font-size:12px}
-.okt{display:inline-flex;align-items:center;gap:6px;color:#3d7a12;font-weight:800;font-size:13.5px}
 .rvid{position:relative;aspect-ratio:4/3;border-radius:18px;background:radial-gradient(circle at 50% 40%,#2a4f8f,#0a1c3d);display:grid;place-items:center;color:#fff;overflow:hidden}
 .rvid .av{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:28px;font-weight:800}
 .rvid .nm{position:absolute;left:10px;bottom:10px;right:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:8px;width:fit-content;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rvid .me{position:absolute;right:10px;top:10px;width:30%;aspect-ratio:4/3;border-radius:10px;background:#33415c;display:grid;place-items:center;font-size:11px;font-weight:800;border:2px solid rgba(255,255,255,.4)}
 .rctl{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.rbtn{width:44px;height:44px;border-radius:50%;background:var(--wash);color:var(--plum);display:grid;place-items:center}.rbtn.off{background:#F4C7C7;color:#6b0b0b}
-.rbtn.end{background:var(--bad);color:#fff;width:auto;padding:0 16px;border-radius:999px;font-weight:800;display:inline-flex;gap:6px;align-items:center}
-.rtimer{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.rvidc .lbl{font-size:11px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}.rtime{font-family:var(--num);font-size:30px;color:var(--plum)}.rbill{font-weight:700;font-size:13px}
+.rtime{font-family:var(--num);font-size:30px;color:var(--plum)}.rbill{font-weight:700;font-size:13px}
 .rlog{list-style:none;margin:0;padding:0;font-size:12.5px;max-height:190px;overflow-y:auto;scrollbar-width:none}.rlog::-webkit-scrollbar{display:none}.rlog li{padding:6px 0;border-bottom:1px solid var(--line)}.rlog small{color:var(--soft);font-weight:700;margin-right:6px}
 .rjson summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--plum)}.rjson pre{font-size:11px;background:var(--wash);border-radius:10px;padding:10px;white-space:pre-wrap;word-break:break-all;margin:8px 0 0}
 @media (max-width:980px){.room{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.tsel{margin-left:0}.bkrow{grid-template-columns:minmax(0,1fr)}.bkr{justify-content:flex-start}.spread{grid-template-columns:minmax(0,1fr);gap:10px;padding:8px}.pg.l,.pg.r{border-radius:6px}.pg.blank{display:none}.pg{font-size:9px}
- .rhtml{height:380px;padding:4px 14px}.pgnav .btn{padding:8px 10px}.rtab.ptr{margin-left:0}.rhd h2{font-size:22px}.kh{flex-wrap:wrap}}
+ .rhtml{height:380px;padding:4px 14px}.pgnav .btn{padding:8px 10px}.rtab.ptr{margin-left:0}.kh{flex-wrap:wrap}}
 .rst .knav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.rst .knav::-webkit-scrollbar{display:none}.rst .knav>*{flex:none}
 .pg.img{background:#fff}.pg.img img{object-fit:contain}
 .rvid #rvr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.rvid.has #rvr{display:block}.rvid.has .av{display:none}
@@ -254,14 +241,8 @@ a{color:inherit;text-decoration:none}
 .rno{color:var(--bad);font-weight:700;margin:6px 0}
 .rpr{flex-direction:column;align-items:stretch}.rpt{display:flex;align-items:center;gap:10px}.rpc{width:40px;height:52px;border-radius:6px;object-fit:cover;flex:none;background:var(--plum);color:var(--lime);display:grid;place-items:center}.rfmt{display:flex;gap:6px;flex-wrap:wrap}.rfmt .btn{flex:1;justify-content:center}
 .rlayw{position:relative}.rlaym{display:none;position:absolute;bottom:calc(100% + 10px);left:0;z-index:20;width:300px;background:#fff;color:var(--plum);border-radius:16px;padding:12px 14px;box-shadow:0 20px 50px -12px rgba(0,0,0,.45);border:1px solid var(--line)}.rlaym.open{display:block}
-.rlaym>b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:4px 0 6px}.rseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.rseg button{padding:8px 10px;border-radius:10px;background:var(--wash);font-weight:700;font-size:13px;color:var(--plum);text-align:left}.rseg button.on{background:var(--lime);color:var(--lime-ink)}.rlaym small{font-size:11.5px;color:var(--soft)}
-.rbar{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;background:#fff;border-radius:18px;color:var(--plum)}
-.rgrp{display:flex;align-items:center;gap:6px;background:var(--wash);border-radius:999px;padding:3px 10px 3px 3px;min-width:0}
-.rgrp .rbtn{width:38px;height:38px}.rgrp .rbtn:not(.off){background:#fff}
-.rgrp select{border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--plum);max-width:150px;min-width:0;text-overflow:ellipsis;cursor:pointer}
-.rbi{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff}
+.rlaym>b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:4px 0 6px}.rlaym small{font-size:11.5px;color:var(--soft)}
 .rlvl{width:34px;height:6px;border-radius:3px;background:#d6dde8;overflow:hidden;flex:none}.rlvl b{display:block;height:100%;width:0;background:#6FBF2A;transition:width .08s}
-.rsp{flex:1}.rbtn.wide{width:auto;padding:0 16px;border-radius:999px;display:inline-flex;gap:6px;align-items:center;font-weight:800}.rbtn.on{background:var(--lime);color:var(--lime-ink)}
 .rclock{display:flex;flex-direction:column;line-height:1.15;padding:0 4px;min-width:84px}.rclock b{font-size:18px;font-variant-numeric:tabular-nums}.rclock small{font-size:11px;color:var(--soft)}
 .rgo{width:100%;justify-content:center;padding:14px;font-size:16px;margin-top:6px}
 .rplist{display:flex;flex-direction:column;gap:8px;margin-top:8px}.rpi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--wash)}.rpi.on{box-shadow:inset 0 0 0 2px var(--lime)}
@@ -270,29 +251,22 @@ a{color:inherit;text-decoration:none}
 .pg .ptx{font-size:1.05em;line-height:1.45;margin:.5em 0;color:#334}.pg .psub{font-size:1.25em;color:var(--plum);margin:.2em 0 .4em}
 .pscale{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:.9em 0 .2em}.pscale i{height:.8em;border-radius:3px;background:linear-gradient(90deg,#BFD9F2,#1D468C)}.pscale i:nth-child(n){opacity:.35}.pscale i:nth-child(1){opacity:.25}.pscale i:nth-child(5){opacity:.6}
 .pscale b{position:absolute;top:-.35em;width:1.5em;height:1.5em;margin-left:-.75em;border-radius:50%;background:var(--lime);border:2px solid var(--plum)}.pscl{display:flex;justify-content:space-between;font-size:.8em;color:var(--soft)}
-@media (max-width:980px){.rsp{display:none}.rgrp select{max-width:110px}}
-@media (max-width:560px){.room .rvid:not(.m-me)>.me,.room .rvid.m-share>.rcust,.room .rvid.m-me>.rcust{width:30%}.rlaym{left:auto;right:-60px}.rgrp{flex:1 1 100%}.rgrp select{max-width:none;flex:1}.rclock{margin-left:auto}}
+@media (max-width:560px){.room .rvid:not(.m-me)>.me,.room .rvid.m-share>.rcust,.room .rvid.m-me>.rcust{width:30%}.rlaym{left:auto;right:-60px}.rclock{margin-left:auto}}
 .rateed{cursor:pointer;border-radius:22px}.rateed .card{height:100%;transition:box-shadow .15s}.rateed:hover .card,.rateed:focus-visible .card{box-shadow:0 0 0 3px var(--lime)}.rateed:focus-visible{outline:none}.rateln{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:800;color:var(--plum);text-decoration:underline;text-underline-offset:2px}.rateln .ic{width:13px;height:13px}.ratechip{cursor:pointer;font:inherit}.ratechip:hover{background:var(--lime);color:var(--lime-ink)}
-.rbelow{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:stretch;margin-top:12px}.rbelow .rbar{margin-top:0;align-content:center}
-.rviewp{background:#fff;border-radius:18px;padding:10px 12px;color:var(--plum)}.rvph{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.rvph b{display:flex;align-items:center;gap:6px;font-size:14px}.rvph b .ic{width:16px;height:16px}.rvph small{font-size:11px;color:var(--soft)}
+.rviewp{background:#fff;border-radius:18px;padding:10px 12px;color:var(--plum)}
 .rvpl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:8px 0 5px}
 .rvpos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rvpos button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:10px;background:var(--wash);color:var(--plum)}.rvpos button small{font-size:10.5px;font-weight:700;line-height:1.1;text-align:center}
 .rvpos button.on{background:var(--lime);color:var(--lime-ink)}.rvmini{position:relative;width:46px;aspect-ratio:16/9;border-radius:5px;background:#1D468C;overflow:hidden}.rvmini i{position:absolute;width:40%;aspect-ratio:16/9;border-radius:2px;background:var(--lime);border:1.5px solid #fff}
 .rvmini.p-tr i{top:3px;right:3px}.rvmini.p-br i{bottom:3px;right:3px}.rvmini.p-full i{inset:0;width:auto;border:0;border-radius:0}.rvmini.p-off i{display:none}.rvmini.p-off::after{content:'';position:absolute;left:50%;top:50%;width:70%;height:2px;background:#fff;transform:translate(-50%,-50%) rotate(-20deg);opacity:.7}
 .rvseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--wash);border-radius:10px;padding:3px}.rvseg button{padding:6px 2px;border-radius:8px;font-size:11.5px;font-weight:700;color:var(--plum)}.rvseg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-@media (max-width:1180px){.rbelow{grid-template-columns:1fr}}
 .racct{background:#EEF4D6}.racct small{display:block;font-size:12px;color:var(--soft);margin-top:2px;line-height:1.35}.racct>div{min-width:0}
-.rchat{position:relative}.rchc{position:absolute;top:16px;right:16px;font-size:11.5px;font-weight:800;color:var(--berry)}
-.rchf{display:flex;gap:4px;background:var(--wash);border-radius:10px;padding:3px;margin:6px 0 8px}.rchf button{flex:1;padding:6px;border-radius:8px;font-size:12px;font-weight:700;color:var(--plum)}.rchf button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.rchat{position:relative}
 .rchl{max-height:300px;min-height:90px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;padding:2px}.rchl::-webkit-scrollbar{display:none}
 .rmsg{background:var(--wash);border-radius:12px 12px 12px 4px;padding:8px 10px;max-width:92%}.rmsg.me{align-self:flex-end;background:#EAF0FA;border-radius:12px 12px 4px 12px}
-.rmsg.q{border:2px solid var(--lime);background:#F7FBE8}.rmsg.q.done{border-color:var(--line);background:var(--wash);opacity:.7}.rmsg.shown{box-shadow:0 0 0 3px rgba(198,214,63,.45)}
-.rmh{display:flex;align-items:center;gap:6px;font-size:12px}.rmh small{margin-left:auto;color:var(--soft);font-size:11px}.rqtag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--lime);color:var(--lime-ink);border-radius:6px;padding:1px 6px}
-.rmt{font-size:13.5px;line-height:1.4;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}.rqa{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.rqok{font-size:12px;font-weight:700;color:#3d7a12;margin-top:4px}
+.rmh{display:flex;align-items:center;gap:6px;font-size:12px}.rmh small{margin-left:auto;color:var(--soft);font-size:11px}
+.rmt{font-size:13.5px;line-height:1.4;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
 .rchempty{font-size:12.5px;color:var(--soft);text-align:center;padding:18px 6px}
-.rchw{margin-top:8px}.rchw textarea{width:100%;resize:none;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:13.5px}.rchs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.rchql{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--plum);cursor:pointer}
-#rqov .rqcard{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(560px,70%);background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;border:3px solid var(--lime);box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
-.rqcard .eyebrow{color:var(--berry)}.rqcard b{display:block;font-size:17px;line-height:1.3;color:var(--plum);margin:4px 0 8px}.rqcb{display:flex;gap:6px;justify-content:flex-end}
+.rchw{margin-top:8px}.rchw textarea{width:100%;resize:none;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:13.5px}.rchs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .rzoom iframe{width:166.667%;height:166.667%;transform:scale(.6);transform-origin:0 0}
 .rtech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;padding:10px;border-radius:24px;color:#fff;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 44px -22px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
 .rtg{display:flex;flex-direction:column;gap:6px;min-width:0;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:10px}
@@ -310,8 +284,6 @@ a{color:inherit;text-decoration:none}
 .rlasd{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#ff2a2a 30% 62%,rgba(255,42,42,0) 72%);box-shadow:0 0 12px 5px rgba(255,30,30,.55),0 0 26px 10px rgba(255,30,30,.25);opacity:0;pointer-events:none;transition:opacity .15s}.rlasd.on{opacity:1}
 .rslas{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);color:#fff;flex:none}.rslas:hover{background:rgba(255,255,255,.3)}.rslas.on{background:#ff2a2a;box-shadow:0 0 10px 2px rgba(255,42,42,.6)}.rslas .ic{width:14px;height:14px}
 .rctl[data-las].on{background:#ff2a2a;color:#fff;box-shadow:0 0 12px 1px rgba(255,42,42,.5)}
-
-
 /* Produktberater mit Gutschein */
 .pbset{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.pbme{display:flex;flex-direction:column;align-items:center;gap:8px}.pbtx{flex:1;min-width:240px}
 .pbav{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;display:inline-grid;place-items:center}.pbav.big{width:96px;height:96px;box-shadow:0 0 0 4px var(--lime)}
@@ -358,7 +330,7 @@ html.lt{background:#D5DFEC;--wash:#E4EAF3;--line:rgba(0,34,94,.18);--pg:#0B2350;
 .lt .nav{color:var(--plum)}.lt .nav:hover{background:rgba(0,34,94,.06)}.lt .rail .sep{background:var(--pgl)}
 .lt .who{color:var(--pgs)}.lt .avatar{background:rgba(0,34,94,.1);color:var(--plum)}
 .lt .pill-btn{border-color:rgba(0,34,94,.22);background:#fff;color:var(--plum)}
-.lt .sub,.lt .note,.lt .pager,.lt .step,.lt .rtop,.lt .lgd2,.lt .rhd span:not(.st){color:var(--pgs)}
+.lt .sub,.lt .note,.lt .pager,.lt .step,.lt .rtop,.lt .lgd2{color:var(--pgs)}
 .lt .bigsec h2,.lt .rtop b,.lt .step.on{color:var(--pg)}.lt .sec h2{color:var(--pg)}
 .lt .card,.lt .row,.lt .tile,.lt .ocard,.lt .cal{border:1px solid rgba(0,34,94,.10);box-shadow:0 14px 30px -20px rgba(0,34,94,.5),0 1px 3px rgba(0,34,94,.10)}
 .lt .rail{background:#fff;border-right:1px solid rgba(0,34,94,.16)}
@@ -405,47 +377,13 @@ html.lt{background:#D5DFEC;--wash:#E4EAF3;--line:rgba(0,34,94,.18);--pg:#0B2350;
 .klines{display:flex;flex-direction:column}.kline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.kline:last-child{border-bottom:0}.kline>div{min-width:0}.kline b{font-size:13.5px;overflow-wrap:anywhere}.kline .st{flex:none}
 .ktl .ev{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.ktl .ev:last-child{border-bottom:0}.ktl b{font-size:13.5px}
 .ktl .evi{width:32px;height:32px;border-radius:10px;background:#F3F6FB;color:var(--plum);display:grid;place-items:center;flex:none}
-/* Gendaten je Kunde (wie NovoGenius): Download Rohdaten / Upload Fremddaten */
-.gbox{background:#F3F6FB;border:1px solid rgba(0,34,94,.14);border-radius:18px;padding:16px;color:var(--ink);display:flex;flex-direction:column;gap:22px;min-width:0}
-.gsec{display:flex;flex-direction:column;gap:12px;min-width:0}
-.gsec h4{margin:0;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;color:var(--plum)}
-.gsec h4 .gic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--lime);color:var(--lime-ink)}
-.gsec>p{margin:-4px 0 0;color:var(--soft);font-size:13px}
-.gopts,.gup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px}
-.gopt{background:#fff;border-radius:18px;padding:16px;border-top:5px solid var(--lime);display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 20px -12px rgba(0,34,94,.35);min-width:0}
-.gopt.pro{border-top-color:var(--plum)}
-.gopt .oh{display:flex;gap:12px;align-items:flex-start}
-.gopt .num{width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}.gopt.pro .num{background:var(--plum);color:#fff}
-.gopt .oe{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--soft)}
-.gopt .ot{font-weight:800;font-size:15px;line-height:1.25;color:var(--plum)}
-.gtg{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#EEF4C6;color:#4a5600}.gopt.pro .gtg{background:#DFE6F2;color:var(--plum)}
-.gbig{font-size:30px;font-weight:900;color:var(--plum);line-height:1}.gbig small{font-size:13px;font-weight:600;color:var(--soft);margin-left:4px}
-.gmeter{height:10px;border-radius:9px;background:#EEF1F6;overflow:hidden}.gmeter i{display:block;height:100%;background:var(--lime);border-radius:9px;min-width:8px}.gopt.pro .gmeter i{background:var(--plum)}
-.gkv{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;background:#F3F6FB;border-radius:12px;padding:12px;font-size:13px;margin:0}.gkv dt{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--soft);padding-top:2px}.gkv dd{margin:0}
-.gopt .btn{width:100%;justify-content:center;margin-top:auto}.gopt.pro .btn{background:var(--plum);color:#fff}
-.gscale{margin:0;font-size:12px;color:var(--soft)}
-details.gwhat{background:#fff;border-radius:14px;padding:12px 14px;font-size:13px}details.gwhat summary{cursor:pointer;font-weight:800;display:flex;gap:8px;align-items:center;list-style:none}details.gwhat summary::-webkit-details-marker{display:none}details.gwhat summary .ic:last-child{margin-left:auto;transition:transform .2s}details.gwhat[open] summary .ic:last-child{transform:rotate(90deg)}details.gwhat p{margin:10px 0 0;color:var(--soft)}
-.gok{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;cursor:pointer;background:#fff;border-radius:12px;padding:10px 12px}
-.gdone{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;border:2px solid var(--lime);border-radius:18px;padding:14px;background:#fff}.gdone>div{flex:1;min-width:200px}
-.gdone .ck{width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;flex:none;box-shadow:0 0 0 6px rgba(198,214,63,.25)}
-.gdone b{display:block;font-size:15px;color:var(--plum)}.gdone .s{font-size:12px;color:var(--soft);margin:3px 0 6px}.gdone p{margin:0 0 8px;font-size:13px}
-.gchips{display:flex;flex-wrap:wrap;gap:6px}.gchip{padding:5px 12px;border-radius:999px;background:#fff;border:1px solid rgba(0,34,94,.16);font-weight:700;font-size:12px;color:var(--plum)}.gchip.more{border-style:dashed;font-weight:600;color:var(--soft)}
-.gdrop{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 14px;background:#fff;border-radius:18px}.gdrop.on{border-color:var(--lime);background:#f8fbe6}
-.gdrop .gbig-ic{width:54px;height:54px;border-radius:16px;background:var(--plum);color:var(--lime);display:grid;place-items:center}.gdrop b{color:var(--plum);font-size:15px}.gdrop small{font-size:12px}
-.gdrop .btn{background:var(--plum);color:#fff}
-.gcap{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--soft);margin:0 0 6px}
-.gsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.gstep{background:#fff;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--soft)}.gstep .gic{width:30px;height:30px;border-radius:9px;background:var(--lime);color:var(--lime-ink);display:inline-grid;place-items:center}.gstep b{display:block;color:var(--plum);font-size:13px;margin:6px 0 2px}
-.gbar{height:6px;border-radius:9px;background:#dde4ee;overflow:hidden}.gbar i{display:block;height:100%;width:40%;background:var(--lime);animation:gbar 1.2s ease-in-out infinite}
-@keyframes gbar{0%{margin-left:-40%}100%{margin-left:100%}}
-.gbox .btn[disabled]{opacity:.45;pointer-events:none}
+.gchips{display:flex;flex-wrap:wrap;gap:6px}.gchip{padding:5px 12px;border-radius:999px;background:#fff;border:1px solid rgba(0,34,94,.16);font-weight:700;font-size:12px;color:var(--plum)}
 .lastord.gtag{color:#3d7a12;display:flex;margin-top:2px}
 .lead{display:flex;align-items:center;gap:12px;min-width:0}
 .lic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
 /* Kunde = zartes Plum, Bestellung = zartes Lime */
-.ccard>.row,.crow{background:#F3F6FB;border:1px solid rgba(0,34,94,.14)}
-.ccard>.row .lic,.crow .lic{background:var(--plum);color:#fff}
-.orow{background:#F7F9E6;border:1px solid rgba(157,176,27,.28)}
-.orow .lic{background:var(--lime);color:var(--lime-ink)}
+.ccard>.row{background:#F3F6FB;border:1px solid rgba(0,34,94,.14)}
+.ccard>.row .lic{background:var(--plum);color:#fff}
 .ccard .obadge{background:#fff}
 .ocard{background:#F7F9E6;border:1px solid rgba(157,176,27,.28)}
 .ocard .lic{width:36px;height:36px;border-radius:12px;background:var(--lime);color:var(--lime-ink)}
@@ -458,7 +396,6 @@ details.gwhat{background:#fff;border-radius:14px;padding:12px 14px;font-size:13p
 .ocust{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:12px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ocust .ic{width:13px;height:13px}
 .rows>.ocard{padding:16px 18px;border-radius:18px}
-
 /* Kennzahl-Kacheln mit Icon (Bestellung = Lime-Ton, Kunde = Plum-Ton) */
 .stat{display:flex;gap:14px;align-items:center}
 .stat .sic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--wash);color:var(--berry)}
@@ -534,11 +471,7 @@ details.gwhat{background:#fff;border-radius:14px;padding:12px 14px;font-size:13p
 .pcard.on{border-color:#3E9B1F;box-shadow:0 0 0 4px rgba(111,191,42,.25)}
 .pcard.on .pchk{background:#3E9B1F;border-color:#3E9B1F;color:#fff;transform:scale(1.08)}
 .bun{--tint:#E6F4D7;--acc:#2F7D14}.ana{--tint:#F1ECFA;--acc:#6A4BB8}.nem{--tint:#FFF3D9;--acc:#B07A00}.book{--tint:#E7F0FA;--acc:#2F6AA6}
-.pcode{font-weight:600;color:var(--soft)}
 .feats{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-.feat{display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.2}
-.feat .ic{width:13px;height:13px;stroke-width:2.2}
-.feat.b{background:#DCEBFA;color:#1F5A93}.feat.v{background:#E9E1F8;color:#5A3AA6}.feat.g{background:#D9F0C6;color:#2B6E12}.feat.a{background:#FFE9B8;color:#8A5D00}.feat.i{background:#D7EEF0;color:#17666E}.feat.r{background:#FBDDE6;color:#A3204D}
 .abo{--tint:#E3F1EE;--acc:#17766A}.ein{--tint:#F1F1F3;--acc:#5B5566}.upg{--tint:#FCEBF3;--acc:#A3245F}
 .pcard.bun{border-color:#BFE3A1}.pcard.bun.on{border-color:#3E9B1F}
 /* tutorial */
@@ -578,7 +511,6 @@ body.touring .rail{z-index:89}
 .achip.reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:5px 12px;cursor:pointer}
 @media (max-width:980px){.fgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.fgrid{grid-template-columns:1fr}}
-
 /* toolbar */
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px}
@@ -588,7 +520,6 @@ body.touring .rail{z-index:89}
 .fchip{white-space:nowrap;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.16)}
 .fchip.on{background:var(--lime);color:var(--lime-ink);border-color:transparent}
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:rgba(255,255,255,.75);font-size:13px}
-
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(0,4,10,.55);opacity:0;pointer-events:none;transition:.2s;z-index:60}
 .drawer{position:fixed;top:0;right:0;height:100vh;width:min(460px,100%);background:#fff;color:var(--ink);z-index:61;transform:translateX(100%);transition:transform .25s var(--ease);padding:24px;overflow-y:auto;border-radius:28px 0 0 28px}
@@ -596,7 +527,6 @@ body.touring .rail{z-index:89}
 .drawer h3{margin:0 0 4px;font-size:22px}
 .kv{display:grid;grid-template-columns:140px 1fr;gap:8px 12px;font-size:14px;margin:16px 0}
 .kv dt{color:var(--soft);font-weight:600}.kv dd{margin:0;font-weight:700}
-
 /* stepper */
 .steps{display:flex;align-items:center;gap:6px;margin:6px 0 18px;flex-wrap:wrap}
 .step{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:rgba(255,255,255,.7)}
@@ -667,11 +597,6 @@ body.touring .rail{z-index:89}
 /* Startseite: Shop mit QR-Code */
 .shopcard{display:flex;gap:22px;align-items:center;flex-wrap:wrap;color:var(--ink)}.qrbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;flex:none;line-height:0}
 .shopinfo{flex:1;min-width:220px}.shopacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.shopinfo .hint{color:var(--soft);font-size:13px;margin:10px 0 0}
-/* Summenband: Direkt + Netzwerk = Gesamt = eine Auszahlung */
-.payband{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--lime);color:var(--lime-ink);border-radius:24px;padding:20px 24px;margin:18px 0 6px;box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
-.pbsum{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.pbsum span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.72}
-.pbsum b{font-size:22px;font-weight:800}.pbsum .tot b{font-size:30px}.pbsum i{font-style:normal;font-size:24px;font-weight:800;opacity:.55}
-.pbact{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.pbact small{font-size:12px;opacity:.8}.payband .paybtn{margin-top:0;padding:10px 16px;font-size:14px}
 /* Provisionszeile: Herleitung */
 .calc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:7px;font-size:12px;color:var(--soft)}
 .calc span{background:rgba(0,34,94,.07);border-radius:8px;padding:2px 7px;font-weight:700;color:var(--ink)}.calc i{font-style:normal;font-weight:800}
@@ -684,7 +609,6 @@ body.touring .rail{z-index:89}
 .backlink{margin-bottom:12px}.nvn.click{cursor:pointer}
 @media (max-width:640px){
   .shopcard{flex-direction:column;align-items:stretch}.qrbox{align-self:center}.shopacts .btn{flex:1 1 100%;justify-content:center}
-  .payband{padding:16px}.pbsum b{font-size:18px}.pbsum .tot{flex-basis:100%}.pbsum .tot b{font-size:26px}.pbact{width:100%}.payband .paybtn{width:100%}
   .ocard .r .sdate{margin-top:0;text-align:right}
 }
 </style>
@@ -1115,17 +1039,11 @@ function custDrawer(email){const c=CUSTOMERS.find(x=>x.email===email);const os=c
   <a class="btn lime sm" href="#neu" onclick="closeDrawer()">${ic('plus')} Neue Bestellung für ${c.name.split(' ')[0]}</a>
   <div style="margin:18px 0 8px;font-weight:800">Bestellungen</div><div class="rows">${os.map(o=>orderCard(o)).join('')}</div>`)}
 
-// Gendaten je Kunde – wie in NovoGenius: „DNA-Daten herunterladen“ (Option 1 gemessen / Option 2 imputiert)
-// und „Gendaten hochladen“ (Rohdaten anderer Anbieter → Upgrade-Analysen ohne neue Probe). Anzeige auf der Kundenseite.
+// Gendaten je Kunde: nur Status aus der Laborbestellung (Download/Upload macht der Kunde selbst)
 const NON_DNA=['Monthly Subscription Payment','NovoDailies'];
-const GOPT=[{n:1,cls:'',t:'Analysierte DNA-Variationen',tag:'Für die meisten passend',snp:'ca. 600.000',w:0.87,inh:'Nur die Variationen, die im Labor <b>direkt gemessen</b> wurden',dat:'Kompakte Liste',fur:'Speichern und Weitergeben',ext:'txt'},
- {n:2,cls:'pro',t:'Analysierte und imputierte Varianten',tag:'Für Fachleute',snp:'ca. 70 Mio.',w:100,inh:'Die gemessenen Variationen <b>plus daraus abgeleitete (imputierte)</b> Variationen',dat:'Sehr große Datei',fur:'Fachleute und spezielle Tools',ext:'vcf'}];
-const GSRC=['23andMe','Ancestry.com','MyHeritage'],GUPG=['Nutrition','Shape','Performance','Beauty','Lifestyle+'];
-let GENE_UP={},gOk={};
-function geneOf(c){if(GENE_UP[c.email])return GENE_UP[c.email];
+function geneOf(c){
   const o=custOrders(c).filter(o=>o.status==='Completed'&&!NON_DNA.includes(o.prod)).sort((a,b)=>parseD(a.date)-parseD(b.date))[0];
   return o?{src:'Novogenia-Labor',date:o.date,state:'ready',lab:true}:null}
-function geneRefresh(){render(true)}
 const gFirst=c=>c.name.split(' ')[0],dDot=d=>d.split(' ')[0].replace(/\//g,'.');
 /* 19.11.2026 (NOVO LEGAL): Rohdaten-Download und Fremddaten-Upload macht nur der Kunde selbst in seinem NovoGenius-Konto
    (genetische Daten, DSGVO Art. 9, GTG § 71). Der Partner sieht nur, ob Gendaten vorhanden sind, und kann die Anleitung schicken. */
@@ -1146,13 +1064,13 @@ function geneHow(e){const c=CUSTOMERS.find(x=>x.email===e);if(!c)return;const t=
 // Stammdaten, Adressen, Einwilligungen, Analysen & Abo, Proben, Gendaten, Bestellungen, Verlauf, eigene Notizen.
 // CUST_X = Beispieldaten (Stage liefert hier noch keine Adress-/Stammdaten); Index = Index in CUSTOMERS.
 const CUST_X=[
- {kd:'K-10482',anr:'Frau',geb:'14/03/1988',tel:'+43 664 0000 101',lang:'Deutsch',bill:['Getreidegasse 12','5020 Salzburg','Österreich'],ship:null,src:'Über deinen Shop-Link',pay:'Kreditkarte (Visa ···· 4242)',login:'28/10/2026 18:40',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:1}},
- {kd:'K-10377',anr:'Herr',geb:'02/11/1979',tel:'+43 676 0000 202',lang:'Deutsch',bill:['Mariahilfer Straße 88/4','1070 Wien','Österreich'],ship:['Büro: Wiedner Hauptstraße 23','1040 Wien','Österreich'],src:'Von dir angelegt (Partnerbestellung)',pay:'Rechnung',login:'26/10/2026 07:55',cons:{agb:1,ds:1,gen:1,portal:1,mkt:1,contact:1}},
- {kd:'K-10291',anr:'Frau',geb:'23/07/1992',tel:'+43 650 0000 303',lang:'Deutsch',bill:['Landstraße 41','4020 Linz','Österreich'],ship:null,src:'Über deinen Shop-Link',pay:'PayPal',login:'',cons:{agb:1,ds:1,gen:0,portal:0,mkt:0,contact:1}},
- {kd:'K-10288',anr:'Herr',geb:'30/01/1985',tel:'+43 699 0000 404',lang:'Englisch',bill:['Herrengasse 7','8010 Graz','Österreich'],ship:null,src:'Von dir angelegt (Sammel-Upload)',pay:'Rechnung',login:'28/10/2026 13:10',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:0}},
- {kd:'K-10154',anr:'Frau',geb:'09/05/1983',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Maximilianstraße 15','80539 München','Deutschland'],ship:['Packstation 112','80331 München','Deutschland'],src:'Über deinen Shop-Link',pay:'SEPA-Lastschrift',login:'29/10/2026 20:02',cons:{agb:1,ds:1,gen:1,portal:1,mkt:1,contact:1}},
- {kd:'K-10151',anr:'Frau',geb:'09/05/1983',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Maximilianstraße 15','80539 München','Deutschland'],ship:null,src:'Über deinen Shop-Link',pay:'Kreditkarte (Mastercard ···· 5100)',login:'18/08/2026 16:20',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:1}},
- {kd:'K-10120',anr:'Frau',geb:'09/05/1983',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Leopoldstraße 3','80802 München','Deutschland'],ship:null,src:'Von dir angelegt (Partnerbestellung)',pay:'Rechnung',login:'',cons:{agb:1,ds:1,gen:0,portal:1,mkt:0,contact:1}}];
+ {kd:'K-10482',anr:'Frau',tel:'+43 664 0000 101',lang:'Deutsch',bill:['Getreidegasse 12','5020 Salzburg','Österreich'],ship:null,src:'Über deinen Shop-Link',login:'28/10/2026 18:40',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:1}},
+ {kd:'K-10377',anr:'Herr',tel:'+43 676 0000 202',lang:'Deutsch',bill:['Mariahilfer Straße 88/4','1070 Wien','Österreich'],ship:['Büro: Wiedner Hauptstraße 23','1040 Wien','Österreich'],src:'Von dir angelegt (Partnerbestellung)',login:'26/10/2026 07:55',cons:{agb:1,ds:1,gen:1,portal:1,mkt:1,contact:1}},
+ {kd:'K-10291',anr:'Frau',tel:'+43 650 0000 303',lang:'Deutsch',bill:['Landstraße 41','4020 Linz','Österreich'],ship:null,src:'Über deinen Shop-Link',login:'',cons:{agb:1,ds:1,gen:0,portal:0,mkt:0,contact:1}},
+ {kd:'K-10288',anr:'Herr',tel:'+43 699 0000 404',lang:'Englisch',bill:['Herrengasse 7','8010 Graz','Österreich'],ship:null,src:'Von dir angelegt (Sammel-Upload)',login:'28/10/2026 13:10',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:0}},
+ {kd:'K-10154',anr:'Frau',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Maximilianstraße 15','80539 München','Deutschland'],ship:['Packstation 112','80331 München','Deutschland'],src:'Über deinen Shop-Link',login:'29/10/2026 20:02',cons:{agb:1,ds:1,gen:1,portal:1,mkt:1,contact:1}},
+ {kd:'K-10151',anr:'Frau',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Maximilianstraße 15','80539 München','Deutschland'],ship:null,src:'Über deinen Shop-Link',login:'18/08/2026 16:20',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:1}},
+ {kd:'K-10120',anr:'Frau',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Leopoldstraße 3','80802 München','Deutschland'],ship:null,src:'Von dir angelegt (Partnerbestellung)',login:'',cons:{agb:1,ds:1,gen:0,portal:1,mkt:0,contact:1}}];
 const CONS=[['agb','AGB akzeptiert'],['ds','Datenschutzhinweise erhalten'],['gen','Gendaten in der NovoGenius-App freigeschaltet'],['portal','Einblick ins Kundenportal für dich'],['contact','Darf von dir kontaktiert werden'],['mkt','Newsletter & Angebote']];
 const UPGR=['Performance','Shape','Nutrition','Beauty'];
 let kSel=null,KNOTE={};
@@ -1162,7 +1080,6 @@ const kEdit=w=>`<button class="btn line sm" onclick="toast('${w} bearbeiten (Dem
 const kAddr=(c,a)=>`${c.name}<br>${a.join('<br>')}`;
 function kEvents(c,x){const os=custOrders(c),ev=os.map(o=>({d:o.date,i:'box',t:`Bestellung: ${o.prod}`,s:(ST[o.status]||[0,o.status])[1]}));
   if(x.login)ev.push({d:x.login,i:'portal',t:'Hat sich im Kundenportal angemeldet',s:''});
-  const u=GENE_UP[c.email];if(u&&u.state==='ready')ev.push({d:u.date,i:'up',t:`Gendaten hochgeladen: ${u.file}`,s:'geprüft & zugeordnet'});
   ev.push({d:c.first,i:'user',t:'Kunde angelegt',s:x.src});
   return ev.sort((a,b)=>parseD(b.d)-parseD(a.d))}
 P.kunde=()=>{const c=CUSTOMERS[kSel];if(!c)return P.customers();const x=CUST_X[kSel]||CUST_X[0];
@@ -1481,7 +1398,7 @@ function advRate(){drawer(`<div class="eyebrow" style="color:var(--berry)">Onlin
  <div style="display:flex;gap:8px"><button class="btn lime" onclick="advRateSave()">${ic('check')} Speichern</button><button class="btn line" onclick="closeDrawer()">Abbrechen</button></div>`);ADV._r=ADV.rate;setTimeout(()=>{const i=document.getElementById('rateIn');if(i){i.focus();i.select()}},50)}
 function advRateSave(){const v=ADV._r;if(!(v>=0)){toast('Bitte einen gültigen Betrag eingeben');return}ADV.rate=Math.round(v*100)/100;bApi.advSave();closeDrawer();toast(`Stundensatz gespeichert: ${eur(ADV.rate)} pro Stunde`);render(true)}
 function bOffer(){ADV.offer=!ADV.offer;try{localStorage.setItem('np-beratung-offer',ADV.offer?'1':'0')}catch(e){}if(bApi.on&&bApi.advRec)bApi.req('PATCH','/api/collections/advisors/records/'+bApi.advRec,{consultOff:!ADV.offer}).catch(e=>toast('Schalter nicht gespeichert: '+e.message));toast(ADV.offer?'Online-Beratung aktiviert: Kunden können deine freien Termine buchen':'Online-Beratung deaktiviert');render(true)}
-function bTest(){BOOKINGS=BOOKINGS.filter(b=>!b.demo);['DEMO'].forEach(k=>{delete RJ[k];delete RSS[k];delete ALOG[k];delete RNOTE[k];delete HAND[k+':bedarf'];delete HAND[k+':food'];delete ACC[k];delete CHAT[k]});RLAY.main='auto';RLAY.me='br';
+function bTest(){BOOKINGS=BOOKINGS.filter(b=>!b.demo);['DEMO'].forEach(k=>{delete RJ[k];delete RSS[k];delete ALOG[k];delete RNOTE[k];delete ACC[k];delete CHAT[k]});RLAY.main='auto';RLAY.me='br';
  const n=new Date(+BNOW);BOOKINGS.push({id:'DEMO',demo:true,cust:{name:'Anna Beispiel'},d:dIso(n),t:n.getHours()*60+n.getMinutes(),dur:30,price:0,free:true});
  rSel='DEMO';rJoin();location.hash='raum-DEMO'} // Demo startet direkt in der Videokonferenz, ohne Vorschau
 const advOk=b=>b.demo||b.live||ADV.assigned.some(a=>a[0]===b.ci);
@@ -1619,10 +1536,10 @@ const FOOD=[['Empfohlen','g',['Lachs, Makrele, Hering','Leinöl und Walnüsse','
 const cBed=()=>{const d=bApi.cd[rSel];return d&&d.bedarf&&d.bedarf.length?d.bedarf.map(x=>[x.name,x.dose||'',[x.reason,x.group].filter(Boolean).join(' · ')]):rLive()?[]:BEDARF};
 const FRC=n=>n>=5?'g':n>=3?'b':'y';
 const cFood=()=>{const d=bApi.cd[rSel];return d&&d.food&&d.food.length?d.food.map(g=>[g.group,'b',(g.items||[]).map(i=>`${esc(i.name)}${i.label?` <span class="st ${FRC(i.rating)}">${esc(i.label)}</span>`:''}`)]):rLive()?[]:FOOD};
-const VLBL={reports:'Berichtsliste',bedarf:'Mein Bedarf',food:'Lebensmittelliste'};
-const RSS={},RJ={},ALOG={},RNOTE={},HAND={};let RTI=null,rPtr=false;
+const VLBL={reports:'Berichtsliste',account:'Kundenkonto (Auszug)'};
+const RSS={},RJ={},ALOG={},RNOTE={};let RTI=null,rPtr=false;
 const BC=(()=>{try{return new BroadcastChannel('novopilot-beratung')}catch(e){return null}})(); // Demo-Kanal im selben Browser
-if(BC)BC.onmessage=e=>{const m=e.data||{};if(m.type==='handover-ack'&&m.sessionId===rS().sessionId)rAck(m.list);if(m.type==='access-grant'&&m.sessionId===rS().sessionId)rAccAns(m.granted!==false,m.scope)};
+if(BC)BC.onmessage=e=>{const m=e.data||{};if(m.type==='access-grant'&&m.sessionId===rS().sessionId)rAccAns(m.granted!==false,m.scope)};
 const rB=()=>BOOKINGS.find(b=>b.id===rSel);
 const rS=()=>RSS[rSel]||(RSS[rSel]={sessionId:bApi.on&&rB()&&rB().live?rSel:'S-'+rSel,view:'reports',reportId:null,spread:0,htmlAnchor:null,highlight:null,by:'advisor',at:Date.now()});
 const rLive=()=>!!(rB()||{}).live;
@@ -1636,7 +1553,6 @@ function rSend(p,lg){const s=rS(),was=s.view+'|'+s.reportId;Object.assign(s,{hig
  const r=rRep();if(s.view==='report-html'&&r&&r.html&&was===s.view+'|'+s.reportId&&document.getElementById('rhf')){rHl();return}rStage()}
 function rHl(){const rin=document.querySelector('#rstage .rin');if(!rin)return;const o=rin.querySelector(':scope > .rhl');if(o)o.remove();rin.insertAdjacentHTML('beforeend',hlAt(rS(),null))}
 const hlAt=(s,p)=>s.highlight&&!s.highlight.laser&&s.highlight.page===p?`<div class="rhl" style="left:${s.highlight.x*100}%;top:${s.highlight.y*100}%"></div>`:'';
-function rPg(e,p){return;e.stopPropagation();const r=e.currentTarget.getBoundingClientRect();rSend({highlight:{page:p,x:+((e.clientX-r.left)/r.width).toFixed(3),y:+((e.clientY-r.top)/r.height).toFixed(3)}})}
 function rPtrT(){if(!rPtr&&rS().view==='reports'){toast('Teile zuerst einen Bericht oder das Kundenkonto, dann zeigt der Laserpointer darauf');return}
  rPtr=!rPtr;rLasUI();const s=rS();if(!rPtr&&s.highlight){s.highlight=null;s.at=Date.now();rPub();rHl()}
  if(rPtr)rMain('share')
@@ -1664,23 +1580,17 @@ function rAnchor(a){const r=rRep(),sc=r.sec.find(x=>'abschnitt-'+x[0]===a);if(r.
 function rScroll(){const h=document.getElementById('rhtml');if(!h)return;let cur=null;for(const x of h.querySelectorAll('section'))if(x.offsetTop-h.scrollTop<=40)cur=x;const s=rS();
  if(cur&&cur.id!==s.htmlAnchor){Object.assign(s,{htmlAnchor:cur.id,highlight:null,by:'advisor',at:Date.now()});rPub();document.querySelectorAll('.rchip[data-a]').forEach(c=>c.classList.toggle('on',c.dataset.a===cur.id));
   h.querySelectorAll('section').forEach(x=>x.classList.toggle('cur',x===cur));const hl=document.querySelector('#rstage .rhl');if(hl)hl.remove();alog(`${rRep().t} (HTML): ${cur.querySelector('h4').textContent}`)}}
-function rHand(list){HAND[rSel+':'+list]={st:'sent'};const d=bApi.cd[rSel],payload=list==='bedarf'?(d&&d.bedarf&&d.bedarf.length?d.bedarf.map(x=>({name:x.name,dose:x.dose,reason:x.reason})):BEDARF.map(x=>({name:x[0],dose:x[1],reason:x[2]}))):(d&&d.food&&d.food.length?d.food:FOOD.map(g=>({group:g[0],items:g[2]})));
- if(BC)BC.postMessage({type:'handover',sessionId:rS().sessionId,list,payload});alog(`Übergabe gesendet: ${VLBL[list]}`);rStage();
- if(bApi.on&&rB().live)bApi.handover(list,payload);else setTimeout(()=>rAck(list),1500)} // Demo: Kunde bestätigt nach 1,5 s
-function rAck(list){const k=rSel+':'+list;if(!HAND[k]||HAND[k].st==='ok')return;HAND[k]={st:'ok',t:tNow().slice(0,5)};alog(`${bFirst(rB())} hat ${VLBL[list]} empfangen`);rStage()}
-const handBar=list=>{const H=HAND[rSel+':'+list];return `<div class="hand"><div><b>${VLBL[list]} übergeben</b><small>Danach ist die Liste in der NovoGenius-App von ${esc(bFirst(rB()))} gespeichert.</small></div>
- ${H&&H.st==='ok'?`<span class="okt">übergeben ✓ · ${H.t} Uhr</span>`:H?'<span class="st y">Wird übergeben …</span>':`<button class="btn lime sm" onclick="event.stopPropagation();rHand('${list}')">${ic('send')} An ${esc(bFirst(rB()))} übergeben</button>`}</div>`};
 function pgHtml(r,p,side){const s=rS();if(p<1||p>r.pages)return `<div class="pg ${side} blank"></div>`;
- if(r.img)return `<div class="pg ${side} img" onclick="rPg(event,${p})"><img src="${r.img.replace('{n}',String(p).padStart(r.pad||3,'0'))}" loading="lazy" alt="Seite ${p}">${hlAt(s,p)}</div>`;
- if(p===1)return `<div class="pg ${side} cover" onclick="rPg(event,1)"><div class="pe" style="color:var(--lime)">NovoGenius</div><h3>${r.t}</h3><p>${esc(bCust(rB()).name)}</p><div class="pno">1</div>${hlAt(s,1)}</div>`;
+ if(r.img)return `<div class="pg ${side} img"><img src="${r.img.replace('{n}',String(p).padStart(r.pad||3,'0'))}" loading="lazy" alt="Seite ${p}">${hlAt(s,p)}</div>`;
+ if(p===1)return `<div class="pg ${side} cover"><div class="pe" style="color:var(--lime)">NovoGenius</div><h3>${r.t}</h3><p>${esc(bCust(rB()).name)}</p><div class="pno">1</div>${hlAt(s,1)}</div>`;
  const sc=[...r.sec].reverse().find(x=>x[2]<=p)||r.sec[0],first=sc[2]===p,tx=DTXT[sc[0]]||'';
- return `<div class="pg ${side}" onclick="rPg(event,${p})"><div class="pe">${sc[1]}</div>${first?`<h3>${sc[1]}</h3>${sc[3]?`<div class="res">Dein Ergebnis: ${sc[3]}</div>`:''}${tx?`<p class="ptx">${tx}</p>`:''}${sc[3]?pScale(p):''}`:`<h4 class="psub">${p%2?'Was das für deinen Alltag bedeutet':'So setzt du es um'}</h4>${tx?`<p class="ptx">${tx}</p>`:''}`}
+ return `<div class="pg ${side}"><div class="pe">${sc[1]}</div>${first?`<h3>${sc[1]}</h3>${sc[3]?`<div class="res">Dein Ergebnis: ${sc[3]}</div>`:''}${tx?`<p class="ptx">${tx}</p>`:''}${sc[3]?pScale(p):''}`:`<h4 class="psub">${p%2?'Was das für deinen Alltag bedeutet':'So setzt du es um'}</h4>${tx?`<p class="ptx">${tx}</p>`:''}`}
  ${[...Array(first?(tx?3:7):(tx?7:12))].map((_,i)=>`<div class="ln" style="width:${58+((p*7+i*13)%40)}%"></div>`).join('')}${!first&&p%3===0?`<div class="res">Tipp für deinen Alltag</div>`:''}<div class="pno">${p}</div>${hlAt(s,p)}</div>`}
 const rHead=(r,s)=>`<div class="kh"><b>${ic('report')} ${r.t}</b><div class="rhb"><button class="btn line sm" onclick="event.stopPropagation();rView('reports')">${ic('back')} Alle Berichte</button>${s.view==='report'?`<button class="btn line sm" onclick="event.stopPropagation();rHtml('${r.id}')">${ic('code')} HTML-Version</button>`:`<button class="btn line sm" onclick="event.stopPropagation();rOpen('${r.id}')">${ic('book')} Doppelseite</button>`}</div></div>`;
 const sees='<span class="st g">Kunde sieht diese Ansicht</span>';
 function stageHtml(s){const reps=rReps(),r=reps.find(x=>x.id===s.reportId),fn=esc(bFirst(rB()));let h='';
  const frm=(u,t,z)=>`<div class="rin rif${z?' rzoom':''}"><div class="rload">${esc(t)} wird geladen …</div><iframe id="rdf" src="${u}" title="${esc(t)}"></iframe>${hlAt(s,null)}</div>`;
- if(s.view==='account'){const B=cBed(),F=cFood();return `<div class="rin" onclick="rPg(event,null)"><div class="kh"><b>${ic('user')} Kundenkonto von ${fn} (Auszug)</b></div><p class="mut">Freigegeben von ${fn} für diesen Termin. Jeder Zugriff wird protokolliert.</p>${B.length?`<h4>Mein Bedarf</h4><div class="klines">${B.map(x=>`<div class="kline"><div><b>${esc(x[0])}</b><small>${esc(x[2])}</small></div><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}${F.length?`<h4 style="margin-top:14px">Lebensmittel</h4><div class="grid g3 fgrid3">${F.map(g=>`<div class="fgrp"><span class="st ${g[1]}">${g[0]}</span><ul>${g[2].map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`:''}${!B.length&&!F.length?'<div class="empty">Die Kontodaten werden geladen …</div>':''}${hlAt(s,null)}</div>`}
+ if(s.view==='account'){const B=cBed(),F=cFood();return `<div class="rin"><div class="kh"><b>${ic('user')} Kundenkonto von ${fn} (Auszug)</b></div><p class="mut">Freigegeben von ${fn} für diesen Termin. Jeder Zugriff wird protokolliert.</p>${B.length?`<h4>Mein Bedarf</h4><div class="klines">${B.map(x=>`<div class="kline"><div><b>${esc(x[0])}</b><small>${esc(x[2])}</small></div><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}${F.length?`<h4 style="margin-top:14px">Lebensmittel</h4><div class="grid g3 fgrid3">${F.map(g=>`<div class="fgrp"><span class="st ${g[1]}">${g[0]}</span><ul>${g[2].map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`:''}${!B.length&&!F.length?'<div class="empty">Die Kontodaten werden geladen …</div>':''}${hlAt(s,null)}</div>`}
  if(r&&r.src&&/^report/.test(s.view))return frm(rSrc(r,s.view),r.t);
  if(s.view==='report-pdf')return r&&r.pdf?frm(r.pdf,r.t):'<div class="empty">Für diesen Bericht gibt es kein PDF.</div>';
  if(s.view==='reports')h=`<div class="kh"><b>${ic('report')} Berichte von ${fn}</b>${sees}</div><div class="klines">${reps.map(r=>`<div class="kline"><div><b>${r.t}</b><small>${r.pages} Seiten · ${r.sec.length} Abschnitte</small></div><div class="rhb"><button class="btn lime sm" onclick="event.stopPropagation();rOpen('${r.id}')">${ic('book')} Doppelseite</button><button class="btn line sm" onclick="event.stopPropagation();rHtml('${r.id}')">${ic('code')} HTML</button></div></div>`).join('')}</div>`;
@@ -1691,9 +1601,7 @@ function stageHtml(s){const reps=rReps(),r=reps.find(x=>x.id===s.reportId),fn=es
   <div class="rframe"><iframe id="rhf" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" title="${esc(r.t)}"></iframe><div class="rfov"></div></div>`:'<div class="empty">Für diesen Bericht gibt es keine HTML-Version.</div>'}`;
  else if(s.view==='report-html')h=`${rHead(r,s)}<div class="pfchips knav">${r.sec.map(x=>`<button class="rchip ${s.htmlAnchor==='abschnitt-'+x[0]?'on':''}" data-a="abschnitt-${x[0]}" onclick="event.stopPropagation();rAnchor('abschnitt-${x[0]}')">${x[1]}</button>`).join('')}</div>
   <div class="rhtml" id="rhtml" onscroll="rScroll()">${r.sec.map(x=>`<section id="abschnitt-${x[0]}" class="${s.htmlAnchor==='abschnitt-'+x[0]?'cur':''}"><h4>${x[1]}</h4>${x[3]?`<span class="st b">Dein Ergebnis: ${x[3]}</span>`:''}<p>${DTXT[x[0]]||`Was deine Gene über ${x[1]} sagen${x[3]?`. Dein Ergebnis: ${x[3]}`:''}.`}</p><p class="mut">Was das für deinen Alltag bedeutet: Empfehlungen zu Ernährung, Bewegung und Lebensstil, abgestimmt auf dein Ergebnis.</p>${[1,2,3].map(i=>`<div class="ln" style="width:${60+i*11}%"></div>`).join('')}</section>`).join('')}<div style="height:320px"></div></div>`;
- else if(s.view==='bedarf')h=`<div class="kh"><b>${ic('pill')} Mein Bedarf</b>${sees}</div><p class="mut">Aus den Gendaten berechnet: was ${fn} täglich braucht.</p><div class="klines">${cBed().map(x=>`<div class="kline"><div><b>${esc(x[0])}</b><small class="clamp2">${esc(x[2])}</small></div><b class="dose">${x[1]}</b></div>`).join('')}</div>${handBar('bedarf')}`;
- else if(s.view==='food')h=`<div class="kh"><b>${ic('apple')} Lebensmittelliste</b>${sees}</div><div class="grid g3 fgrid3">${cFood().map(g=>`<div class="fgrp"><span class="st ${g[1]}">${g[0]}</span><ul>${g[2].map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>${handBar('food')}`;
- return `<div class="rin" onclick="rPg(event,null)">${h}${hlAt(s,null)}</div>`}
+ return `<div class="rin">${h}${hlAt(s,null)}</div>`}
 function rStage(){const el=document.getElementById('rstage');if(!el)return;const s=rS();if(s.view==='reports'&&rPtr){rPtr=false;rLasUI()}rShare(s);const r0=rRep(),want=r0&&r0.src&&/^report/.test(s.view)?rSrc(r0,s.view):null,cf=document.getElementById('rdf');
  if(want&&cf&&cf.getAttribute('src')===want){rHl();const j=document.getElementById('rjson');if(j)j.textContent=JSON.stringify(s,null,1);return}
  el.innerHTML=s.view==='reports'?'':stageHtml(s);
@@ -1808,7 +1716,7 @@ function rPdf(id){if(rIsOn('report-pdf',id)){rStop();return}const r=(rReps()).fi
 function rShareBtn(){if(rS().view!=='reports'){rView('reports');return}const p=document.getElementById('rpick');if(p){p.scrollIntoView({block:'nearest',behavior:'smooth'});p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}toast('Wähle rechts, was du teilen möchtest')}
 document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('rfsb');if(!b)return;const f=!!document.fullscreenElement;b.innerHTML=ic(f?'fsexit':'fullscr');b.title=f?'Vollbild beenden':'Vollbild';b.setAttribute('aria-label',b.title)});
 function rFull(){const v=document.getElementById('rvid');if(document.fullscreenElement)document.exitFullscreen();else if(v&&v.requestFullscreen)v.requestFullscreen()}
-function rPick(s){const reps=rReps(),fn=esc(bFirst(rB())),L=[['bedarf','pill','Mein Bedarf'],['food','apple','Lebensmittelliste']];
+function rPick(s){const reps=rReps(),fn=esc(bFirst(rB()));
  if(!accOk()){const st=ACC[rSel];return `${kHead('lock','Berichte von '+fn)}<p class="mut">Bevor du Berichte und Listen teilen kannst, muss ${fn} den Zugriff in der NovoGenius-App freigeben. Die Freigabe gilt nur für diesen Termin.</p>
   ${st==='pending'?`<div class="rwait"><span class="rspin"></span>Warte auf die Freigabe von ${fn} …</div>`:`${st==='no'?`<p class="rno">${fn} hat den Zugriff abgelehnt.</p>`:''}<button class="btn lime rgo" onclick="rAsk()">${ic('lock')} ${st==='no'?'Erneut anfragen':'Zugriff vom Kunden anfordern'}</button>`}`}
  const F=r=>[['report','book','Doppelseite',r.src||r.img||!r.html],['report-pdf','filetx','PDF',r.src||r.pdf],['report-html','code','HTML',r.src||r.html]].filter(x=>x[3]);
@@ -1824,24 +1732,18 @@ function rTick(){const e=document.getElementById('rtime'),j=RJ[rSel],b=rB();if(!
  const sec=Math.floor((Date.now()-j.t0)/1000),m=Math.max(1,Math.ceil(sec/60));e.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
  document.getElementById('rbill').textContent=`${m} von ${b.dur} Min.`+(m>b.dur?` · +${m-b.dur} Min. (fester Preis)`:'')}
 function rMount(){rStage();rPub();rAccUI();rChR();rLookApply();rDevs();if(RM.s){RM.meter();bApi.vAttach()}else RM.get();clearInterval(RTI);RTI=setInterval(rTick,1000);rTick()}
-const CHAT={};let RCHF='all';
-const rCh=()=>CHAT[rSel]||(CHAT[rSel]={m:[],show:null});
+const CHAT={};
+const rCh=()=>CHAT[rSel]||(CHAT[rSel]={m:[]});
 const rLiveB=()=>{const b=rB();return bApi.on&&b&&b.live};
 function rChAdd(e,from){const c=rCh();if(!e||!e.cid||c.m.some(x=>x.cid===e.cid))return;c.m.push({cid:e.cid,text:String(e.text||''),q:!!e.q,name:e.name||(from==='advisor'?'Du':bFirst(rB())),at:e.at||new Date().toISOString(),from:from||'customer',done:false});rChR()}
-function rChApply(type,x,from){x=x||{};const c=rCh();if(type==='chat')rChAdd(x,from);
- else if(type==='q-show'){c.show=x.cid||null;rChR()}
- else if(type==='q-done'){const m=c.m.find(y=>y.cid===x.cid);if(m)m.done=true;if(c.show===x.cid)c.show=null;rChR()}}
-function rChSend(){const t=document.getElementById('rchin'),q=document.getElementById('rchq');if(!t)return;const text=t.value.trim();if(!text)return;
+function rChApply(type,x,from){x=x||{};const c=rCh();if(type==='chat')rChAdd(x,from);}
+function rChSend(){const t=document.getElementById('rchin');if(!t)return;const text=t.value.trim();if(!text)return;
  const e={cid:'a-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),text,q:false,name:bApi.advName||'Dein Betreuer',at:new Date().toISOString()};
- rChAdd(e,'advisor');t.value='';if(q)q.checked=false;if(rLiveB())bApi.ev('chat',e);if(e.q)alog('Frage gestellt: '+text)}
-function rQShow(cid){rCh().show=cid;rChR();if(rLiveB())bApi.ev('q-show',{cid});const m=rCh().m.find(x=>x.cid===cid);if(m)alog('Frage eingeblendet: '+m.text)}
-function rQDone(cid){rChApply('q-done',{cid});if(rLiveB())bApi.ev('q-done',{cid})}
+ rChAdd(e,'advisor');t.value='';if(rLiveB())bApi.ev('chat',e)}
 function rChKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();rChSend()}}
-function rChIn(el){}
 const rChTime=a=>{const d=new Date(a);return isNaN(d)?'':d.toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})};
 function rChR(){const c=rCh(),l=document.getElementById('rchl');
- if(l){l.innerHTML=c.m.map(m=>`<div class="rmsg ${m.from==='advisor'?'me':''}"><div class="rmh"><b>${esc(m.from==='advisor'?'Du':m.name)}</b><small>${rChTime(m.at)}</small></div><div class="rmt">${esc(m.text)}</div></div>`).join('')||`<div class="rchempty">Noch keine Nachrichten. Schreib ${esc(bFirst(rB()))} etwas oder warte auf eine Nachricht.</div>`;l.scrollTop=l.scrollHeight}
- const o=document.getElementById('rqov');if(o)o.innerHTML=''}
+ if(l){l.innerHTML=c.m.map(m=>`<div class="rmsg ${m.from==='advisor'?'me':''}"><div class="rmh"><b>${esc(m.from==='advisor'?'Du':m.name)}</b><small>${rChTime(m.at)}</small></div><div class="rmt">${esc(m.text)}</div></div>`).join('')||`<div class="rchempty">Noch keine Nachrichten. Schreib ${esc(bFirst(rB()))} etwas oder warte auf eine Nachricht.</div>`;l.scrollTop=l.scrollHeight}}
 const rChCard=()=>`<div class="card rchat">${kHead('chat','Chat mit '+esc(bFirst(rB())))}
  <div class="rchl" id="rchl"></div>
  <div class="rchw"><textarea id="rchin" rows="2" placeholder="Nachricht an ${esc(bFirst(rB()))} …" onkeydown="rChKey(event)"></textarea>
@@ -1855,8 +1757,8 @@ function rTog(el,k){const j=RJ[rSel]||RMP;j[k]=!j[k];const on=j[k];el.classList.
  const me=document.getElementById('rme');if(k==='cam'&&me){me.querySelector('i').textContent=on?'Du':'Kamera aus';me.classList.toggle('off',!on)}}
 function rEnd(){const b=rB(),j=RJ[b.id],id=b.id,m=Math.max(1,Math.ceil((Date.now()-j.t0)/6e4)),over=Math.max(0,m-b.dur),extra=0;/* keine automatische Nachverrechnung (19.11.2026, wie NovoGenius-Kundenseite) */
  b.done={min:m,extra,note:RNOTE[id]||''};delete RJ[id];clearInterval(RTI);if(document.fullscreenElement)document.exitFullscreen();RM.stop();alog(`Beratung beendet nach ${m} Min.`);bApi.end(b);
- const given=['bedarf','food'].filter(l=>(HAND[id+':'+l]||{}).st==='ok').map(l=>VLBL[l]).join(', ')||'nichts';bTab='termine';location.hash='beratung';
- setTimeout(()=>drawer(`<div class="eyebrow" style="color:var(--berry)">Beratung beendet · ${id}</div><h3 style="margin:6px 0">${esc(bCust(b).name)}</h3><dl class="kv"><dt>Dauer</dt><dd>${m} Min.</dd><dt>Gebucht</dt><dd>${b.dur} Min. · ${bPrice(b)}</dd><dt>Überzogen</dt><dd>${over?`${over} Min. · nicht verrechnet (Verlängerung nur mit Zustimmung des Kunden)`:'keine'}</dd><dt>Übergeben</dt><dd>${given}</dd><dt>Notiz</dt><dd>${esc(b.done.note)||'—'}</dd></dl><p class="mut">Abgerechnet wird über den Novogenia-Shop. Der Zugriff auf die Berichte ist jetzt wieder gesperrt.</p>`),80)}
+ bTab='termine';location.hash='beratung';
+ setTimeout(()=>drawer(`<div class="eyebrow" style="color:var(--berry)">Beratung beendet · ${id}</div><h3 style="margin:6px 0">${esc(bCust(b).name)}</h3><dl class="kv"><dt>Dauer</dt><dd>${m} Min.</dd><dt>Gebucht</dt><dd>${b.dur} Min. · ${bPrice(b)}</dd><dt>Überzogen</dt><dd>${over?`${over} Min. · nicht verrechnet (Verlängerung nur mit Zustimmung des Kunden)`:'keine'}</dd><dt>Notiz</dt><dd>${esc(b.done.note)||'—'}</dd></dl><p class="mut">Abgerechnet wird über den Novogenia-Shop. Der Zugriff auf die Berichte ist jetzt wieder gesperrt.</p>`),80)}
 const lockCard=(t,x)=>`<div class="card lockc"><span class="lki">${ic('lock')}</span><div><b>${t}</b><p class="mut" style="margin:6px 0 0">${x}</p></div></div>`;
 P.raum=()=>{const b=rB();if(!b)return P.beratung();const c=bCust(b),back=`<div class="backlink"><a class="btn line sm" href="#beratung">${ic('back')} Online-Beratung</a></div>`;
  if(!advOk(b))return back+lockCard('Kein Zugriff','Dieser Kunde ist dir nicht zugewiesen.');
@@ -1874,7 +1776,7 @@ P.raum=()=>{const b=rB();if(!b)return P.beratung();const c=bCust(b),back=`<div c
   <div class="rsh rst" onclick="rMain('share')"><div class="rsbar"><span class="rsdot"></span><span>Du teilst: <b id="rsl">${esc(shLbl(s))}</b></span><button class="rslas ${rPtr?'on':''}" data-las onclick="event.stopPropagation();rPtrT()" title="Laserpointer: Kunde sieht, wohin du zeigst" aria-label="Laserpointer">${ic('laser')}</button><button class="rsx" onclick="event.stopPropagation();rView('reports')" title="Teilen beenden" aria-label="Teilen beenden">${ic('x')}</button></div><div id="rstage" class="rstage"></div><div class="rlas" onmousemove="rLas(event)" onmouseleave="rLasOut(event)" onclick="rLasClick(event)"><span class="rlasd"></span></div></div>
   <div class="rt rcust ${b.demo?'rdemo':''}" onclick="rMain('cust')"><video id="rvr" autoplay playsinline></video><span class="av">${ini}</span><span class="nm">${esc(c.name)} · ${b.demo?'Demo-Kundin':'NovoGenius-App'}</span></div>
   <div class="rt me ${j.cam?'':'off'}" id="rme" onclick="rMain('me')"><video id="rvl" autoplay muted playsinline></video><i>${j.cam?'Du':'Kamera aus'}</i><span class="nm">Du</span></div>
-  <div id="racc"></div><div id="rqov"></div>
+  <div id="racc"></div>
   <button class="rfsb" id="rfsb" onclick="event.stopPropagation();rFull()" title="Vollbild" aria-label="Vollbild">${ic(document.fullscreenElement?'fsexit':'fullscr')}</button>
  </div>${rBar(true,rViewP())}</div>
  <div class="rside"><div class="card rpick" id="rpick">${rPick(s)}</div>${rChCard()}
@@ -1885,16 +1787,17 @@ P.raum=()=>{const b=rB();if(!b)return P.beratung();const c=bCust(b),back=`<div c
 /* ---------- Live-Backend "geneius-beratung" (PocketBase, gebaut von GENIUS APP) ----------
    Erreichbar → ersetzt die Demo-Daten. Freie Zeiten liegen dort als einzelne Termin-Einheiten (slots).
    Video: WebRTC 1:1, Signalisierung über events (hello/ready → Berater sendet offer, Kunde answer, ICE beidseitig). */
-const bApi={cd:{},on:false,tried:false,tok:'',rec:null,adv:null,advRec:null,reps:{},room:{},hand:{},pb:null,pc:null,qc:[],local:null,remote:null,joinAt:0,
+const bApi={cd:{},on:false,tried:false,tok:'',rec:null,adv:null,advRec:null,reps:{},room:{},pb:null,pc:null,qc:[],local:null,remote:null,joinAt:0,
  async req(m,p,body){const r=await fetch(BAPI+p,{method:m,headers:Object.assign({'Content-Type':'application/json'},this.tok?{Authorization:this.tok}:{}),body:body?JSON.stringify(body):undefined});
   if(!r.ok){let t='';try{t=(await r.json()).message||''}catch(e){}throw new Error(t||r.status)}return r.status===204?null:r.json()},
  iso(d,m){return new Date(new Date(d+'T00:00').getTime()+m*6e4).toISOString()},
  slotSave(s){if(!this.on)return;this.req('POST','/api/collections/slots/records',{start:this.iso(s.d,s.a),end:this.iso(s.d,s.b)}).then(x=>s.rid=x.id).catch(e=>toast('Freie Zeit nicht gespeichert: '+e.message))},
  slotDel(s){if(this.on&&s.rid)this.req('DELETE','/api/collections/slots/records/'+s.rid).catch(e=>toast('Löschen fehlgeschlagen: '+e.message))},
  advSave(){if(!this.on||!this.advRec)return;clearTimeout(this.ta);this.ta=setTimeout(()=>this.req('PATCH','/api/collections/advisors/records/'+this.advRec,{rateEur:ADV.rate,slotMin:ADV.dur,langs:ADV.langs.split(',').map(x=>x.trim()).filter(Boolean),bio:ADV.intro}).catch(()=>{}),600)},
- state(s){if(!this.on||!this.room[rSel])return;const id=this.room[rSel];if(this.t)return;this.t=setTimeout(()=>{this.t=0;this.req('PATCH','/api/collections/rooms/records/'+id,{state:s}).catch(()=>{})},120)},
+ state(s){if(!this.on||!this.room[rSel])return;(this.sq=this.sq||{})[this.room[rSel]]=s;if(!this.t&&!this.sf)this.t=setTimeout(()=>this.stFlush(),120)},
+ stFlush(){this.t=0;const id=Object.keys(this.sq||{})[0];if(!id||this.sf)return;const st=this.sq[id];delete this.sq[id];this.sf=true;/* je Raum der neueste Zustand, eine Anfrage gleichzeitig, höchstens 8 s warten */
+  Promise.race([this.req('PATCH','/api/collections/rooms/records/'+id,{state:st}).catch(()=>{}),new Promise(z=>setTimeout(z,8000))]).finally(()=>{this.sf=false;if(Object.keys(this.sq).length&&!this.t)this.t=setTimeout(()=>this.stFlush(),40)})},
  ev(type,data,bk){return this.req('POST','/api/collections/events/records',{booking:bk||rSel,type,data:data||{}}).catch(()=>null)},
- handover(list,payload){const bk=rSel;this.ev('handover',{list,payload},bk).then(x=>{if(x)this.hand[x.id]=[bk,list];else toast('Übergabe fehlgeschlagen')})},
  async loadPb(){if(this.pb)return this.pb;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pocketbase@0.26.2/dist/pocketbase.umd.js';s.integrity='sha384-PyEqd9CedmsyU7NKgzIEmFQVNmsddeiQtKXCrHb7r0pERoeI7MVI3S3gCOkFvo0s';s.crossOrigin='anonymous';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
   this.pb=new PocketBase(BAPI);this.pb.authStore.save(this.tok,this.rec);return this.pb},
  loadReps(id){if(!this.on)return;
@@ -1912,15 +1815,14 @@ const bApi={cd:{},on:false,tried:false,tok:'',rec:null,adv:null,advRec:null,reps
   (RM.s?Promise.resolve(RM.s):RM.get()).then(m=>{if(!m||rSel!==id)return;this.local=m;this.vAttach();if(this.pc)this.call()}); // nicht blockieren: Signalisierung startet sofort
   const pb=await this.loadPb().catch(()=>null);
   if(pb){await pb.collection('events').unsubscribe('*').catch(()=>{});await pb.collection('events').subscribe('*',e=>{if(e.action==='create')this.onEv(e.record)},{filter:`booking="${id}"`}).catch(e=>console.warn('Realtime',e))}
-  this.req('GET',`/api/collections/events/records?perPage=500&sort=created&filter=${encodeURIComponent(`booking="${id}" && (type="chat" || type="q-show" || type="q-done")`)}`).then(x=>{if(rSel===id)(x.items||[]).forEach(e=>rChApply(e.type,e.data,e.from))}).catch(()=>{});
+  this.req('GET',`/api/collections/events/records?perPage=500&sort=created&filter=${encodeURIComponent(`booking="${id}" && type="chat"`)}`).then(x=>{if(rSel===id)(x.items||[]).forEach(e=>rChApply(e.type,e.data,e.from))}).catch(()=>{});
   await this.ev('hello',{},id);
   const since=new Date(Date.now()-6e5).toISOString().replace('T',' ');
   this.req('GET',`/api/collections/events/records?perPage=1&sort=-created&filter=${encodeURIComponent(`booking="${id}" && type="hello" && from!="advisor" && created>="${since}"`)}`).then(x=>{if(x.items&&x.items.length)this.call()}).catch(()=>{})},
- onEv(d){if(d&&d.booking===rSel&&/^(chat|q-show|q-done)$/.test(d.type)){if(d.from!=='advisor'){rChApply(d.type,d.data,d.from);if(d.type==='chat')toast((d.data&&d.data.q?'Neue Frage von ':'Nachricht von ')+bFirst(rB()))}return}
+ onEv(d){if(d&&d.booking===rSel&&d.type==='chat'){if(d.from!=='advisor'){rChApply(d.type,d.data,d.from);toast('Nachricht von '+bFirst(rB()))}return}
   if(!d||d.from==='advisor'||d.booking!==rSel)return;const t=d.created?Date.parse(d.created.replace(' ','T')):Date.now();if(t<this.joinAt-3000)return;const x=d.data||{};
   if(d.type==='hello'||d.type==='ready'){alog('Kunde ist beigetreten');this.call()}
   else if(d.type==='signal')this.sig(x);
-  else if(d.type==='handover-ack'){const h=this.hand[x.handoverId];if(h&&h[0]===rSel)rAck(h[1]);else if(x.list)rAck(x.list)}
   else if(d.type==='access-grant')rAccAns(x.granted!==false,x.scope);
   else if(d.type==='access-deny')rAccAns(false,x.scope);
   else if(d.type==='consent-revoke')rRevoke(x.scope);
@@ -1943,10 +1845,8 @@ const bApi={cd:{},on:false,tried:false,tok:'',rec:null,adv:null,advRec:null,reps
  // HTML-Bericht direkt im iframe (Server erlaubt per frame-ancestors github.io, 127.0.0.1, localhost); Sprung über den Hash der App: #/seite/<ref>, ohne Neuladen.
  // Nur bei file:// (Origin null, nicht erlaubt) wird der Bericht per fetch als Blob-URL geladen.
  async htmlLoad(r){const f=document.getElementById('rhf');if(!f)return;const frag=()=>{const ref=this.ref(r,rS().htmlAnchor);return ref?'#/seite/'+encodeURIComponent(ref):''};
-  if(location.protocol!=='file:'){f.onload=()=>{if(!f._once){f._once=1;setTimeout(()=>this.htmlGo(r,rS().htmlAnchor),400)}};f.src=r.html.split('#')[0]+frag();return}
-  try{if(!r._doc){const t=await fetch(r.html).then(x=>{if(!x.ok)throw new Error(x.status);return x.text()});const base=`<base href="${r.html.split('#')[0]}">`;const doc=/<head[^>]*>/i.test(t)?t.replace(/<head[^>]*>/i,m=>m+base):base+t;r._doc=URL.createObjectURL(new Blob([doc],{type:'text/html'}))}}
-  catch(e){const n=document.createElement('div');n.className='empty';n.textContent='HTML-Bericht nicht verfügbar ('+e.message+')';f.replaceWith(n);return}
-  if(document.getElementById('rhf')!==f)return;f.onload=()=>setTimeout(()=>this.htmlGo(r,rS().htmlAnchor),400);f.src=r._doc+frag()},
+  if(location.protocol==='file:'){const n=document.createElement('div');n.className='empty';n.textContent='Den HTML-Bericht zeigt NovoPilot nur über http(s), z. B. http://127.0.0.1 statt als Datei.';f.replaceWith(n);return}
+  f.onload=()=>{if(!f._once){f._once=1;setTimeout(()=>this.htmlGo(r,rS().htmlAnchor),400)}};f.src=r.html.split('#')[0]+frag()},
  htmlGo(r,a){const f=document.getElementById('rhf'),ref=this.ref(r,a);if(!f||!ref)return;const base=(f.src||'').split('#')[0];if(base)f.src=base+'#/seite/'+encodeURIComponent(ref)}};
 const bLiveOk=()=>/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)||new URLSearchParams(location.search).get('live')==='1';
 const HTTPS=u=>/^(https:\/\/|\/(?!\/))[^\s"'<>`]*$/.test(u||'')?u:'';
@@ -1959,11 +1859,13 @@ async function bLive(){bApi.tried=true;if(!bLiveOk())return;try{const ctl=new Ab
  const sl=await bApi.req('GET',`/api/collections/slots/records?perPage=500&filter=${f}`),bk=await bApi.req('GET',`/api/collections/bookings/records?perPage=500&sort=start&filter=${f}`);
  const loc=x=>{const d=new Date(x.replace(' ','T'));return[dIso(d),d.getHours()*60+d.getMinutes()]};
  SLOTS=sl.items.map(s=>{const[d,a]=loc(s.start),b=loc(s.end)[1];return{d,a,b,rid:s.id,booked:!!s.booked}});
+ const keepDemo=BOOKINGS.filter(b=>b.demo);/* laufender Demo-Termin bleibt, wenn das Backend später antwortet */
  BOOKINGS=bk.items.map(x=>{const[d,t]=loc(x.start),dur=x.minutes||Math.round((Date.parse(x.end.replace(' ','T'))-Date.parse(x.start.replace(' ','T')))/6e4);
   return{id:x.id,live:true,d,t,dur,price:x.priceEur||0,free:!!x.free,cancel:x.status==='cancelled',cust:{name:x.customerName||'Kunde'},
    consent:x.consentAt?new Date(x.consentAt.replace(' ','T')).toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'})+' Uhr':'',
    done:x.status==='done'?{min:x.billedMinutes||dur,extra:0,note:''}:null}});
  BOOKINGS.forEach((b,i)=>{const x=bk.items[i];if(x.consentAt)ACC[b.id]='ok';if(x.accountAt)ACCX[b.id]='ok'});/* Freigaben aus der Buchung: consentAt = Berichte, accountAt = Kundenkonto */
+ BOOKINGS.push(...keepDemo);
  BNOW=new Date();setInterval(()=>{BNOW=new Date()},3e4);bApi.on=true;toast('Live-Backend verbunden'+(bApi.advName?' · '+bApi.advName:''));render(true)}catch(e){console.info('Online-Beratung: Demo-Daten (Backend nicht erreichbar)',e)}}
 
 const TOUR=[
