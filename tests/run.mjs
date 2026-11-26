@@ -92,9 +92,9 @@ for (const width of [1280, 375]) {
   for (const id of ids) check(G, `NAV-Eintrag "${id}" hat eine Seite P.${id}`, typeof P[id] === 'function', 'faellt auf Startseite zurueck');
   const first = env.run('PARTNERS[0].id');
   const nCust = env.run('CUSTOMERS.length');
-  const routes = [...ids, 'kunde-0', `kunde-${nCust - 1}`, `partner-${first}`, 'raum-DEMO'];
+  const routes = [...ids, 'kunde-0', `kunde-${nCust - 1}`, `partner-${first}`, 'raum-DEMO', 'einw-0', 'arzt-0'];
   // Grenzwerte: ungueltige Hashes muessen auf eine sinnvolle Seite zurueckfallen
-  const edge = ['gibtsnicht', 'kunde-999', 'kunde-abc', 'kunde--1', 'partner-gibtsnicht', 'raum-gibtsnicht', 'raum-', 'partner-<img src=x onerror=alert(1)>'];
+  const edge = ['gibtsnicht', 'kunde-999', 'kunde-abc', 'kunde--1', 'partner-gibtsnicht', 'raum-gibtsnicht', 'raum-', 'einw-999', 'arzt-abc', 'einw-', 'partner-<img src=x onerror=alert(1)>'];
   for (const r of [...routes, ...edge]) {
     const { err: e, html, timerErrors } = await renderRoute(env, '#' + r);
     const label = (edge.includes(r) ? 'Grenzwert ' : 'Route ') + '#' + r;
@@ -345,6 +345,41 @@ function berater(search) {
   }
   check(G, 'HTML-Bericht ohne Blob/<base>-Umweg (CSP-tauglich), frame-src ohne blob:', !/createObjectURL\(new Blob\(\[doc\]/.test(npHtml) && !/frame-src[^;]*blob:/.test(npHtml));
   check(G, 'Live-Termine ersetzen den laufenden Demo-Termin nicht', /const keepDemo=BOOKINGS\.filter\(b=>b\.demo\)/.test(npHtml) && /BOOKINGS\.push\(\.\.\.keepDemo\)/.test(npHtml));
+}
+
+// ---------- 8) Einverständnis und ärztliche Beantragung (26.11.2026) ----------
+if (NP) {
+  const G = '8 Einverstaendnis und Arzt';
+  const R = async h => (await renderRoute(NP, '#' + h)).html;
+  const st = await R('settings');
+  check(G, 'Einstellungen: zwei Schalter je Mandant', (st.match(/onclick="mfSet\('(consent|doctor)'\)"/g) || []).length === 2 && st.includes('Funktionen dieses Mandanten'));
+  const k2 = await R('kunde-2');
+  check(G, 'Kunde mit fehlendem Pflichtfeld: Hinweis und gesperrter Knopf', /Es fehlen Pflichtfelder: Telefon/.test(k2) && /<button class="btn lime sm" disabled onclick="einwSend\(2\)"/.test(k2), k2.match(/einwSend\(2\)[^>]*/)?.[0] || 'kein Knopf');
+  const k0 = await R('kunde-0');
+  check(G, 'Kunde vollstaendig: Bereich und Senden-Knopf aktiv', k0.includes('id="k-docs"') && /<button class="btn lime sm"  onclick="einwSend\(0\)"/.test(k0) && k0.includes('arztSend(0)'));
+  const e0 = await R('einw-0');
+  check(G, 'Kundenseite ohne gesendete E-Mail zeigt keinen Unterschriftsbogen', !e0.includes('sg-k') && e0.includes('noch keine E-Mail'));
+  NP.run("einwGo(0)");
+  const e1 = await R('einw-0');
+  check(G, 'Nach dem Senden: Bogen mit Geburtsdatum, drei Pflicht-Haekchen und Unterschriftsfeld', ['ea-geb', 'ea-c1', 'ea-c2', 'ea-c3', 'id="sg-k"'].every(k => e1.includes(k)) && e1.includes('Gesundheits- und Werberichtlinien'));
+  check(G, 'Volljaehrigkeit: unter 18 abgelehnt, ab 18 erlaubt, Unsinn abgelehnt', NP.run("[age18('2012-05-01'),age18('1985-03-14'),age18('abc'),age18('')].join()") === 'false,true,false,false');
+  {
+    const n = new Date(), p2 = x => String(x).padStart(2, '0'), y18 = n.getFullYear() - 18, t = d => `${d.getFullYear() - 18}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+    const tom = new Date(n); tom.setDate(n.getDate() + 1);
+    check(G, 'Volljaehrigkeit genau am 18. Geburtstag (heute ja, morgen nein)', NP.run(`[age18('${t(n)}'),age18('${t(tom)}'),age18('${y18}-13-01')].join()`) === 'true,false,false');
+  }
+  NP.run("AP={i:0,name:'Dr. <b>X</b> \"Y\"',mail:'a@b.at'};arztGo(0)");
+  const a1 = await R('arzt-0');
+  check(G, 'Arztseite: Bogen mit Fachrichtung und Unterschrift, Name einmal maskiert', a1.includes('aa-fach') && a1.includes('id="sg-a"') && !a1.includes('<b>X</b>') && a1.includes('Dr. &lt;b>X&lt;/b>') && !a1.includes('&amp;lt;'));
+  check(G, 'Unterschrift auch per getipptem Namen (Tastatur)', a1.includes('id="sg-a-t"') && /oninput="sgType\('sg-a',this.value\)"/.test(a1));
+  NP.run("EINW[0]=Object.assign(EINW[0],{st:'signed',at:nowD(),sig:'data:image/png;base64,AAAA'});ARZT[0]=Object.assign(ARZT[0],{st:'signed',at:nowD(),fach:'Allgemeinmedizin',sig:'data:image/png;base64,AAAA'})");
+  const k0b = await R('kunde-0');
+  check(G, 'Beides beim Kunden hinterlegt (Status, Unterschrift, Verlauf)', /Unterschrieben<\/span>/.test(k0b) && /Beantragt<\/span>/.test(k0b) && (k0b.match(/class="sgv"/g) || []).length === 2 && k0b.includes('Einverständnis unterschrieben') && k0b.includes('Ärztliche Beantragung unterschrieben'));
+  NP.run("MFUN.consent=false;MFUN.doctor=false");
+  const k0c = await R('kunde-0'), e2 = await R('einw-0');
+  check(G, 'Ausgeschaltet: kein Bereich, kein Sprung-Chip, Seiten gesperrt', !k0c.includes('k-docs') && e2.includes('ausgeblendet'));
+  NP.run("MFUN.consent=true;MFUN.doctor=true");
+  check(G, 'Werbe-/Marketing-Einwilligung nicht an die Analyse gekoppelt (kein Newsletter-Zwang)', !/newsletter/i.test(e1));
 }
 
 // ---------- Ausgabe ----------
