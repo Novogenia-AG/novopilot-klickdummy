@@ -368,6 +368,9 @@ html.lt{background:#D5DFEC;--wash:#E4EAF3;--line:rgba(0,34,94,.18);--pg:#0B2350;
 .wznav .btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 /* Kundenseite */
 .field>.fpf{align-self:flex-start}.eachk .fpf{white-space:nowrap}
+.odocs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}.odb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 6px;border-radius:12px;background:#fff;border:1px solid rgba(0,34,94,.16);text-align:left;cursor:pointer;color:var(--ink)}
+.odb:hover{border-color:var(--plum)}.odb:focus-visible{outline:3px solid var(--lime);outline-offset:2px}.odm{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;flex:none;background:#EEF1F6;color:var(--soft)}
+.odb.ok .odm{background:#3d7a12;color:#fff}.odb.wait .odm{background:#F5B800;color:#3a2a00}.odb.todo .odm{background:var(--lime);color:var(--lime-ink)}.odb.off{opacity:.55;cursor:default}.odt b{display:block;font-size:13px;line-height:1.2}.odt small{display:block;font-size:11.5px;color:var(--soft);line-height:1.25}
 .sgpad{position:relative;border:2px dashed rgba(0,34,94,.28);border-radius:16px;background:#fff;touch-action:none;margin-top:8px}.sgpad canvas{display:block;width:100%;height:180px;cursor:crosshair;border-radius:14px}.sgpad.on{border-style:solid;border-color:var(--plum)}
 .sghint{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#9aa3b2;font-size:14px;pointer-events:none}.sgpad.on .sghint{display:none}.sgline{position:absolute;left:24px;right:24px;bottom:38px;border-bottom:1px solid #c9d1de;pointer-events:none}
 .sgv{display:flex;flex-direction:column;gap:4px;margin-top:10px}.sgv img{max-width:260px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}.sgv small{color:var(--soft);font-size:12px}
@@ -980,7 +983,7 @@ function fBar(F,N,defs,ph,hits,total,unit){const act=fActive(F,N,defs);
 // Bestellkarte – gleiche Komponente auf Kunden-, Bestell- und Drawer-Ansicht
 function orderCard(o,showCust){const c=COMMISSIONS.find(x=>x.no===o.no);
   return `<div class="ocard" onclick="orderDrawer('${o.no}')"><div class="lead"><span class="lic">${ic('box')}</span><div style="min-width:0"><div class="t">${o.prod}</div>${showCust?`<div class="ocust">${ic('user')} ${o.cust}</div>`:''}<div class="lastord">${ic('clock')} Bestellung ${ago(o.date)}</div></div></div>
-    <div class="r">${st(o.status)}<div class="ometa"><span class="money">${eur(o.price)}</span><span class="info" tabindex="0" onclick="event.stopPropagation()">i<span class="tip">Bestellt am ${dshort(o.date)}, ${o.date.split(' ')[1]} Uhr<br>${PROBE[probeOf(o)][0]}${o.barcode?' · '+o.barcode:''}${c?'<br>Provision: '+eur(c.amt):''}</span></span></div></div></div>`}
+    <div class="r">${st(o.status)}<div class="ometa"><span class="money">${eur(o.price)}</span><span class="info" tabindex="0" onclick="event.stopPropagation()">i<span class="tip">Bestellt am ${dshort(o.date)}, ${o.date.split(' ')[1]} Uhr<br>${PROBE[probeOf(o)][0]}${o.barcode?' · '+o.barcode:''}${c?'<br>Provision: '+eur(c.amt):''}</span></span></div></div>${oDocs(o)}</div>`}
 
 // Provision als Bestellkarte: gleiche Karte, rechts Provisionsbetrag + Provisionsstatus
 function commCard(c){const o=ORDERS.find(x=>x.no===c.no)||{no:c.no,prod:'Bestellung',cust:'—',date:c.date,status:''};
@@ -1075,7 +1078,7 @@ function geneHow(e){const c=CUSTOMERS.find(x=>x.email===e);if(!c)return;const t=
 const CUST_X=[
  {kd:'K-10482',anr:'Frau',tel:'+43 664 0000 101',lang:'Deutsch',bill:['Getreidegasse 12','5020 Salzburg','Österreich'],ship:null,src:'Über deinen Shop-Link',login:'28/10/2026 18:40',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:1}},
  {kd:'K-10377',anr:'Herr',tel:'+43 676 0000 202',lang:'Deutsch',bill:['Mariahilfer Straße 88/4','1070 Wien','Österreich'],ship:['Büro: Wiedner Hauptstraße 23','1040 Wien','Österreich'],src:'Von dir angelegt (Partnerbestellung)',login:'26/10/2026 07:55',cons:{agb:1,ds:1,gen:1,portal:1,mkt:1,contact:1}},
- {kd:'K-10291',anr:'Frau',tel:'',lang:'Deutsch',bill:['Landstraße 41','4020 Linz','Österreich'],ship:null,src:'Über deinen Shop-Link',login:'',cons:{agb:1,ds:1,gen:0,portal:0,mkt:0,contact:1}},
+ {kd:'K-10291',anr:'Frau',tel:'+43 650 0000 303',lang:'Deutsch',bill:['Landstraße 41','','Österreich'],ship:null,src:'Über deinen Shop-Link',login:'',cons:{agb:1,ds:1,gen:0,portal:0,mkt:0,contact:1}},
  {kd:'K-10288',anr:'Herr',tel:'+43 699 0000 404',lang:'Englisch',bill:['Herrengasse 7','8010 Graz','Österreich'],ship:null,src:'Von dir angelegt (Sammel-Upload)',login:'28/10/2026 13:10',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:0}},
  {kd:'K-10154',anr:'Frau',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Maximilianstraße 15','80539 München','Deutschland'],ship:['Packstation 112','80331 München','Deutschland'],src:'Über deinen Shop-Link',login:'29/10/2026 20:02',cons:{agb:1,ds:1,gen:1,portal:1,mkt:1,contact:1}},
  {kd:'K-10151',anr:'Frau',tel:'+49 151 0000 505',lang:'Deutsch',bill:['Maximilianstraße 15','80539 München','Deutschland'],ship:null,src:'Über deinen Shop-Link',login:'18/08/2026 16:20',cons:{agb:1,ds:1,gen:1,portal:1,mkt:0,contact:1}},
@@ -1084,13 +1087,12 @@ const CONS=[['agb','AGB akzeptiert'],['ds','Datenschutzhinweise erhalten'],['gen
 // Mandanten-Funktionen (24.11./26.11.2026, Daniel): schaltet der Novogenia-Bediener je Mandant sichtbar oder unsichtbar.
 // consent = Einverständnis des Kunden digital einholen, doctor = ärztliche Beantragung einholen. Demo: gemerkt im Browser.
 const MFUN=(()=>{let v={};try{v=JSON.parse(localStorage.getItem('np-mandant-funktionen')||'{}')}catch(e){}return{consent:v.consent!==false,doctor:v.doctor!==false}})();
-function mfSet(k){MFUN[k]=!MFUN[k];try{localStorage.setItem('np-mandant-funktionen',JSON.stringify(MFUN))}catch(e){}render(true);toast((k==='consent'?'Einverständnis einholen':'Ärztliche Beantragung')+(MFUN[k]?' ist für diesen Mandanten sichtbar':' ist für diesen Mandanten ausgeblendet'))}
+function mfSet(k){MFUN[k]=!MFUN[k];try{localStorage.setItem('np-mandant-funktionen',JSON.stringify(MFUN))}catch(e){}render(true);toast((k==='consent'?'Einverständnis einholen':'Ärztliche Anforderung')+(MFUN[k]?' ist für diesen Mandanten sichtbar':' ist für diesen Mandanten ausgeblendet'))}
 // Je Kunde (Index in CUSTOMERS): {st:'sent'|'signed', sentAt, at, prod, sig, ...}. Nur im Speicher (Demo), echte Ablage beim Kunden im Backend.
 const EINW={},ARZT={};
 const nowD=()=>'30/10/2026 '+new Date().toTimeString().slice(0,5); // Demo-Datum wie ago(), echte Uhrzeit
 const atTxt=d=>`${ago(d)}, ${d.split(' ')[1]} Uhr`;
-const kMiss=(c,x)=>[[x.anr,'Anrede'],[/\S+\s+\S+/.test(c.name),'Vor- und Nachname'],[/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.email),'E-Mail-Adresse'],[x.tel,'Telefon'],[x.lang,'Sprache'],[x.bill&&x.bill.length>=3&&x.bill.every(Boolean),'Rechnungsadresse']].filter(a=>!a[0]).map(a=>a[1]);
-const kAna=c=>{const a=custOrders(c).filter(o=>!NON_DNA.includes(o.prod));return a.length?a[0].prod:'NovoDaily Lifestyle Analyse'};
+const kMiss=(c,x)=>[[/\S+\s+\S+/.test(c.name),'Vor- und Nachname'],[/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.email),'E-Mail-Adresse'],[x.bill&&x.bill.length>=3&&x.bill.every(Boolean),'Adresse']].filter(a=>!a[0]).map(a=>a[1]);
 const prodInfo=n=>{const p=PRODUCTS.find(p=>p[0]===n||p[4]===n);return p?[p[4],p[8]]:[n,'Genetische Analyse zu Ernährung, Bewegung und Lebensstil.']};
 const SGN={};
 function sgSize(cv){const r=window.devicePixelRatio||1,w=cv.clientWidth||600,h=cv.clientHeight||180;cv.width=w*r;cv.height=h*r;const g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);g.lineWidth=2.6;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#00225E';cv._w=w;return g}
@@ -1111,36 +1113,49 @@ const age18=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return fal
  const ny=n.getFullYear(),nm=n.getMonth()+1,nd=n.getDate();return ny-y>18||(ny-y===18&&(nm>mo||(nm===mo&&nd>=d)))};
 const todayLocal=()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
 // E-Mail-Vorschau und Versand (Demo)
-function einwSend(i){const c=CUSTOMERS[i],x=CUST_X[i]||CUST_X[0],m=kMiss(c,x);if(m.length){toast('Zuerst Pflichtfelder ergänzen: '+m.join(', '));return}const[pn,pd]=prodInfo(kAna(c));
- drawer(`<div class="eyebrow">E-Mail an ${esc(gFirst(c))} · Vorschau</div><h3 style="margin:6px 0 12px">Einverständnis einholen</h3>
- <dl class="kv"><dt>An</dt><dd style="word-break:break-all">${esc(c.email)}</dd><dt>Betreff</dt><dd>Dein Einverständnis zur ${esc(pn)}</dd></dl>
- <div class="card" style="margin-top:12px"><p style="margin-top:0">Hallo ${esc(gFirst(c))},</p><p>${esc(PARTNER.company)} hat für dich die <b>${esc(pn)}</b> vorbereitet. ${esc(pd)}</p><p>Bevor das Labor deine Probe analysieren darf, brauchen wir dein Einverständnis. Über den Knopf liest du alle Informationen zur Analyse und unterschreibst direkt am Handy oder Computer.</p><p><span class="btn lime sm" style="pointer-events:none">Informationen lesen und unterschreiben</span></p><p class="mut" style="font-size:12.5px">Der Link gilt 14 Tage. Du hast die Analyse nicht erwartet? Dann ignoriere diese E-Mail, ohne dein Einverständnis passiert nichts.</p></div>
- <div class="eaacts"><button class="btn lime" onclick="einwGo(${i})">${ic('send')} E-Mail senden</button><button class="btn line" onclick="closeDrawer()">Abbrechen</button></div>`)}
-function arztSend(i){const c=CUSTOMERS[i],x=CUST_X[i]||CUST_X[0],m=kMiss(c,x);if(m.length){toast('Zuerst Pflichtfelder ergänzen: '+m.join(', '));return}
- const n=(document.getElementById('ad-name')||{}).value||'',e=((document.getElementById('ad-mail')||{}).value||'').trim(),er=document.getElementById('ad-err');
- if(n.trim().length<3||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e)){if(er)er.textContent='Bitte Name und gültige E-Mail-Adresse der Ärztin oder des Arztes eintragen.';const bad=n.trim().length<3?'ad-name':'ad-mail',el=document.getElementById(bad);if(el){el.setAttribute('aria-invalid','true');el.focus()}return}
- const[pn]=prodInfo(kAna(c));AP={i,name:n.trim(),mail:e};
- drawer(`<div class="eyebrow">E-Mail an ${esc(n)} · Vorschau</div><h3 style="margin:6px 0 12px">Ärztliche Beantragung einholen</h3>
- <dl class="kv"><dt>An</dt><dd style="word-break:break-all">${esc(e)}</dd><dt>Betreff</dt><dd>Beantragung einer genetischen Analyse für ${esc(c.name)}</dd></dl>
- <div class="card" style="margin-top:12px"><p style="margin-top:0">Guten Tag ${esc(n)},</p><p>für ${esc(c.name)} ist die <b>${esc(pn)}</b> vorbereitet. Bitte prüfen Sie die Angaben und beantragen Sie die Analyse mit Ihrer Unterschrift, wenn Sie einverstanden sind.</p><p><span class="btn lime sm" style="pointer-events:none">Angaben prüfen und unterschreiben</span></p><p class="mut" style="font-size:12.5px">Gesendet über NovoPilot im Auftrag von ${esc(PARTNER.company)}. Der Link gilt 14 Tage.</p></div>
- <div class="eaacts"><button class="btn lime" onclick="arztGo(${i})">${ic('send')} E-Mail senden</button><button class="btn line" onclick="closeDrawer()">Abbrechen</button></div>`)}
-let AP=null;
-function einwGo(i){const c=CUSTOMERS[i];EINW[i]={st:'sent',sentAt:nowD(),prod:prodInfo(kAna(c))[0]};closeDrawer();render(true);toast('E-Mail an '+gFirst(c)+' gesendet (Demo)')}
-function arztGo(i){if(!AP||AP.i!==i)return;ARZT[i]={st:'sent',sentAt:nowD(),name:AP.name,mail:AP.mail};AP=null;closeDrawer();render(true);toast('Beantragung gesendet (Demo)')}
-// Bereich auf der Kundenseite
-function kDocs(c,x){if(!MFUN.consent&&!MFUN.doctor)return '';const i=kSel,fn=esc(gFirst(c)),miss=kMiss(c,x),E=EINW[i],A=ARZT[i],[pn]=prodInfo(kAna(c));
- const mb=miss.length?`<div class="privacy" style="margin:0 0 14px">${ic('lock')}<div><b>Noch nicht möglich.</b> Es fehlen Pflichtfelder: ${miss.join(', ')}. Ergänze sie unter Stammdaten oder Adressen.</div></div>`:'';
- const ce=!MFUN.consent?'':`<div class="card">${kHead('sign','Einverständnis des Kunden')}<p class="mut" style="margin:0">Analyse: <b>${esc(pn)}</b></p>
-  ${E&&E.st==='signed'?`<div class="eastat"><span class="st g">Unterschrieben</span></div><ul class="klist" style="grid-template-columns:1fr">${['Einverständnis zur genetischen Analyse','Datenschutzhinweise gelesen','Gesundheits- und Werberichtlinien akzeptiert','Mindestens 18 Jahre alt'].map(t=>`<li class="ok">${ic('check')}<span><b>${t}</b></span></li>`).join('')}</ul>${sgView(E,c.name)}<div class="eaacts"><button class="btn line sm" onclick="toast('Einverständnis als PDF (Demo)')">${ic('dl')} Als PDF</button></div>`
-  :E?`<div class="eastat"><span class="st y">E-Mail gesendet ${atTxt(E.sentAt)}</span><span class="mut" style="font-size:13px">Wartet auf die Unterschrift von ${fn}</span></div><div class="eaacts"><a class="btn lime sm" href="#einw-${i}">${ic('eye')} Demo: Seite als ${fn} öffnen</a><button class="btn line sm" onclick="einwSend(${i})">${ic('send')} Erneut senden</button></div>`
-  :`<p style="font-size:13.5px">${fn} bekommt eine E-Mail mit allen Informationen zur Analyse und unterschreibt digital mit dem Finger. Das Einverständnis wird hier beim Kunden hinterlegt.</p><div class="eaacts"><button class="btn lime sm" ${miss.length?'disabled':''} onclick="einwSend(${i})">${ic('mail')} Einverständnis per E-Mail einholen</button></div>`}</div>`;
- const ca=!MFUN.doctor?'':`<div class="card">${kHead('doc','Ärztliche Beantragung')}<p class="mut" style="margin:0">Analyse: <b>${esc(pn)}</b></p>
-  ${A&&A.st==='signed'?`<div class="eastat"><span class="st g">Beantragt</span></div><dl class="kv" style="margin:0"><dt>Ärztin/Arzt</dt><dd>${esc(A.name)}</dd><dt>Fachrichtung</dt><dd>${esc(A.fach)||'—'}</dd><dt>Praxis</dt><dd>${esc(A.praxis)||'—'}</dd></dl>${sgView(A,A.name)}<div class="eaacts"><button class="btn line sm" onclick="toast('Beantragung als PDF (Demo)')">${ic('dl')} Als PDF</button></div>`
-  :A?`<div class="eastat"><span class="st y">Gesendet an ${esc(A.name)} ${atTxt(A.sentAt)}</span></div><div class="eaacts"><a class="btn lime sm" href="#arzt-${i}">${ic('eye')} Demo: Seite als Ärztin/Arzt öffnen</a><button class="btn line sm" onclick="delete ARZT[${i}];render(true)">Andere Ärztin/anderen Arzt wählen</button></div>`
-  :`<p style="font-size:13.5px">Die Ärztin oder der Arzt bekommt eine E-Mail, sieht worum es geht und beantragt die Analyse mit der Unterschrift. Die Beantragung wird hier beim Kunden hinterlegt.</p>
-    <label class="field">Name der Ärztin oder des Arztes<input id="ad-name" placeholder="z. B. Dr. Maria Huber" autocomplete="off"></label><label class="field">E-Mail-Adresse<input id="ad-mail" type="email" placeholder="z. B. ordination@example.com" autocomplete="off" oninput="document.getElementById('ad-err').textContent=''"></label><div class="eaerr" id="ad-err" role="alert"></div>
-    <div class="eaacts"><button class="btn lime sm" ${miss.length?'disabled':''} onclick="arztSend(${i})">${ic('send')} Beantragung an Arzt senden</button></div>`}</div>`;
- return `<div id="k-docs"></div>`+sec('Einverständnis & ärztliche Beantragung',null,'Digital einholen und beim Kunden hinterlegen.')+mb+`<div class="grid g2">${ce}${ca}</div>`}
+// Daniel 26.11.2026: Einverständnis und ärztliche Anforderung gehören zur Bestellung, nicht zum Kunden.
+// Je Bestellnummer: EINW[no] = {st:'sent'|'signed', sentAt, at, geb, mkt, dr}, ARZT[no] = {st:'wait'|'sent'|'signed'|'no', name, mail, at, ...}.
+// NOVO LEGAL 26.11.: Arzt erst nach Zustimmung des Kunden; Mail an den Arzt ohne Namen und Gesundheitsbezug; Partner sieht nur den Status.
+const oCustI=o=>CUSTOMERS.findIndex(c=>c.name===o.cust);
+const oDna=o=>{if(NON_DNA.includes(o.prod))return false;const p=PRODUCTS.find(p=>p[0]===o.prod||p[4]===o.prod);return !p||p[5]!=='nem'};
+const oUpg=o=>{const p=PRODUCTS.find(p=>p[0]===o.prod||p[4]===o.prod);return !!p&&p[5]==='upg'};
+const pName=n=>{const[a]=prodInfo(n);return a.replace(/\s*\((Austria|AT)\)\s*$/,'').replace(/\s*-\s*AT$/,'')};
+const oMiss=o=>{const i=oCustI(o),c=CUSTOMERS[i];return c?kMiss(c,CUST_X[i]||CUST_X[0]):['Kunde']};
+// Status-Knöpfe auf der Bestellkarte
+function oDocs(o){if(!oDna(o)||(!MFUN.consent&&!MFUN.doctor))return '';const E=EINW[o.no],A=ARZT[o.no];
+ const b=(k,cls,mark,lbl,sub,dis)=>`<button class="odb ${cls}" ${dis?'aria-disabled="true"':''} onclick="event.stopPropagation();docPop('${k}','${o.no}')"><span class="odm" aria-hidden="true">${mark}</span><span class="odt"><b>${lbl}</b><small>${sub}</small></span></button>`;
+ const ke=!MFUN.consent?'':E&&E.st==='signed'?b('k','ok','✓','Kunde','unterschrieben '+ago(E.at)):E?b('k','wait','?','Kunde','gesendet '+ago(E.sentAt)+' · offen'):b('k','todo','+','Kunde','Einverständnis senden');
+ const ka=!MFUN.doctor?'':A&&A.st==='signed'?b('a','ok','✓','Arzt','angefordert '+ago(A.at)):A&&A.st==='sent'?b('a','wait','?','Arzt','gesendet '+ago(A.sentAt)+' · offen'):A&&A.st==='wait'?b('a','wait','?','Arzt','wartet auf Zustimmung des Kunden'):A&&A.st==='no'?b('a','todo','–','Arzt','Kunde hat nicht zugestimmt'):E?b('a','todo','+','Arzt','Anforderung senden'):b('a','off','+','Arzt','erst nach dem Kunden',1);
+ return `<div class="odocs">${ke}${ka}</div>`}
+// Popup je Bestellung und Art (k = Kunde, a = Arzt)
+function docPop(k,no){const o=ORDERS.find(x=>x.no===no);if(!o)return;const i=oCustI(o),c=CUSTOMERS[i],fn=c?esc(gFirst(c)):'dein Kunde',pn=esc(pName(o.prod)),miss=oMiss(o),E=EINW[no],A=ARZT[no];
+ const head=`<div class="eyebrow">Bestellung ${esc(o.no)}</div><h3 style="margin:6px 0 4px">${k==='k'?'Einverständnis des Kunden':'Ärztliche Anforderung'}</h3><p class="mut" style="margin:0 0 12px">${pn} · ${esc(o.cust)} · bestellt ${ago(o.date)}</p>`;
+ const missBox=miss.length?`<div class="privacy" style="margin:0 0 12px">${ic('lock')}<div><b>Noch nicht möglich.</b> Es fehlen Pflichtfelder beim Kunden: ${miss.join(', ')}.${i>=0?` <a href="#kunde-${i}" onclick="closeDrawer()">Zur Kundenseite</a>`:''}</div></div>`:'';
+ let h=head;
+ if(k==='k'){
+  if(E&&E.st==='signed')h+=`<div class="eastat"><span class="st g">✓ Unterschrieben ${atTxt(E.at)}</span></div><ul class="klist" style="grid-template-columns:1fr"><li class="ok">${ic('check')}<span><b>Einwilligung in die Analyse</b></span></li><li class="ok">${ic('check')}<span><b>Gesundheits- und Werberichtlinien akzeptiert</b></span></li><li class="ok">${ic('check')}<span><b>Mindestens 18 Jahre alt</b></span></li></ul><p class="mut" style="font-size:13px">Das unterschriebene Einverständnis liegt bei Novogenia. Du siehst hier den Status.</p>`;
+  else if(E)h+=`<div class="eastat"><span class="st y">? Gesendet ${atTxt(E.sentAt)}</span><span class="mut" style="font-size:13px">${fn} hat noch nicht unterschrieben.</span></div><div class="eaacts"><button class="btn lime sm" onclick="einwGo('${no}',1)">${ic('send')} Erinnerung senden</button><a class="btn line sm" href="#einw-${no}" onclick="closeDrawer()">${ic('eye')} Demo: Seite als ${fn} öffnen</a></div>`;
+  else h+=missBox+`<p style="font-size:13.5px">${fn} bekommt diese E-Mail von Novogenia und unterschreibt digital mit dem Finger.</p>
+   <dl class="kv"><dt>An</dt><dd style="word-break:break-all">${c?esc(c.email):'—'}</dd><dt>Absender</dt><dd>Novogenia</dd><dt>Betreff</dt><dd>Dein Einverständnis zur ${pn}</dd></dl>
+   <div class="card" style="margin-top:10px"><p style="margin-top:0">Hallo ${fn},</p><p>für dich ist die <b>${pn}</b> bestellt. Bevor das Labor beginnen darf, brauchen wir dein Einverständnis. Über den Knopf liest du alle Informationen und unterschreibst direkt am Handy oder Computer.</p><p><span class="btn lime sm" style="pointer-events:none">Informationen lesen und unterschreiben</span></p><p class="mut" style="font-size:12.5px">Der Link gilt 14 Tage. Du hast nichts bestellt? Dann ignoriere diese E-Mail. Ohne dein Einverständnis passiert nichts.</p></div>
+   <div class="eaacts"><button class="btn lime" ${miss.length?'disabled':''} onclick="einwGo('${no}')">${ic('send')} E-Mail senden</button><button class="btn line" onclick="closeDrawer()">Abbrechen</button></div>`;
+ }else{
+  const note=`<p class="mut" style="font-size:12.5px">Nur für Analysen mit ärztlicher Anforderung. Lifestyle-Analysen brauchen keine Ärztin und keinen Arzt.</p>`;
+  if(A&&A.st==='signed')h+=`<div class="eastat"><span class="st g">✓ Angefordert ${atTxt(A.at)}</span></div><dl class="kv" style="margin:0"><dt>Ärztin/Arzt</dt><dd>${esc(A.name)}</dd><dt>Fachrichtung</dt><dd>${esc(A.fach)||'—'}</dd></dl><p class="mut" style="font-size:13px">Die unterschriebene Anforderung liegt bei Novogenia.</p>`;
+  else if(A&&A.st==='sent')h+=`<div class="eastat"><span class="st y">? Gesendet an ${esc(A.name)} ${atTxt(A.sentAt)}</span></div><div class="eaacts"><button class="btn lime sm" onclick="ARZT['${no}'].sentAt=nowD();closeDrawer();render(true);toast('Erinnerung an die Ärztin oder den Arzt gesendet (Demo)')">${ic('send')} Erinnerung senden</button><a class="btn line sm" href="#arzt-${no}" onclick="closeDrawer()">${ic('eye')} Demo: Seite als Ärztin/Arzt öffnen</a></div>`;
+  else if(A&&A.st==='wait')h+=`<div class="eastat"><span class="st y">? Wartet auf Zustimmung von ${fn}</span></div><p style="font-size:13.5px">${fn} bestätigt auf der eigenen Einverständnis-Seite, dass Novogenia die Angaben an ${esc(A.name)} schicken darf. Erst dann geht die Anforderung raus.</p><div class="eaacts"><a class="btn line sm" href="#einw-${no}" onclick="closeDrawer()">${ic('eye')} Demo: Seite als ${fn} öffnen</a><button class="btn line sm" onclick="delete ARZT['${no}'];closeDrawer();render(true)">Zurückziehen</button></div>`;
+  else if(!E)h+=`<div class="privacy" style="margin:0">${ic('lock')}<div><b>Zuerst das Einverständnis des Kunden senden.</b> Die Ärztin oder der Arzt bekommt erst etwas, wenn ${fn} zugestimmt hat.</div></div>`;
+  else h+=missBox+(A&&A.st==='no'?`<p class="mut" style="font-size:13px">${fn} hat der Weitergabe an ${esc(A.name)} nicht zugestimmt. Du kannst eine andere Ärztin oder einen anderen Arzt vorschlagen.</p>`:'')+`<p style="font-size:13.5px">${fn} bestätigt zuerst, dass Novogenia die Angaben an diese Ärztin oder diesen Arzt schicken darf. Danach bekommt sie oder er eine E-Mail von Novogenia und fordert die Analyse mit Unterschrift an.</p>
+   <label class="field">Name der Ärztin oder des Arztes<input id="ad-name" placeholder="z. B. Dr. Maria Huber" autocomplete="off"></label><label class="field">E-Mail-Adresse der Praxis<input id="ad-mail" type="email" placeholder="z. B. ordination@example.com" autocomplete="off" oninput="document.getElementById('ad-err').textContent=''"></label><div class="eaerr" id="ad-err" role="alert"></div>${note}
+   <div class="eaacts"><button class="btn lime" ${miss.length?'disabled':''} onclick="arztGo('${no}')">${ic('send')} Zur Zustimmung an ${fn}</button><button class="btn line" onclick="closeDrawer()">Abbrechen</button></div>`;
+ }
+ drawer(h)}
+function einwGo(no,again){const o=ORDERS.find(x=>x.no===no);if(!o||oMiss(o).length)return;const c=CUSTOMERS[oCustI(o)];EINW[no]=again&&EINW[no]?Object.assign(EINW[no],{sentAt:nowD()}):{st:'sent',sentAt:nowD()};closeDrawer();render(true);toast((again?'Erinnerung':'E-Mail')+' an '+gFirst(c)+' gesendet (Demo)')}
+function arztGo(no){const o=ORDERS.find(x=>x.no===no),c=o&&CUSTOMERS[oCustI(o)];if(!c||!EINW[no])return;const n=((document.getElementById('ad-name')||{}).value||'').trim(),e=((document.getElementById('ad-mail')||{}).value||'').trim(),er=document.getElementById('ad-err');
+ const f=n.length<3?['ad-name','Bitte den Namen der Ärztin oder des Arztes eintragen.']:!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e)?['ad-mail','Bitte eine gültige E-Mail-Adresse eintragen.']:[c.email.toLowerCase(),PARTNER_MAIL.toLowerCase()].includes(e.toLowerCase())?['ad-mail','Diese Adresse gehört dem Kunden oder dir. Bitte die Adresse der Praxis eintragen.']:null;
+ if(f){if(er)er.textContent=f[1];const el=document.getElementById(f[0]);if(el){el.setAttribute('aria-invalid','true');el.focus()}return}
+ ARZT[no]={st:'wait',name:n,mail:e,reqAt:nowD()};closeDrawer();render(true);toast(gFirst(c)+' bekommt die Frage zur Weitergabe (Demo)')}
+const PARTNER_MAIL='partner@example.com';
 const UPGR=['Performance','Shape','Nutrition','Beauty'];
 let kSel=null,KNOTE={};
 const kGo=id=>document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
@@ -1149,15 +1164,15 @@ const kEdit=w=>`<button class="btn line sm" onclick="toast('${w} bearbeiten (Dem
 const kAddr=(c,a)=>`${c.name}<br>${a.join('<br>')}`;
 function kEvents(c,x){const os=custOrders(c),ev=os.map(o=>({d:o.date,i:'box',t:`Bestellung: ${o.prod}`,s:(ST[o.status]||[0,o.status])[1]}));
   if(x.login)ev.push({d:x.login,i:'portal',t:'Hat sich im Kundenportal angemeldet',s:''});
-  ev.push({d:c.first,i:'user',t:'Kunde angelegt',s:x.src});const k=CUSTOMERS.indexOf(c),E=EINW[k],A=ARZT[k];
-  if(E){ev.push({d:E.sentAt,i:'mail',t:'Einverständnis per E-Mail angefordert',s:''});if(E.st==='signed')ev.push({d:E.at,i:'sign',t:'Einverständnis unterschrieben',s:'digital'})}
-  if(A){ev.push({d:A.sentAt,i:'mail',t:'Ärztliche Beantragung angefordert',s:esc(A.name)});if(A.st==='signed')ev.push({d:A.at,i:'doc',t:'Ärztliche Beantragung unterschrieben',s:esc(A.name)})}
+  ev.push({d:c.first,i:'user',t:'Kunde angelegt',s:x.src});for(const o of os){const E=EINW[o.no],A=ARZT[o.no],pn=esc(pName(o.prod));
+   if(E){ev.push({d:E.sentAt,i:'mail',t:'Einverständnis angefordert',s:pn});if(E.st==='signed')ev.push({d:E.at,i:'sign',t:'Einverständnis unterschrieben',s:pn})}
+   if(A&&A.sentAt){ev.push({d:A.sentAt,i:'mail',t:'Ärztliche Anforderung gesendet',s:esc(A.name)});if(A.st==='signed')ev.push({d:A.at,i:'doc',t:'Ärztliche Anforderung unterschrieben',s:esc(A.name)})}}
   return ev.sort((a,b)=>parseD(b.d)-parseD(a.d))}
 P.kunde=()=>{const c=CUSTOMERS[kSel];if(!c)return P.customers();const x=CUST_X[kSel]||CUST_X[0];
   const os=custOrders(c),g=geneOf(c),fn=gFirst(c),ok=PARTNER.portal,umsatz=os.reduce((s,o)=>s+o.price,0);
   const ana=os.filter(o=>!NON_DNA.includes(o.prod)),abo=os.some(o=>/Subscription|Lifestyle\+|Abo/.test(o.prod)),aboPay=os.filter(o=>o.prod==='Monthly Subscription Payment').length;
   const kits=os.filter(o=>o.barcode),upg=g?UPGR.filter(u=>!os.some(o=>o.prod.includes(u))):[];
-  const nav=[['k-stamm','Stammdaten'],['k-addr','Adressen'],['k-cons','Einwilligungen'],...(MFUN.consent||MFUN.doctor?[['k-docs','Einverständnis & Arzt']]:[]),['k-ana','Analysen & Abo'],['k-gen','Gendaten'],['k-ord','Bestellungen'],['k-tl','Verlauf'],['k-note','Notizen']];
+  const nav=[['k-stamm','Stammdaten'],['k-addr','Adressen'],['k-cons','Einwilligungen'],['k-ana','Analysen & Abo'],['k-gen','Gendaten'],['k-ord','Bestellungen'],['k-tl','Verlauf'],['k-note','Notizen']];
   return `<a class="btn ghost sm backlink" href="#customers">${ic('back')} Zurück zu den Kunden</a>`
   +hero({eye:`Kunde · ${x.kd}`,title:c.name,text:`${c.email} · Kunde seit ${dshort(c.first)} (${ago(c.first)}) · letzte Bestellung ${ago(c.last)}.`,
      chips:`<span class="st p">${c.orders} Bestellung${c.orders>1?'en':''}</span><span class="st g">Provision · ${eur(c.comm)}</span>${abo?'<span class="st g">Abo aktiv</span>':''}<span class="st ${g?'g':'y'}">${g?'Gendaten vorhanden':'Noch keine Gendaten'}</span>`,
@@ -1176,7 +1191,6 @@ P.kunde=()=>{const c=CUSTOMERS[kSel];if(!c)return P.customers();const x=CUST_X[k
   // Einwilligungen
   +`<div id="k-cons"></div>`+sec('Einwilligungen',null,'Was dein Kunde erlaubt hat – erteilt bei der Bestellung bzw. im Kundenportal. Ändern kann sie nur der Kunde selbst.')
   +`<div class="card"><ul class="klist">${CONS.map(([k,l])=>`<li class="${x.cons[k]?'ok':'no'}">${ic(x.cons[k]?'check':'lock')}<span><b>${l}</b><small>${x.cons[k]?`erteilt ${ago(c.first)}`:'nicht erteilt'}</small></span></li>`).join('')}</ul></div>`
-  +kDocs(c,x)
   // Analysen & Abo, Proben, Upgrades
   +`<div id="k-ana"></div>`+sec('Analysen & Abo',ana.length)
   +`<div class="grid g2"><div class="card">${kHead('report','Analysen & Berichte')}<div class="klines">${ana.map(o=>`<div class="kline"><div><b>${o.prod}</b><small>bestellt ${ago(o.date)}</small></div>${o.status==='Completed'?'<span class="st g">Bericht verfügbar</span>':st(o.status)}</div>`).join('')||'<div class="empty">Noch keine Analysen.</div>'}</div></div>
@@ -1214,12 +1228,12 @@ const PTYP={abo:'Abo',bun:'Bundle',ana:'Analyse',upg:'Upgrade',nem:'Nahrungserg�
  book:'Gedrucktes Booklet',ein:'Einzelkomponente'};
 const PRODUCTS=[
  ['Lifestyle (Digital PDF) - AT','I-B-ND-LDIGIAT-1','Test-Bundle','dna','NovoDaily Lifestyle Analyse (Austria)','ana',['kit','dna','rep','at'],'NovoDaily','Die genetische Standortbestimmung für den Alltag: Ernährung, Bewegung, Regeneration.'],
- ['Lifestyle+ Subsc. (First Order) - AT','I-B-ND-LPSFOAT-1','Abo','abo','NovoDaily Lifestyle+ Abo-Bundle (Austria)','abo',['abo12','kit','dna','shape','life','shapebook','lifebook','nem','at'],'NovoDaily','Das volle Programm über zwölf Monate: Analyse, gedruckte Bücher und die auf die eigenen Werte abgestimmte Nahrungsergänzung.'],
+ ['Lifestyle+ Subsc. (First Order) - AT','I-B-ND-LPSFOAT-1','Abo','abo','NovoDaily Lifestyle+ Abo-Bundle (Austria)','abo',['abo12','kit','dna','shape','life','shapebook','lifebook','nem','at'],'NovoDaily','Zwölf Monate mit Analyse, gedruckten Büchern und Nahrungsergänzung.'],
  ['— (neu, noch nicht im Stage-Katalog)','Code folgt','Test-Bundle','bundle','NovoDaily Lifestyle Bundle (Austria)','bun',['kit','dna','shape','life','shapebook','lifebook','at'],'NovoDaily','Analyse, Auswertung und die gedruckten Bücher in einem Paket.'],
- ['— (neu, noch nicht im Stage-Katalog)','Code folgt','Test-Bundle','pill','NovoDaily Nahrungsergänzung (Austria)','nem',['nem','at'],'NovoDaily','Die auf die eigenen genetischen Werte abgestimmte Nahrungsergänzung, monatlich geliefert.'],
- ['ND - Performance (Digital PDF) Upsell','I-B-ND-PDIGIUP-1','Test-Bundle','dna','NovoDaily Performance Upgrade','upg',['rep'],'NovoDaily','Baut auf der bereits vorhandenen DNA-Analyse auf – ohne neue Probe.'],
- ['ND - Shape (Digital PDF) Upsell','I-B-ND-SDIGIUP-1','Test-Bundle','dna','NovoDaily Shape Upgrade','upg',['rep'],'NovoDaily','Baut auf der bereits vorhandenen DNA-Analyse auf – ohne neue Probe.'],
- ['Shape+ Subsc. (First Order) - AT','I-B-ND-SPSFOAT-1','Abo','abo','NovoDaily Shape+ Abo-Bundle (Austria)','abo',['abo12','kit','dna','shape','nem','at'],'NovoDaily','Zwölf Monate Begleitung rund um Gewicht und Stoffwechsel, mit passender Nahrungsergänzung.'],
+ ['— (neu, noch nicht im Stage-Katalog)','Code folgt','Test-Bundle','pill','NovoDaily Nahrungsergänzung (Austria)','nem',['nem','at'],'NovoDaily','Nahrungsergänzung von NovoDaily, jeden Monat geliefert.'],
+ ['ND - Performance (Digital PDF) Upsell','I-B-ND-PDIGIUP-1','Test-Bundle','dna','NovoDaily Performance Upgrade','upg',['rep'],'NovoDaily','Baut auf deiner vorhandenen DNA-Analyse auf. Keine neue Probe nötig.'],
+ ['ND - Shape (Digital PDF) Upsell','I-B-ND-SDIGIUP-1','Test-Bundle','dna','NovoDaily Shape Upgrade','upg',['rep'],'NovoDaily','Baut auf deiner vorhandenen DNA-Analyse auf. Keine neue Probe nötig.'],
+ ['Shape+ Subsc. (First Order) - AT','I-B-ND-SPSFOAT-1','Abo','abo','NovoDaily Shape+ Abo-Bundle (Austria)','abo',['abo12','kit','dna','shape','nem','at'],'NovoDaily','Zwölf Monate mit Shape-Analyse und Nahrungsergänzung.'],
 ];
 const PSEC=[['abo','Abos','abo','Laufende Abos mit Analyse und Nahrungsergänzung'],['bun','Bundles','bundle','Analyse und Nahrungsergänzung im Paket'],['ana','Analysen','dna','Genanalysen als digitaler Bericht'],['upg','Upgrades','report','Auf Basis bereits vorhandener DNA-Daten neue Analysen bestellen'],['nem','Nahrungsergänzung','pill','Einzelne Nahrungsergänzungen'],['ein','Einzelkomponenten','puzzle','Einzeln bestellbare Bestandteile']];
 /* Die Karte zeigt das Produkt so, wie der Endkunde es sieht: Marke, Name, kurzer Text
@@ -1271,7 +1285,7 @@ P.neu=()=>{const S=['Kunde','Produkt','Fragen','Adresse','Prüfen'];const cu=wPi
      <div class="privacy" style="margin:12px 0 0">${ic('shield')}<div><b>Einwilligung kommt von jedem Kunden selbst.</b> Jeder Kunde bestätigt die Einwilligung zur genetischen Analyse und die Datenschutzhinweise selbst (Einwilligungsformular im Probenset); ohne Einwilligung startet das Labor nicht. Nur Erwachsene ab 18.</div></div></div>`:
    `<div class="steps">${S.map((s,i)=>`${i?'<span class="bar"></span>':''}<span class="step ${i+1===wStep?'on':i+1<wStep?'done':''}"><i>${i+1<wStep?'✓':i+1}</i>${s}</span>`).join('')}</div>
    <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><b>${S[wStep-1]}</b><span style="color:var(--soft);font-size:13px">Schritt ${wStep} von 5</span></div>${body}
-   ${wStep===5?`<div class="privacy" style="margin-top:14px">${ic('shield')}<div><b>Einwilligung kommt vom Kunden selbst.</b> Die Einwilligung zur genetischen Analyse und die Datenschutzhinweise bestätigt ${cu?esc(cu.name):'dein Kunde'} selbst (mit dem Einwilligungsformular im Probenset${MFUN.consent?' oder digital über die Kundenseite, Bereich „Einverständnis“':''}). Ohne diese Einwilligung startet das Labor nicht. Genanalysen nur für Erwachsene.
+   ${wStep===5?`<div class="privacy" style="margin-top:14px">${ic('shield')}<div><b>Einwilligung kommt vom Kunden selbst.</b> Die Einwilligung zur genetischen Analyse und die Datenschutzhinweise bestätigt ${cu?esc(cu.name):'dein Kunde'} selbst (mit dem Einwilligungsformular im Probenset${MFUN.consent?' oder digital über den Knopf „Kunde“ an der Bestellung':''}). Ohne diese Einwilligung startet das Labor nicht. Genanalysen nur für Erwachsene.
      <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:700"><input type="checkbox" ${wAge===wKey()?'checked':''} onchange="wAge=this.checked?wKey():false"> Mein Kunde ist mindestens 18 Jahre alt und weiß, dass er die Einwilligung selbst bestätigt.</label></div></div>`:''}
    <div class="wznav" style="display:flex;justify-content:space-between;margin-top:16px"><button class="btn line sm" ${wStep===1?'disabled style="opacity:.4"':''} onclick="wStep--;render()">${ic('back')} Zurück</button><button class="btn lime sm" onclick="wStep<5?(wStep++,render()):wAge!==wKey()?toast('Bitte bestätige zuerst: Kunde ist mindestens 18 und gibt die Einwilligung selbst'):(wAge=false,toast('Bestellung angelegt (Demo) – das Labor startet erst mit der Einwilligung deines Kunden'))">${wStep<5?'Weiter':'Bestellung aufgeben'} ${ic('chev')}</button></div></div>`)};
 let wAge=false;const wKey=()=>wCust+':'+(wPick==null?'neu':wPick);
@@ -1434,50 +1448,67 @@ P.profile=()=>{const T={person:['user','Profil'],company:['bank','Firma'],contra
   +`<div class="swipe">${Object.entries(T).map(([k,v])=>`<button class="tile ${pTab===k?'on':''}" onclick="pTab='${k}';render()"><span class="bubble">${ic(v[0])}</span><b>${v[1]}</b></button>`).join('')}</div>`+B[pTab]};
 
 let set={lang:'Deutsch',tz:'Europe/Berlin',disp:'Lokal',dark:'Hell'};
-// Seite aus der E-Mail an den Kunden (#einw-N) und an die Ärztin/den Arzt (#arzt-N). Demo im Portal, echt als eigene Seite ohne NovoPilot.
-const eaBar=(who,i)=>`<div class="eabar"><span>${ic('eye')} <b>Demo:</b> So sieht ${who} die Seite aus der E-Mail. In echt öffnet sie sich ohne NovoPilot.</span><a class="btn line sm" href="#kunde-${i}">${ic('back')} Zurück zur Kundenseite</a></div>`;
-const eaChk=(id,t,pf)=>`<label class="eachk"><input type="checkbox" id="${id}"><span>${t}${pf?'<span class="fpf">Pflicht</span>':''}</span></label>`;
-P.einw=()=>{const i=kSel,c=CUSTOMERS[i];if(!c)return P.customers();const E=EINW[i],fn=esc(gFirst(c)),[pn,pd]=prodInfo(kAna(c));
- if(!MFUN.consent)return eaBar(fn,i)+'<div class="card empty">Diese Funktion ist für diesen Mandanten ausgeblendet.</div>';
- if(!E)return eaBar(fn,i)+'<div class="card empty">Für diesen Kunden wurde noch keine E-Mail gesendet.</div>';
- if(E.st==='signed')return eaBar(fn,i)+`<div class="card eapage"><div class="eyebrow">Novogenia · Einverständnis</div><h2>Danke, ${fn}!</h2><p>Dein Einverständnis zur <b>${esc(pn)}</b> ist gespeichert. Eine Kopie bekommst du per E-Mail. Du kannst es jederzeit widerrufen.</p>${sgView(E,c.name)}</div>`;
+// Seite aus der E-Mail an den Kunden (#einw-<Bestellnummer>) und an die Ärztin/den Arzt (#arzt-<Bestellnummer>). Demo im Portal, echt als eigene Seite ohne NovoPilot.
+let dSel=null;
+const rlDemo=()=>toast('Gesundheits- und Werberichtlinien für Kundinnen und Kunden (Demo)');
+const dBack=o=>{const i=o?oCustI(o):-1;return i>=0?`#kunde-${i}`:'#orders'};
+const eaBar=(who,o)=>`<div class="eabar"><span>${ic('eye')} <b>Demo:</b> So sieht ${who} die Seite aus der E-Mail. In echt öffnet sie sich ohne NovoPilot.</span><a class="btn line sm" href="${dBack(o)}">${ic('back')} Zurück</a></div>`;
+const eaChk=(id,t,pf)=>`<label class="eachk"><input type="checkbox" id="${id}"><span>${t}${pf?' <span class="fpf">Pflicht</span>':''}</span></label>`;
+const drChk=(A,c)=>A&&A.st==='wait'?`<h3>Ärztliche Anforderung</h3><p>Für diese Analyse soll ${esc(A.name)} die Anforderung unterschreiben. Dafür schickt Novogenia ihr oder ihm deinen Namen, dein Geburtsdatum und den Namen der Analyse.</p>${eaChk('ea-dr',`Ich bin einverstanden, dass Novogenia diese Angaben an ${esc(A.name)} (${esc(A.mail)}) schickt.`,0)}<p class="mut" style="font-size:12.5px">Ohne Häkchen geht nichts an die Ärztin oder den Arzt.</p>`:'';
+P.einw=()=>{const no=dSel,o=ORDERS.find(x=>x.no===no);if(!o)return P.orders();const c=CUSTOMERS[oCustI(o)]||{name:o.cust,email:''},E=EINW[no],A=ARZT[no],dr=!!A&&(A.st==='sent'||A.st==='signed'),fn=esc(gFirst(c)),pn=esc(pName(o.prod)),[,pd]=prodInfo(o.prod);
+ if(!MFUN.consent)return eaBar(fn,o)+'<div class="card empty">Diese Funktion ist für diesen Mandanten ausgeblendet.</div>';
+ if(!E)return eaBar(fn,o)+'<div class="card empty">Für diese Bestellung wurde noch keine E-Mail gesendet.</div>';
+ if(E.st==='signed'){const pend=A&&A.st==='wait';if(pend)setTimeout(()=>sgInit('sg-d'),0);
+  return eaBar(fn,o)+`<div class="card eapage"><div class="eyebrow">Novogenia · Einverständnis</div><h2>Danke, ${fn}!</h2><p>Dein Einverständnis zur <b>${pn}</b> ist gespeichert. Eine Kopie bekommst du per E-Mail. Du kannst es jederzeit widerrufen.</p>${sgView(E,c.name)}
+  ${pend?`${drChk(A,c)}<h3>Deine Unterschrift</h3>${sgPad('sg-d')}<div class="eaerr" id="ed-err" role="alert"></div><div class="eaacts"><button class="btn lime" onclick="drOk('${no}')">${ic('sign')} Bestätigen</button></div>`:''}</div>`}
  setTimeout(()=>sgInit('sg-k'),0);
- return eaBar(fn,i)+`<div class="card eapage"><div class="eyebrow">Novogenia · Einverständnis</div><h2>Dein Einverständnis zur ${esc(pn)}</h2>
- <p>Hallo ${fn}, ${esc(PARTNER.company)} hat diese Analyse für dich vorbereitet. Lies bitte die Informationen und unterschreibe, wenn du einverstanden bist.</p>
- <h3>Was analysiert wird</h3><p>${esc(pd)}</p>
- <h3>So läuft es ab</h3><ul><li>Du nimmst mit dem Probenset eine Probe und schickst sie ins Labor von Novogenia. Wie das geht, steht im Probenset.</li><li>Deine Ergebnisse siehst du in der NovoGenius-App. Dein Betreuer sieht sie nur, wenn du es freigibst.</li></ul>
- <h3>Deine Rechte</h3><ul><li>Die Analyse ist freiwillig.</li><li>Du kannst dein Einverständnis jederzeit ohne Begründung widerrufen. Was danach mit Probe und Daten passiert, steht in der Datenschutzerklärung.</li><li>Du darfst dich auch entscheiden, Ergebnisse nicht zu erfahren.</li></ul>
- <p class="mut" style="font-size:12.5px">Entwurf für den Klickdummy. Den verbindlichen Text der Einwilligung liefert die Rechtsabteilung.</p>
- <label class="field" style="margin-top:14px"><span>Dein Geburtsdatum <span class="fpf">Pflicht</span></span><input type="date" id="ea-geb" max="${todayLocal()}" aria-describedby="ea-err"></label>
- ${eaChk('ea-c1','Ich habe die Informationen gelesen und bin mit der genetischen Analyse einverstanden.',1)}
- ${eaChk('ea-c2','Ich habe die <a href="#" onclick="event.preventDefault();toast(\'Datenschutzhinweise (Demo)\')">Datenschutzhinweise</a> gelesen.',1)}
- ${eaChk('ea-c3','Ich habe die <a href="#" onclick="event.preventDefault();toast(\'Gesundheits- und Werberichtlinien (Demo)\')">Gesundheits- und Werberichtlinien</a> von Novogenia gelesen und akzeptiere sie.',1)}
- <h3>Deine Unterschrift</h3>${sgPad('sg-k')}<div class="eaerr" id="ea-err" role="alert"></div>
- <div class="eaacts"><button class="btn lime" onclick="einwOk(${i})">${ic('sign')} Unterschreiben und absenden</button></div></div>`};
-function einwOk(i){const v=id=>(document.getElementById(id)||{}).checked,er=document.getElementById('ea-err'),g=(document.getElementById('ea-geb')||{}).value;
- const f=!g?'Bitte trag dein Geburtsdatum ein.':!/^\d{4}-\d{2}-\d{2}$/.test(g)?'Bitte trag das Geburtsdatum im Format TT.MM.JJJJ ein.':!age18(g)?'Die Analyse ist nur für Erwachsene ab 18 Jahren.':!v('ea-c1')||!v('ea-c2')||!v('ea-c3')?'Bitte bestätige alle drei Punkte.':!(SGN['sg-k']||{}).has?'Bitte unterschreibe im Feld oder tipp deinen Namen ein.':'';
- if(f){er.textContent=f;return}const cv=document.getElementById('sg-k');Object.assign(EINW[i],{st:'signed',at:nowD(),geb:g,typed:!!SGN['sg-k'].typed,sig:cv.toDataURL('image/png')});
- toast('Einverständnis unterschrieben und beim Kunden hinterlegt');render()}
-P.arzt=()=>{const i=kSel,c=CUSTOMERS[i];if(!c)return P.customers();const A=ARZT[i],x=CUST_X[i]||CUST_X[0],[pn,pd]=prodInfo(kAna(c));
- if(!MFUN.doctor)return eaBar('die Ärztin oder der Arzt',i)+'<div class="card empty">Diese Funktion ist für diesen Mandanten ausgeblendet.</div>';
- if(!A)return eaBar('die Ärztin oder der Arzt',i)+'<div class="card empty">Für diesen Kunden wurde noch keine Beantragung gesendet.</div>';
- if(A.st==='signed')return eaBar(esc(A.name),i)+`<div class="card eapage"><div class="eyebrow">Novogenia · Ärztliche Beantragung</div><h2>Vielen Dank</h2><p>Ihre Beantragung der <b>${esc(pn)}</b> für ${esc(c.name)} ist gespeichert. Eine Kopie erhalten Sie per E-Mail.</p>${sgView(A,A.name)}</div>`;
- setTimeout(()=>sgInit('sg-a'),0);
- return eaBar(esc(A.name),i)+`<div class="card eapage"><div class="eyebrow">Novogenia · Ärztliche Beantragung</div><h2>Beantragung einer genetischen Analyse</h2>
- <p>Guten Tag ${esc(A.name)}, Sie wurden gebeten, die folgende Analyse zu beantragen.</p>
- <dl class="kv"><dt>Person</dt><dd>${esc(c.name)}</dd><dt>Kundennummer</dt><dd class="mono">${x.kd}</dd><dt>Analyse</dt><dd>${esc(pn)}</dd><dt>Angefordert von</dt><dd>${esc(PARTNER.company)} (Partner von Novogenia)</dd></dl>
- <h3>Worum es geht</h3><p>${esc(pd)}</p>
+ return eaBar(fn,o)+`<div class="card eapage"><div class="eyebrow">Novogenia · Einverständnis</div><h2>Dein Einverständnis zur ${pn}</h2>
+ <p class="mut" style="font-size:13px;margin-top:0">Verantwortlich: Novogenia Marketing GmbH. Die Analyse macht das Labor der Novogenia GmbH in Eugendorf, Österreich.</p>
+ <p>Hallo ${fn}, für dich ist diese Analyse bestellt. Lies bitte die Informationen und unterschreibe, wenn du einverstanden bist.</p>
+ <h3>Was untersucht wird</h3><p>${dr?'Wir untersuchen deine DNA für die Analyse, die deine Ärztin oder dein Arzt anfordert. Sie oder er bespricht die Ergebnisse mit dir.':'Wir untersuchen deine DNA auf Genvarianten zu Ernährung, Bewegung und Regeneration. Das ist keine medizinische Untersuchung und keine Diagnose.'}</p><p class="mut">${esc(pd)}</p>
+ <h3>So läuft es ab</h3><ul>${oUpg(o)?'<li>Für diese Analyse brauchen wir keine neue Probe. Wir nutzen deine vorhandenen genetischen Daten.</li>':'<li>Du nimmst mit dem Probenset eine Probe und schickst sie ins Labor von Novogenia. Wie das geht, steht im Probenset.</li>'}<li>${A&&A.st==='wait'?'Wenn du der ärztlichen Anforderung zustimmst, bekommst du die Ergebnisse über deine Ärztin oder deinen Arzt. Sonst siehst du sie in der NovoGenius-App.':dr?'Weil deine Ärztin oder dein Arzt die Analyse anfordert, bekommst du die Ergebnisse über sie oder ihn.':'Deine Ergebnisse siehst du in der NovoGenius-App. Dein Betreuer sieht sie nur, wenn du es freigibst.'}</li><li>Wie lange wir Probe und Daten aufbewahren, steht in den <a href="#" onclick="event.preventDefault();toast('Datenschutzhinweise (Demo)')">Datenschutzhinweisen</a>.</li></ul>
+ <h3>Deine Rechte</h3><ul><li>Die Analyse ist freiwillig.</li><li>Du kannst dein Einverständnis jederzeit ohne Begründung widerrufen, in der NovoGenius-App oder per E-Mail an Novogenia. Danach vernichten wir deine Probe und löschen deine genetischen Daten. Was bis dahin passiert ist, bleibt rechtmäßig.</li><li>Du entscheidest selbst, welche Berichte du dir ansiehst.</li></ul>
  <p class="mut" style="font-size:12.5px">Entwurf für den Klickdummy. Den verbindlichen Text liefert die Rechtsabteilung.</p>
+ <label class="field" style="margin-top:14px"><span>Dein Geburtsdatum <span class="fpf">Pflicht</span></span><input type="date" id="ea-geb" max="${todayLocal()}" aria-describedby="ea-err"></label>
+ ${eaChk('ea-c1',oUpg(o)?'Ich willige ein, dass Novogenia meine vorhandenen genetischen Daten für diesen Bericht auswertet.':'Ich willige ein, dass Novogenia meine Probe analysiert und meine genetischen Daten für meine Berichte verarbeitet. Die Probe stammt von mir.',1)}
+ ${eaChk('ea-c3','Ich habe die <a href="#" onclick="event.preventDefault();rlDemo()">Gesundheits- und Werberichtlinien</a> von Novogenia gelesen und akzeptiere sie.',1)}
+ ${drChk(A,c)}
+ <h3>Deine Unterschrift</h3>${sgPad('sg-k')}<div class="eaerr" id="ea-err" role="alert"></div>
+ <div class="eaacts"><button class="btn lime" onclick="einwOk('${no}')">${ic('sign')} Unterschreiben und absenden</button></div></div>`};
+function drAns(no,yes){const A=ARZT[no];if(!A||A.st!=='wait')return;if(yes)Object.assign(A,{st:'sent',sentAt:nowD()});else A.st='no'}
+function einwOk(no){const v=id=>(document.getElementById(id)||{}).checked,er=document.getElementById('ea-err'),g=(document.getElementById('ea-geb')||{}).value;
+ const f=!g?'Bitte trag dein Geburtsdatum ein.':!/^\d{4}-\d{2}-\d{2}$/.test(g)?'Bitte trag das Geburtsdatum im Format TT.MM.JJJJ ein.':!age18(g)?'Die Analyse ist nur für Erwachsene ab 18 Jahren.':!v('ea-c1')||!v('ea-c3')?'Bitte bestätige die beiden Pflichtpunkte.':!(SGN['sg-k']||{}).has?'Bitte unterschreibe im Feld oder tipp deinen Namen ein.':'';
+ if(f){er.textContent=f;return}const cv=document.getElementById('sg-k');Object.assign(EINW[no],{st:'signed',at:nowD(),geb:g,typed:!!SGN['sg-k'].typed,sig:cv.toDataURL('image/png')});
+ if(ARZT[no]&&ARZT[no].st==='wait')drAns(no,!!v('ea-dr'));
+ toast('Einverständnis unterschrieben und bei Novogenia hinterlegt');render()}
+function drOk(no){const v=(document.getElementById('ea-dr')||{}).checked,er=document.getElementById('ed-err');if(v&&!(SGN['sg-d']||{}).has){er.textContent='Bitte unterschreibe im Feld oder tipp deinen Namen ein.';return}
+ drAns(no,!!v);toast(v?'Danke, die Anforderung geht jetzt an die Ärztin oder den Arzt':'Nichts weitergegeben');render()}
+P.arzt=()=>{const no=dSel,o=ORDERS.find(x=>x.no===no);if(!o)return P.orders();const c=CUSTOMERS[oCustI(o)]||{name:o.cust},A=ARZT[no],E=EINW[no],pn=esc(pName(o.prod)),[,pd]=prodInfo(o.prod),who='die Ärztin oder der Arzt';
+ if(!MFUN.doctor)return eaBar(who,o)+'<div class="card empty">Diese Funktion ist für diesen Mandanten ausgeblendet.</div>';
+ if(!A||A.st==='wait'||A.st==='no')return eaBar(who,o)+'<div class="card empty">Für diese Bestellung liegt noch keine Anforderung vor. Sie geht erst raus, wenn der Kunde zugestimmt hat.</div>';
+ if(A.st==='signed')return eaBar(esc(A.name),o)+`<div class="card eapage"><div class="eyebrow">Novogenia · Ärztliche Anforderung</div><h2>Vielen Dank</h2><p>Ihre Anforderung der <b>${pn}</b> ist gespeichert. Eine Kopie erhalten Sie per E-Mail.</p>${sgView(A,A.name)}</div>`;
+ setTimeout(()=>sgInit('sg-a'),0);const gb=E&&E.geb?E.geb.split('-').reverse().join('.'):'—';
+ return eaBar(esc(A.name),o)+`<div class="card eapage"><div class="eyebrow">Novogenia · Ärztliche Anforderung</div><h2>Ärztliche Anforderung einer genetischen Analyse</h2>
+ <p>Guten Tag ${esc(A.name)}, Ihre Patientin oder Ihr Patient hat zugestimmt, dass Novogenia Ihnen diese Anforderung schickt.</p>
+ <dl class="kv"><dt>Person</dt><dd>${esc(c.name)}</dd><dt>Geburtsdatum</dt><dd>${gb}</dd><dt>Analyse</dt><dd>${pn}</dd></dl>
+ <h3>Worum es geht</h3><p>${esc(pd)}</p>
+ <p class="mut" style="font-size:12.5px">Sie entscheiden unabhängig. Für die Anforderung erhalten Sie weder von Novogenia noch von Partnern eine Vergütung. Ihre Kontaktdaten hat uns die Betreuerin oder der Betreuer Ihrer Patientin bzw. Ihres Patienten genannt, die Patientin bzw. der Patient hat der Weitergabe zugestimmt; mehr in den <a href="#" onclick="event.preventDefault();toast('Datenschutzhinweise (Demo)')">Datenschutzhinweisen</a>. Entwurf für den Klickdummy, den verbindlichen Text liefert die Rechtsabteilung.</p>
  <label class="field" style="margin-top:12px"><span>Name <span class="fpf">Pflicht</span></span><input id="aa-name" value="${esc(A.name)}"></label>
- <label class="field"><span>Fachrichtung <span class="fpf">Pflicht</span></span><input id="aa-fach" placeholder="z. B. Allgemeinmedizin"></label>
+ <label class="field"><span>Fachrichtung <span class="fpf">Pflicht</span></span><input id="aa-fach" placeholder="z. B. Fachärztin für Humangenetik"></label>
+ <label class="field"><span>Arztnummer (ÖÄK-Ärzteliste oder LANR) <span class="fpf">Pflicht</span></span><input id="aa-nr" inputmode="numeric" placeholder="z. B. 123456"></label>
  <label class="field">Praxisanschrift<input id="aa-praxis" placeholder="z. B. Hauptstraße 1, 5020 Salzburg"></label>
- ${eaChk('aa-c1',`Ich beantrage die ${esc(pn)} für ${esc(c.name)}.`,1)}
+ ${eaChk('aa-c1','Ich bin zur Ausübung des ärztlichen Berufs berechtigt.',1)}
+ ${eaChk('aa-c2','Ich habe die Person über die Analyse aufgeklärt. Ihre schriftliche Einwilligung liegt mir vor.',1)}
+ ${eaChk('aa-c3',`Ich fordere die ${pn} in eigener ärztlicher Verantwortung an.`,1)}
  <h3>Ihre Unterschrift</h3>${sgPad('sg-a')}<div class="eaerr" id="aa-err" role="alert"></div>
- <div class="eaacts"><button class="btn lime" onclick="arztOk(${i})">${ic('sign')} Unterschreiben und beantragen</button></div></div>`};
-function arztOk(i){const val=id=>((document.getElementById(id)||{}).value||'').trim(),er=document.getElementById('aa-err');
- const f=val('aa-name').length<3?'Bitte Ihren Namen eintragen.':!val('aa-fach')?'Bitte Ihre Fachrichtung eintragen.':!(document.getElementById('aa-c1')||{}).checked?'Bitte bestätigen Sie die Beantragung.':!(SGN['sg-a']||{}).has?'Bitte unterschreiben Sie im Feld oder tippen Sie Ihren Namen ein.':'';
- if(f){er.textContent=f;return}const cv=document.getElementById('sg-a');Object.assign(ARZT[i],{st:'signed',at:nowD(),name:val('aa-name'),fach:val('aa-fach'),praxis:val('aa-praxis'),typed:!!SGN['sg-a'].typed,sig:cv.toDataURL('image/png')});
- toast('Beantragung unterschrieben und beim Kunden hinterlegt');render()}
+ <div class="eaacts"><button class="btn lime" onclick="arztOk('${no}')">${ic('sign')} Unterschreiben und anfordern</button></div></div>`};
+function arztOk(no){const val=id=>((document.getElementById(id)||{}).value||'').trim(),v=id=>(document.getElementById(id)||{}).checked,er=document.getElementById('aa-err');
+ const f=val('aa-name').length<3?'Bitte Ihren Namen eintragen.':!val('aa-fach')?'Bitte Ihre Fachrichtung eintragen.':!/^\d{4,12}$/.test(val('aa-nr').replace(/\s/g,''))?'Bitte Ihre Arztnummer eintragen (nur Ziffern).':!v('aa-c1')||!v('aa-c2')||!v('aa-c3')?'Bitte bestätigen Sie alle drei Punkte.':!(SGN['sg-a']||{}).has?'Bitte unterschreiben Sie im Feld oder tippen Sie Ihren Namen ein.':'';
+ if(f){er.textContent=f;return}const cv=document.getElementById('sg-a');Object.assign(ARZT[no],{st:'signed',at:nowD(),name:val('aa-name'),fach:val('aa-fach'),nr:val('aa-nr'),praxis:val('aa-praxis'),typed:!!SGN['sg-a'].typed,sig:cv.toDataURL('image/png')});
+ toast('Anforderung unterschrieben und bei Novogenia hinterlegt');render()}
+// Demo-Stände, damit alle Zustände sichtbar sind (Unterschriften liegen nur bei Novogenia)
+Object.assign(EINW,{'NS-87a86804208f4eb391105036-281026':{st:'sent',sentAt:'28/10/2026 13:30'},'NS-e1494a8e2dc648bcb8287c5b-061026':{st:'signed',sentAt:'06/10/2026 13:25',at:'06/10/2026 19:02'},'NS-9ab46e16872d40d19911953f-240926':{st:'signed',sentAt:'24/09/2026 09:10',at:'25/09/2026 08:41'}});
+Object.assign(ARZT,{'NS-9ab46e16872d40d19911953f-240926':{st:'sent',name:'Dr. Maria Huber',mail:'ordination@example.com',sentAt:'25/09/2026 08:41'}});
 P.settings=()=>hero({eye:'Einstellungen',title:'Einstellungen',text:'Sprache, Zeitzone und Darstellung des Partnerportals.'})
   +`<div class="card"><b>Präferenzen</b>
    <label class="field" style="margin-top:12px">Sprache<select onchange="set.lang=this.value"><option>Deutsch</option><option>English</option></select></label>
@@ -1485,7 +1516,7 @@ P.settings=()=>hero({eye:'Einstellungen',title:'Einstellungen',text:'Sprache, Ze
    <div class="field">Anzeige der Uhrzeit<div class="seg" style="margin:0">${['Lokal','UTC'].map(v=>`<button class="${set.disp===v?'on':''}" onclick="set.disp='${v}';render()">${v}</button>`).join('')}</div></div>
    <div class="field">Darstellung<div class="seg" style="margin:0">${['Hell','Dunkel'].map(v=>`<button class="${set.dark===v?'on':''}" onclick="set.dark='${v}';render()">${v}</button>`).join('')}</div></div></div>`
   +`<div class="card" style="margin-top:16px"><b>${ic('shield')} Funktionen dieses Mandanten</b><p class="mut" style="font-size:13px;margin:6px 0 0">Schaltet der Novogenia-Bediener je Mandant sichtbar oder unsichtbar (hier: ${esc(PARTNER.company)}). In der Demo für alle bedienbar.</p>
-   ${[['consent','Einverständnis des Kunden einholen','Kunde bekommt eine E-Mail mit allen Infos zur Analyse und unterschreibt digital mit dem Finger.'],['doctor','Ärztliche Beantragung einholen','Ärztin oder Arzt bekommt eine E-Mail, sieht worum es geht und beantragt mit Unterschrift.']].map(([k,t,d])=>`<div class="toggle"><div><b>${t}</b><div style="color:var(--soft);font-size:13px">${d}</div></div><button class="sw ${MFUN[k]?'on':''}" role="switch" aria-checked="${MFUN[k]}" aria-label="${t}" onclick="mfSet('${k}')"></button></div>`).join('')}</div>`;
+   ${[['consent','Einverständnis des Kunden einholen','Je Bestellung: Kunde bekommt eine E-Mail mit allen Infos zur Analyse und unterschreibt digital.'],['doctor','Ärztliche Anforderung einholen','Nur für Mandanten mit medizinischen Analysen. Nach Zustimmung des Kunden fordert die Ärztin oder der Arzt die Analyse mit Unterschrift an. Im echten Betrieb standardmäßig aus.']].map(([k,t,d])=>`<div class="toggle"><div><b>${t}</b><div style="color:var(--soft);font-size:13px">${d}</div></div><button class="sw ${MFUN[k]?'on':''}" role="switch" aria-checked="${MFUN[k]}" aria-label="${t}" onclick="mfSet('${k}')"></button></div>`).join('')}</div>`;
 
 /* ===================== Router ===================== */
 /* ===================== Tutorial (wie NovoGenius) ===================== */
@@ -2025,7 +2056,7 @@ addEventListener('keydown',e=>{if(tourI<0)return;if(e.key==='Escape')tourEnd();e
 addEventListener('resize',()=>{if(tourI>=0)tourPlace()});
 addEventListener('scroll',()=>{if(tourI>=0)tourPlace()},true);
 
-function render(keepFocus){let id=location.hash.slice(1)||'home';if(id.startsWith('partner-')){pSel=id.slice(8);id='partner'}if(id.startsWith('kunde-')){kSel=+id.slice(6);id='kunde'}if(/^(einw|arzt)-\d+$/.test(id)){kSel=+id.split('-')[1];id=id.split('-')[0]}if(id.startsWith('raum-')){rSel=id.slice(5);id='raum'}const page=P[id]?id:'home';renderRail(page==='partner'?'network':['kunde','einw','arzt'].includes(page)?'customers':page==='raum'?'beratung':page);
+function render(keepFocus){let id=location.hash.slice(1)||'home';if(id.startsWith('partner-')){pSel=id.slice(8);id='partner'}if(id.startsWith('kunde-')){kSel=+id.slice(6);id='kunde'}{const m=/^(einw|arzt)-(.+)$/.exec(id);if(m){dSel=decodeURIComponent(m[2]);id=m[1]}}if(id.startsWith('raum-')){rSel=id.slice(5);id='raum'}const page=P[id]?id:'home';renderRail(page==='partner'?'network':page==='kunde'?'customers':['einw','arzt'].includes(page)?'orders':page==='raum'?'beratung':page);
   const a=document.activeElement,isIn=keepFocus&&a&&a.tagName==='INPUT',pos=isIn?a.selectionStart:0,ph=isIn?a.placeholder:null,aid=isIn?a.id:'';
   document.getElementById('main').innerHTML=`<div class="top"><div class="who"><span class="avatar">CN</span>${PARTNER.company}</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="pill-btn tourbtn" onclick="tourStart()">${ic('star')} Tutorial</button><a class="pill-btn" href="#academy">${ic('cap')} Academy</a></div></div>`+P[page]()+`<p class="note">Entwurf v1 · Inhalte aus stage.novopilot.com (Stand 30.10.2026)${['network','partner','home'].includes(page)?' · Netzwerk-Details, Provisionssätze und Partner-Bestellungen sind Beispieldaten':''}${['beratung','raum'].includes(page)?(bApi.on?' · Online-Beratung: live mit Backend geneius-beratung (Demo-Berater, Termine und Berichte live)':' · Online-Beratung: Termine, Berichte und Video sind Demo'):''} · Darstellung nach NovoGenius-App-Logik · Demo ohne Backend.</p><p class="note">Prototyp mit Beispieldaten, kein echtes Partnerportal. Novogenia GmbH · <a href="https://www.novogenia.com/de/imprint.html" target="_blank" rel="noopener">Impressum</a> · <a href="https://www.novogenia.com/de/privacy.html" target="_blank" rel="noopener">Datenschutz</a></p>`;
   if(isIn){const n=(aid&&document.getElementById(aid))||[...document.querySelectorAll('input')].find(i=>i.placeholder===ph);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}

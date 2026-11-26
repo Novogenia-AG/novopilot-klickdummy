@@ -92,7 +92,7 @@ for (const width of [1280, 375]) {
   for (const id of ids) check(G, `NAV-Eintrag "${id}" hat eine Seite P.${id}`, typeof P[id] === 'function', 'faellt auf Startseite zurueck');
   const first = env.run('PARTNERS[0].id');
   const nCust = env.run('CUSTOMERS.length');
-  const routes = [...ids, 'kunde-0', `kunde-${nCust - 1}`, `partner-${first}`, 'raum-DEMO', 'einw-0', 'arzt-0'];
+  const routes = [...ids, 'kunde-0', `kunde-${nCust - 1}`, `partner-${first}`, 'raum-DEMO', 'einw-NS-87a86804208f4eb391105036-281026', 'arzt-NS-9ab46e16872d40d19911953f-240926'];
   // Grenzwerte: ungueltige Hashes muessen auf eine sinnvolle Seite zurueckfallen
   const edge = ['gibtsnicht', 'kunde-999', 'kunde-abc', 'kunde--1', 'partner-gibtsnicht', 'raum-gibtsnicht', 'raum-', 'einw-999', 'arzt-abc', 'einw-', 'partner-<img src=x onerror=alert(1)>'];
   for (const r of [...routes, ...edge]) {
@@ -347,39 +347,60 @@ function berater(search) {
   check(G, 'Live-Termine ersetzen den laufenden Demo-Termin nicht', /const keepDemo=BOOKINGS\.filter\(b=>b\.demo\)/.test(npHtml) && /BOOKINGS\.push\(\.\.\.keepDemo\)/.test(npHtml));
 }
 
-// ---------- 8) Einverständnis und ärztliche Beantragung (26.11.2026) ----------
+// ---------- 8) Einverständnis und ärztliche Anforderung je Bestellung (26.11.2026) ----------
 if (NP) {
-  const G = '8 Einverstaendnis und Arzt';
+  const G = '8 Einverstaendnis und Arzt (je Bestellung)';
   const R = async h => (await renderRoute(NP, '#' + h)).html;
   const st = await R('settings');
   check(G, 'Einstellungen: zwei Schalter je Mandant', (st.match(/onclick="mfSet\('(consent|doctor)'\)"/g) || []).length === 2 && st.includes('Funktionen dieses Mandanten'));
-  const k2 = await R('kunde-2');
-  check(G, 'Kunde mit fehlendem Pflichtfeld: Hinweis und gesperrter Knopf', /Es fehlen Pflichtfelder: Telefon/.test(k2) && /<button class="btn lime sm" disabled onclick="einwSend\(2\)"/.test(k2), k2.match(/einwSend\(2\)[^>]*/)?.[0] || 'kein Knopf');
-  const k0 = await R('kunde-0');
-  check(G, 'Kunde vollstaendig: Bereich und Senden-Knopf aktiv', k0.includes('id="k-docs"') && /<button class="btn lime sm"  onclick="einwSend\(0\)"/.test(k0) && k0.includes('arztSend(0)'));
-  const e0 = await R('einw-0');
-  check(G, 'Kundenseite ohne gesendete E-Mail zeigt keinen Unterschriftsbogen', !e0.includes('sg-k') && e0.includes('noch keine E-Mail'));
-  NP.run("einwGo(0)");
-  const e1 = await R('einw-0');
-  check(G, 'Nach dem Senden: Bogen mit Geburtsdatum, drei Pflicht-Haekchen und Unterschriftsfeld', ['ea-geb', 'ea-c1', 'ea-c2', 'ea-c3', 'id="sg-k"'].every(k => e1.includes(k)) && e1.includes('Gesundheits- und Werberichtlinien'));
+  const ord = await R('orders');
+  {
+    const cards = ord.split('<div class="ocard"').slice(1), shown = cards.map(c => (c.match(/orderDrawer\('([^']+)'\)/) || [])[1]);
+    const want = shown.filter(no => NP.run(`oDna(ORDERS.find(o=>o.no===${JSON.stringify(no)}))`)).length, got = cards.filter(c => c.includes('class="odocs"')).length;
+    const noDna = shown.filter(no => !NP.run(`oDna(ORDERS.find(o=>o.no===${JSON.stringify(no)}))`)).length;
+    check(G, 'Bestellkarten: Knoepfe genau bei Analysen, nicht bei Abo-Zahlungen', got === want && noDna > 0, `karten=${cards.length} mitKnoepfen=${got} analysen=${want} ohneAnalyse=${noDna}`);
+  }
+  check(G, 'Status sichtbar: Haekchen, Fragezeichen mit Dauer seit dem Senden', /odm" aria-hidden="true">✓</.test(ord) && /gesendet vor \d+ Tagen · offen/.test(ord));
+  const NO = NP.run('ORDERS.find(o=>oDna(o)&&!EINW[o.no]&&!oMiss(o).length).no');
+  const BL = NP.run('(ORDERS.find(o=>oDna(o)&&oMiss(o).length)||{}).no');
+  NP.run(`docPop('k','${BL}')`);
+  check(G, 'Pflichtfeld fehlt: Senden gesperrt mit Grund', /Es fehlen Pflichtfelder beim Kunden: Adresse/.test(NP.document.getElementById('drawer').innerHTML) && /<button class="btn lime" disabled onclick="einwGo/.test(NP.document.getElementById('drawer').innerHTML));
+  NP.run(`docPop('a','${NO}')`);
+  check(G, 'Arzt erst nach dem Kunden', /Zuerst das Einverständnis des Kunden senden/.test(NP.document.getElementById('drawer').innerHTML));
+  NP.run(`einwGo('${NO}')`);
+  check(G, 'Senden setzt Status je Bestellung', NP.run(`EINW['${NO}'].st`) === 'sent');
+  const e1 = await R('einw-' + NO);
+  check(G, 'Kundenseite: Geburtsdatum, zwei Pflicht-Haekchen (Einwilligung, Richtlinien), Unterschrift, Verantwortlicher', ['ea-geb', 'ea-c1', 'ea-c3', 'id="sg-k"', 'Verantwortlich: Novogenia Marketing GmbH', 'Gesundheits- und Werberichtlinien'].every(k => e1.includes(k)) && !e1.includes('ea-c2'));
   check(G, 'Volljaehrigkeit: unter 18 abgelehnt, ab 18 erlaubt, Unsinn abgelehnt', NP.run("[age18('2012-05-01'),age18('1985-03-14'),age18('abc'),age18('')].join()") === 'false,true,false,false');
   {
     const n = new Date(), p2 = x => String(x).padStart(2, '0'), y18 = n.getFullYear() - 18, t = d => `${d.getFullYear() - 18}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
     const tom = new Date(n); tom.setDate(n.getDate() + 1);
     check(G, 'Volljaehrigkeit genau am 18. Geburtstag (heute ja, morgen nein)', NP.run(`[age18('${t(n)}'),age18('${t(tom)}'),age18('${y18}-13-01')].join()`) === 'true,false,false');
   }
-  NP.run("AP={i:0,name:'Dr. <b>X</b> \"Y\"',mail:'a@b.at'};arztGo(0)");
-  const a1 = await R('arzt-0');
-  check(G, 'Arztseite: Bogen mit Fachrichtung und Unterschrift, Name einmal maskiert', a1.includes('aa-fach') && a1.includes('id="sg-a"') && !a1.includes('<b>X</b>') && a1.includes('Dr. &lt;b>X&lt;/b>') && !a1.includes('&amp;lt;'));
+  NP.run(`ARZT['${NO}']={st:'wait',name:'Dr. <b>X</b> "Y"',mail:'a@example.com',reqAt:nowD()}`);
+  const e2 = await R('einw-' + NO);
+  check(G, 'Arzt bekommt nichts ohne Haekchen des Kunden (Weitergabe-Frage auf der Kundenseite)', e2.includes('id="ea-dr"') && (await R('arzt-' + NO)).includes('noch keine Anforderung'));
+  check(G, 'Kundenseite: Ergebnis-Hinweis erst als Wenn-Satz, solange der Kunde nicht zugestimmt hat', e2.includes('Wenn du der ärztlichen Anforderung zustimmst') && !e2.includes('Weil deine Ärztin'));
+  NP.run(`ARZT['${NO}'].st='sent'`);
+  const e2b = await R('einw-' + NO); NP.run(`ARZT['${NO}'].st='wait'`);
+  check(G, 'Mit Arzt: kein Widerspruch zu "keine medizinische Untersuchung"', e2b.includes('Weil deine Ärztin') && !e2b.includes('keine medizinische Untersuchung'));
+  check(G, 'Upgrade: Einwilligung ohne neue Probe', NP.run("(()=>{const o=ORDERS.find(x=>oUpg(x));if(!o)return 'kein Upgrade';EINW[o.no]={st:'sent',sentAt:nowD()};return 'ok'})()") === 'ok' && (await R('einw-' + NP.run("ORDERS.find(x=>oUpg(x)).no"))).includes('meine vorhandenen genetischen Daten'));
+  NP.run(`EINW['${NO}']=Object.assign(EINW['${NO}'],{st:'signed',at:nowD(),geb:'1985-03-14',sig:'data:image/png;base64,AAAA'});drAns('${NO}',true)`);
+  const a1 = await R('arzt-' + NO);
+  check(G, 'Arztseite: Arztnummer, drei Bestaetigungen, keine Verguetung, Name einmal maskiert', ['aa-nr', 'aa-c1', 'aa-c2', 'aa-c3', 'id="sg-a"', 'weder von Novogenia noch von Partnern eine Vergütung'].every(k => a1.includes(k)) && !a1.includes('<b>X</b>') && a1.includes('Dr. &lt;b>X&lt;/b>') && !a1.includes('&amp;lt;') && a1.includes('14.03.1985') && !/K-\d{5}/.test(a1));
   check(G, 'Unterschrift auch per getipptem Namen (Tastatur)', a1.includes('id="sg-a-t"') && /oninput="sgType\('sg-a',this.value\)"/.test(a1));
-  NP.run("EINW[0]=Object.assign(EINW[0],{st:'signed',at:nowD(),sig:'data:image/png;base64,AAAA'});ARZT[0]=Object.assign(ARZT[0],{st:'signed',at:nowD(),fach:'Allgemeinmedizin',sig:'data:image/png;base64,AAAA'})");
-  const k0b = await R('kunde-0');
-  check(G, 'Beides beim Kunden hinterlegt (Status, Unterschrift, Verlauf)', /Unterschrieben<\/span>/.test(k0b) && /Beantragt<\/span>/.test(k0b) && (k0b.match(/class="sgv"/g) || []).length === 2 && k0b.includes('Einverständnis unterschrieben') && k0b.includes('Ärztliche Beantragung unterschrieben'));
+  check(G, 'Partner: eigene oder Kunden-Adresse als Arzt gesperrt', /Diese Adresse gehört dem Kunden oder dir/.test(npHtml));
+  NP.run(`ARZT['${NO}']=Object.assign(ARZT['${NO}'],{st:'signed',at:nowD(),fach:'Humangenetik',sig:'data:image/png;base64,AAAA'})`);
+  NP.run(`docPop('k','${NO}')`);
+  const dk = NP.document.getElementById('drawer').innerHTML;
+  check(G, 'Partner sieht Status, nicht die Unterschrift', /Unterschrieben/.test(dk) && !/class="sgv"/.test(dk));
+  const kc = await R('kunde-' + NP.run(`oCustI(ORDERS.find(o=>o.no==='${NO}'))`));
+  check(G, 'Kundenseite: Verlauf je Bestellung, kein eigener Bereich mehr', kc.includes('Einverständnis unterschrieben') && kc.includes('Ärztliche Anforderung unterschrieben') && !kc.includes('k-docs'));
   NP.run("MFUN.consent=false;MFUN.doctor=false");
-  const k0c = await R('kunde-0'), e2 = await R('einw-0');
-  check(G, 'Ausgeschaltet: kein Bereich, kein Sprung-Chip, Seiten gesperrt', !k0c.includes('k-docs') && e2.includes('ausgeblendet'));
+  const off = await R('orders'), e3 = await R('einw-' + NO);
+  check(G, 'Ausgeschaltet: keine Knoepfe, Seiten gesperrt', !off.includes('class="odb') && e3.includes('ausgeblendet'));
   NP.run("MFUN.consent=true;MFUN.doctor=true");
-  check(G, 'Werbe-/Marketing-Einwilligung nicht an die Analyse gekoppelt (kein Newsletter-Zwang)', !/newsletter/i.test(e1));
+  check(G, 'Arzt-Mail ohne Namen und Gesundheitsbezug, Absender Novogenia', !/Beantragung einer genetischen Analyse für/.test(npHtml) && /Absender<\/dt><dd>Novogenia/.test(npHtml));
 }
 
 // ---------- Ausgabe ----------
